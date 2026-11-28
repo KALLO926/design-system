@@ -7,18 +7,19 @@ description: Reviews a screen, flow or whole interface across accessibility, lay
 
 This skill runs a cross-discipline review. It routes the interface to each of its six domain modules (in `references/`, see "Internal reference modules" below), collects their evidence and consolidates one ranked verdict.
 
-Orchestration is all it owns. Accessibility rules belong to the `better-accessibility` module ([references/better-accessibility.md](references/better-accessibility.md)), structure to `better-layout` ([references/better-layout.md](references/better-layout.md)), copy to `better-writing` ([references/better-writing.md](references/better-writing.md)), type to `better-typography` ([references/better-typography.md](references/better-typography.md)), color to `better-colors` ([references/better-colors.md](references/better-colors.md)), visual polish and motion to `better-ui` ([references/better-ui.md](references/better-ui.md)).
+Orchestration is all it owns. Accessibility rules belong to the `better-accessibility` module ([references/better-accessibility.md](references/better-accessibility.md)), structure to `better-layout` ([references/better-layout.md](references/better-layout.md)), copy to `better-writing` ([references/better-writing.md](references/better-writing.md)), type to `better-typography` ([references/better-typography.md](references/better-typography.md)), color to `better-colors` ([references/better-colors.md](references/better-colors.md)), visual polish to `better-ui` ([references/better-ui.md](references/better-ui.md)), motion to `better-motion` ([references/better-motion.md](references/better-motion.md)).
 
 ## Internal reference modules
 
-Since 2026-11-25 (kk's call, per the design-skill audit), the six former `better-*` skills are no longer independent skills. Their full texts live in `references/` as this skill's internal modules, consulted on demand during a review:
+Since 2026-11-25 (kk's call, per the design-skill audit), the former `better-*` skills are no longer independent skills. Their full texts live in `references/` as this skill's internal modules, consulted on demand during a review. A seventh module, `better-motion`, was added on 2026-11-26 (kk's call) when upstream split motion out of `better-ui` into its own skill; the old motion files inside `better-ui` were retired the same day.
 
 - [references/better-accessibility.md](references/better-accessibility.md) — accessibility (keyboard, focus, ARIA, WCAG)
 - [references/better-layout.md](references/better-layout.md) — layout, grouping, reading order, responsive structure
 - [references/better-writing.md](references/better-writing.md) — interface writing (labels, errors, empty states)
 - [references/better-typography.md](references/better-typography.md) — typography (scale, spacing, font features, line breaks)
 - [references/better-colors.md](references/better-colors.md) — color systems and contrast
-- [references/better-ui.md](references/better-ui.md) — UI polish (surfaces, icons, motion values)
+- [references/better-ui.md](references/better-ui.md) — UI polish (surfaces, icons)
+- [references/better-motion.md](references/better-motion.md) — motion (transitions, enters and exits, icon swaps, layout animation, drag, performance, slow-motion checks)
 
 Each module's own supporting files moved with it, named `references/<module>--<file>.md` (e.g. `references/better-colors--contrast.md`); links inside the modules already point at the new names. Load a module when its domain is in review scope; do not treat the modules as separately invocable skills, and do not expect them to be loaded by name from anywhere else.
 

@@ -21,3 +21,6 @@
 - `base-ui-switch` — Base UI Switch 开关 — 方形直角开关：轨道 36×20px、圆角 0、阴影 none、开/关黑白互换、滑块行程 16px、hover/active/disabled 零差值、focus-visible 2px outline（2026-11-25，第 1 轮盲审即通过）
 - `checklist-design-home` — Checklist Design 首页清单列表 — 全站无边框无阴影：三级明度阶梯＋文字透明度阶梯分层、五色面板等明度 tint、药丸 hover 白 70%→纯白＋scale 1.04、圆角三档 12/16/24（2026-11-25，2 轮盲审通过；专有字体与图标占位、精选卡随机抽取记已知限制）
 - `ramp-pricing` — Ramp 定价区三档卡片 — 全 weight 400 字阶、卡片圆角 8px 阴影 none、Plus 整圈 3px 柠檬黄边框、CTA hover 只变背景明度、原版 H1 源码显式 `<br>` 断行（2026-11-25，3 轮盲审结构层通过；脱敏改写、logo 标记缺失、卡高 +102px 记已知限制）
+- `linear-home-hero` — Linear 首页首屏 Hero — 深色首屏零 CTA、H1 64/64 w510 上方 199px 纯空、导航 hover 灰→白＋8% 底、Sign up 米白→纯白、画框三档白边框与表面明度阶梯、移动端 0.5 缩放（2026-11-26，3 轮盲审结构层通过；字体代位、图标近似、文案脱敏记已知限制）
+- `oatly-home-hero` — Oatly 首页首屏 Hero — 假浏览器窗口画框（1px 黑框＋方格纸）、巨字压图、零阴影零圆角、导航 5 列无分隔线、覆盖式子菜单（hover 后 hero 不动）、焦点环 2px 黑＋4px #98C5D3、移动端标签被裁成 14×14 粉块（原站缺陷）（2026-11-27，3 轮盲审结构层通过；照片、手绘 logo、专有字体记已知限制）
+- `raycast-extension-showcase` — Raycast 首页扩展商店 — 深色分类陈列：标题左、pill 右，滑动胶囊只变颜色不变字重，卡片零边框零阴影零悬停（唯一差值是 chevron 圆环亮度），每张卡一个独立渐变，卷轴首次 +310 之后 +416、终点差 64px 禁用（2026-11-28，2 轮盲审结构层通过；Inter 代位、应用截图与品牌图标记已知限制）
