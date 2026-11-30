@@ -1,0 +1,4 @@
+# 每日自动学习日志
+
+- **2026-11-28** | `poster-typography` | [Play Studio gives midlife women’s healthcare brand Midi a bold new identity inspired by protest](https://bpando.org/2026/11/26/play-studio-midlife-womens-healthcare-brand-midi-identity-protest/) (`bpando-play-studio-gives-midlife-women-s-healthca`) — 拆解笔记 2026-11-28-bpando-midi-protest-poster-typography.md；新增 inline-pill-spec-tokens-in-display-copy 与 high-contrast-diptych-pairing-attitude-and-spec
+- **2026-11-28** | `深度:interactive-motion` | [Sliding Tiles, a Sticky Note in the Wind and a Clock Full of Shapes: Building Loopsii](https://tympanus.net/codrops/2026/11/28/loopsii/) (`codrops-sliding-tiles-a-sticky-note-in-the-wind-an`) — 拆解笔记 2026-11-28-codrops-loopsii-grid-motion.md；新增 grid-unit-css-vars-reversible-choreography 与 small-sharp-image-once-gpu-blur-dither

@@ -6,7 +6,7 @@
 全六批共 78 张（2026-11-20 至 11-21）。整卡推断：40、76；局部推断处卡内均有标注。
 > **契约合规与技术栈标签说明（2026-11-25 审计增补）**：
 > - `[HTML原生可用]`：纯 CSS / 原生 Web API / Canvas / SVG / GSAP，可直接用于单文件 `.html` 交付；
-> - `[React/Motion耦合-需转译]`：原卡依赖 React / `motion/react` / Radix / Tailwind，单文件 `.html` 交付须先转译为原生实现；
+> - `[React/Motion耦合-需转译]`：原卡依赖 React / `motion/react` / Radix / Tailwind；其中 15 张高频常用卡已补全 `原生路线（CSS/WAAPI · vanilla_ready）`，零依赖单文件 `.html` 可直接选用；
 > - `[⚠️ 契约高危：仅品牌点名可用]`：涉及极光、流星、粒子、边框光束、漂浮毛玻璃、3D Tilt 或轮播等装饰性特效，易触碰 `design-contract.md` 网红模板/纯装饰硬禁区，**常规任务严禁默认选用**。
 
 
@@ -55,6 +55,7 @@
 - 依赖：仅 CSS 关键帧。出处：magicui.design/docs/components/marquee。
 
 ## 5. Number Ticker（Magic UI）——数字滚动
+- 原生路线（CSS/WAAPI · vanilla_ready）：`font-variant-numeric: tabular-nums` 锁数字等宽防抖；`IntersectionObserver({ once/threshold: 0.2 })` 进视口触发 `rAF` 逐帧按 `1 - (1 - t)^3` 插值写 `Intl.NumberFormat().format(...)` 至 `el.textContent`（总长 `<= 500ms` 或随数值跨度 `<= 800ms`）；检测到 `matchMedia("(prefers-reduced-motion: reduce)")` 直接写入目标终值。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：MotionValue → spring 插值 → 订阅 change 事件，每帧把格式化数字直接写 span.textContent（不走 React 重渲染）。
 - 参数：spring damping 60 / stiffness 100；useInView once 进视口才启动；delay 秒级延迟；tabular-nums 防抖。
@@ -83,6 +84,7 @@
 - 依赖：three + 自定义 GLSL。出处：GitHub DavidHDev/react-bits，BlobCursor.jsx。
 
 ## 9. Magnetic 磁吸（Motion Primitives）
+- 原生路线（CSS/WAAPI · vanilla_ready）：仅在 `@media (hover: hover) and (pointer: fine)` 且未开启减弱动态下挂载 `pointermove`；算鼠标相对元素中心偏移 `(dx, dy)` 并按 `(1 - dist / range)` 衰减，单 `rAF` 做 `cur += (target - cur) * 0.2` 写 `style.transform = translate3d(curX, curY, 0)`，`pointerleave` 目标归零自然回弹。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：全局 mousemove 算鼠标相对元素中心的偏移，按"越远吸力越弱"线性衰减乘强度，写 MotionValue 再 spring 平滑；出范围回 0。
 - 参数：spring stiffness 26.7 / damping 4.1 / mass 0.2；intensity 0.6、range 100；作用域 self/parent/global。
@@ -109,6 +111,7 @@
 - 依赖：原生 View Transitions API（Chromium 稳定，其他浏览器用时查支持）。出处：MDN View Transition API（机制）；数字为任务给定。
 
 ## 13. AI 思考/加载状态（SmoothUI AI Loader + Siri Orb）
+- 原生路线（CSS/WAAPI · vanilla_ready）：3 点脉冲与 3×3 矩阵纯靠 CSS `animation-delay: calc(var(--i) * 0.15s)` + `cubic-bezier(0.645,0.045,0.355,1)` `@keyframes` 完成；耗时数字用 `rAF` 每满 `100ms` 更新 `xx.x s`（配 `role="status" aria-live="polite"`）；`@media (prefers-reduced-motion: reduce)` 停止波形仅保留静态点阵与计时文本。
 - 标签：`[React/Motion耦合-需转译]`
 - AI Loader 机制：三变体共用 1.2s 周期做透明度/位移波形；明确"不定等待不伪造进度"，只显示真实已耗时间（useAnimationFrame 累计、0.1s 变化才更新、显示 xx.x s）。
 - 参数：Dots 3 点 size-1.5、opacity [0.25,1,0.25]、延迟 i×0.2s；Bar 亮段 w-1/3、x -100%→200%、时长 1.68s；Grid 3×3、对角延迟表 [0,1,2,1,2,3,2,3,4]×0.15s；共用缓动 [0.645,0.045,0.355,1]；role=status + aria-live；减动效时静态。
@@ -120,6 +123,7 @@
 # 第二批 · 2026-11-20（编号续前）
 
 ## 14. Typewriter 打字机（Aceternity）
+- 原生路线（CSS/WAAPI · vanilla_ready）：外层放完整无障碍文本 `aria-label` 或隐藏原文，可见字符预先渲染为 `<span data-ch>` 切换 `opacity: 0 -> 1`（间隔 `50–80ms`，防布局重排跳行），尾部 `::after` 竖线 `steps(1)` 闪烁；开启 `prefers-reduced-motion` 或超时后一键显示全部字符。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：词拆成字符 span（初始隐藏），入视口后 useAnimate 逐字点亮；光标是独立 span 无限反向闪烁。Smooth 版是容器宽度 0→fit-content 展开。
 - 参数：字符 stagger 0.1s、单字 0.3s easeInOut；光标 0.8s opacity 0↔1 reverse 无限；Smooth 版 2s linear、delay 1s。
@@ -162,6 +166,7 @@
 - 依赖：Tailwind。出处：ui.aceternity.com/components/infinite-moving-cards。
 
 ## 20. Bento Grid 便当格（Aceternity）
+- 原生路线（CSS/WAAPI · vanilla_ready）：纯 CSS `display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px`，跨格块在 `@media (min-width: 768px)` 下用 `.span-2 { grid-column: span 2 }`；严格保证卡内嵌套 `<= 2` 层，悬停仅让操作箭头 `transform: translateX(4px)`（`160ms var(--ds-ease)`）。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：组件本身几乎无 JS——Tailwind 网格 + 插槽：Grid 只定列/行高/间距，Item 只定样式与 hover 位移；每格动效全由调用方放进 header 插槽（演示里各格是不同的 Skeleton 动效）。
 - 参数：grid-cols-3、auto-rows 18rem、gap-4；Item 圆角 xl、hover shadow-xl；图标 hover translate-x-2（200ms）；跨格靠调用方 className（col-span-2 等）。
@@ -169,6 +174,7 @@
 - 依赖：Tailwind。出处：ui.aceternity.com/components/bento-grid。
 
 ## 21. 弹性开关 Switch（React Bits SquishSwitch，同类；Lucian 原版无开源）
+- 原生路线（CSS/WAAPI · vanilla_ready）：直接用 `<input type="checkbox" role="switch" class="sw">`（外框设 `min-width: 44px; min-height: 28px` 保 `>=24×24px` 热区），内拇指用 `:checked::after { transform: translateX(18px); }` 配弹簧贝塞尔 `transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1)` + `:active::after` 横向微伸展；详见 `patterns/base-ui-switch.md` 焦点合规基线。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：不用 CSS transition——Motion 弹簧链：拇指位置的速度 → 一根"流弹簧"换算拉伸量，再叠一根"膨胀弹簧"做回弹挤压；可拖动，松手弹簧吸到最近端。
 - 参数：流弹簧 stiffness 320/damping 40/mass 0.6；膨胀弹簧 520/34/0.6；最大拉伸 0.4、拉伸速度标尺 600；默认 76×38、圆角 19。
@@ -183,6 +189,7 @@
 - 注：DOM 点阵版（逐点 div 按距离延迟）为同类推断，未核对。依赖：原生 WebGL。出处：GitHub DavidHDev/react-bits，RippleGrid.tsx。
 
 ## 23. 昼夜对比滑块 Compare（Aceternity，同类）
+- 原生路线（CSS/WAAPI · vanilla_ready）：底层图全幅垫底，上层图设 `clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0)`，分隔线 `left: var(--pos, 50%)`；仅监听原生透明覆层 `<input type="range" min="0" max="100" value="50">` 的 `input` 事件写 `--pos` 变量——零脚本计算坐标、原生支持键盘左右箭头微调与 `:focus-visible`。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：两图叠放，上层用 clip-path: inset 裁掉右侧只露左半；百分比状态同时驱动裁剪量与分隔线位置；坐标经 getBoundingClientRect 换算、rAF 节流。
 - 参数：初始 50%；模式 hover（移入跟随、移出回 50）/ drag（按住拖）；自动播放 5s 三角波往返、鼠标进入暂停；分隔线 w-px、手柄 h-5 w-5。
@@ -190,6 +197,7 @@
 - 依赖：motion/react。出处：ui.aceternity.com/components/compare。
 
 ## 24. 滑动胶囊标签 Tabs（Motion layoutId）
+- 原生路线（CSS/WAAPI · vanilla_ready）：静态下由选中按钮自身持有实色背景 `[aria-selected="true"] { background: var(--ds-accent); color: var(--ds-on-accent); }`（保障高对比模式与 DOM 对比度检查 `>=4.5:1`）；切换瞬态用单一 `<span class="tab-indicator" aria-hidden="true">` 执行 WAAPI FLIP 滑移（`translateX + scaleX`，`220ms var(--ds-ease)`，减动效时跳过）后交回静态实底。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：共享布局动画——每个标签里条件渲染同一个 layoutId 的胶囊元素（只在选中项存在），Motion 测新旧包围盒用 transform 补间，胶囊就"滑"过去；本质是 FLIP。
 - 参数：默认 layout 时长 0.3s；spring 模式 visualDuration 0.4、bounce 0.2；layout="position" 只动位置不缩放。
@@ -258,6 +266,7 @@
 - 依赖：cobe。出处：magicui.design/docs/components/globe。
 
 ## 33. 命令面板 CmdK（cmdk）
+- 原生路线（CSS/WAAPI · vanilla_ready）：`<dialog>` + `showModal()` 接管顶层与 Esc；`16px` 输入框即时过滤并按前缀/子串权重排序 `<li role="option">`，方向键切换 `[aria-selected="true"]` 与 `scrollIntoView({ block: "nearest" })`；选中态遵守 `0s` 单轴底色+`>=3:1` 描边，完整代码见 `patterns/shadcn-command.md`。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：单文件状态机：输入存 search 状态，command-score 给每项打分过滤排序；键盘只改当前 value，选中项靠 aria-selected 的 DOM 节点反查；空分组自动隐藏。
 - 参数：搜索后微任务选中首项并 scrollIntoView(block nearest)；loop 开时首尾回绕；shouldFilter 默认开、可换自定义 filter。
@@ -265,6 +274,7 @@
 - 依赖：command-score、React（Dialog 版另需 Radix Dialog）。出处：github.com/dip/cmdk（原 pacocoursey/cmdk 已迁移）。
 
 ## 34. Toast 通知（Sonner）
+- 原生路线（CSS/WAAPI · vanilla_ready）：利用 `<div popover="manual" class="toast-stack">` + `el.showPopover()` 直进浏览器 Top Layer，单条用 `--toast-idx` 计算垂直位移、`@starting-style` 做 `translateY(12px) opacity: 0` 滑入（`<=220ms`）；配 `4000ms` 定时器（`mouseenter` 暂停、`mouseleave` 续时）与 `>=24×24px` 关闭按钮。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：Toaster 维护数组与每条实测高度；未展开只露前 3 条、后条按序号缩放下沉，hover/Alt+T 展开成列；关闭靠滑动位移+速度判定；到期 200ms 后卸载。
 - 参数：可见 3 条、寿命 4000ms、宽 356、间距 14；滑动阈值 45px 或速度 >0.11；Escape 收起。
@@ -286,6 +296,7 @@
 - 依赖：AI SDK、shadcn InputGroup 等。出处：ui.shadcn.com/docs/ai-elements/base/prompt-input。
 
 ## 37. 骨架屏 Skeleton（shadcn/ui）
+- 原生路线（CSS/WAAPI · vanilla_ready）：用 `background: linear-gradient(90deg, var(--ds-bg-subtle) 25%, var(--ds-border-subtle) 50%, var(--ds-bg-subtle) 75%); background-size: 200% 100%; animation: sh 1.6s linear infinite`；骨架行高锁死与真实行一致防 CLS，`@media (prefers-reduced-motion: reduce)` 下停用动画并呈现静态浅底（完整代码见 `patterns/async-states-trio.md`）。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：官方本体只有脉冲式：animate-pulse 色块占位（2s 循环、opacity 1↔0.5）；"流光"不是骨架变体，是独立的 shimmer 文本工具（background-clip:text 让高光带扫过文字）。
 - 参数：shimmer 默认 2s、spread 3ch+40px、角度 20°；有 once/reverse/变色/改时长等变体；减动效自动停。骨架块上做流光官方无现成，需自加渐变层（推断）。
@@ -293,6 +304,7 @@
 - 依赖：Tailwind + shadcn 样式包。出处：ui.shadcn.com/docs/components/base/skeleton、/docs/utils/shimmer。
 
 ## 38. 定价月/年切换（Efferd Pricing 4；Kokonut 免费版无此组件，404 已核）
+- 原生路线（CSS/WAAPI · vanilla_ready）：月/年按钮组通过 WAAPI `translateX` 滑动单枚高亮胶囊；价签设 `font-variant-numeric: tabular-nums`，切换周期时按 `rAF` 240ms 内从旧数字插值滚至新数字（含 `Intl.NumberFormat`），推荐档遵循 `patterns/ramp-pricing.md` 仅换 `3px` 单一强调描边；减动效直接替换数字。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：frequency 状态三处联动——切换器滑块按实测按钮位置（offsetLeft/Width）移动；价格用 NumberFlow 滚动数字；折扣徽章 AnimatePresence 淡换。
 - 参数：滑块 spring duration 0.4；徽章过渡 0.15s；折扣 = (月-年)/月 取整%；示例价 Basic 7/6、Pro 17/14、Business 49/40（月/年美元），Pro 卡 scale-105 高亮。
@@ -359,6 +371,7 @@
 - 依赖：motion/react。出处：ui.aceternity.com/components/animated-testimonials。
 
 ## 47. Accordion 手风琴（Motion Primitives）
+- 原生路线（CSS/WAAPI · vanilla_ready）：直接使用 HTML 原生 `<details name="faq-group">` 自动互斥手风琴；配 `:root { interpolate-size: allow-keywords; }` + `::details-content { block-size: 0; overflow: hidden; transition: block-size 220ms var(--ds-ease), content-visibility 220ms allow-discrete; }` 与 `details[open]::details-content { block-size: auto; }`，箭头 `svg` 旋转 `180deg`。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：height auto 的解法——不写 CSS 高度动画，variants 里 expanded 直接写 height:"auto"，Motion 运行时量真实高度插值；AnimatePresence 管进出。Radix 版是另一路：用它给的 --radix-accordion-content-height 变量做关键帧。
 - 参数：默认 0.3s easeInOut；collapsed {height:0, opacity:0}；点已展开项则关闭（单开）；图标随展开 -rotate-180。
@@ -481,6 +494,7 @@
 - 依赖：仅 React。出处：github.com/bvaughn/react-resizable-panels（README，main）。
 
 ## 64. Drawer 手势抽屉（Vaul）
+- 原生路线（CSS/WAAPI · vanilla_ready）：用 `<dialog>.showModal()` + `overscroll-behavior: contain` 隔离背景滚动与 Esc/背板关闭；移动端额外监听 `pointerdown/pointermove/pointerup` 对正向拖拽 `dy > 0` 实时写 `--drag-y`，松手超过阈值（`100px` 或速度 `> 0.4px/ms`）调用 `dialog.close()`，否则 WAAPI 弹回 `0`（详见 `patterns/detail-sheet-drawer.md`）。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：Radix Dialog 底座 + 拖拽直接改 transform 跟手；松手按速度或距离判定关闭/回弹/吸附 snap 点；开抽屉时页面 wrapper 同步缩小下移（背景联动）。
 - 参数：时长 0.5s、缓动 [0.32,0.72,0,1]（与 FLIP 卡同一条曲线）；速度阈值 0.4、关闭距离阈值 25% 高；背景 scale=(屏宽-26)/屏宽、圆角 8；snapPoints 例 [0.2,0.5,0.8]。松手判定分支为推断、常量已核对。
@@ -583,6 +597,7 @@
 - 依赖：next-themes + View Transition API。出处：magicui.design/docs/components/animated-theme-toggler。
 
 ## 78. 滚动进度指示（Motion 官方）
+- 原生路线（CSS/WAAPI · vanilla_ready）：现代浏览器零 JS 实现：`@supports (animation-timeline: scroll()) { .progress-bar { transform-origin: left center; animation: grow linear both; animation-timeline: scroll(root block); } }`；旧引擎以 `passive` 滚动监听器按 `scrollY / (scrollHeight - innerHeight)` 写 `transform: scaleX(p)`，`prefers-reduced-motion` 下保持静态 `scaleX`。
 - 标签：`[React/Motion耦合-需转译]`
 - 机制：同一个 scrollYProgress 驱动两形态：顶条 scaleX（origin-left）；环形按钮用同进度驱 dashoffset 并点按回顶（环形为与卡 69 公式的组合推断）。
 - 参数：顶条 useSpring(100/30, restDelta 0.001)、fixed top-0 h-1 origin-left；旋转变体 useTransform [0,1]→[0,360]。

@@ -72,33 +72,38 @@
          the docs demo root is size-full, so its 312px height comes from the preview parent, not content;
          the list inside collapses 265px -> 68px in the empty state while the frame stays 312px */ }
   .cmd-input-outer { padding: 4px 4px 0; } /* 原版 p-1 pb-0 外包：盲审 Round 1 指出临摹顶部紧了 4px，根因即缺了这层 4px */
-  .cmd-input-wrap { display: flex; align-items: center; height: 32px;
-         background: rgba(229,229,229,.3); border: 1px solid rgba(229,229,229,.3);
+  .cmd-input-wrap { display: flex; align-items: center; height: 34px;
+         background: rgba(229,229,229,.3); border: 1px solid rgba(229,229,229,.5);
          border-radius: 10px; padding: 0 8px;
          transition: color .15s cubic-bezier(.4,0,.2,1), background-color .15s cubic-bezier(.4,0,.2,1),
                      border-color .15s cubic-bezier(.4,0,.2,1); }
+  /* v3.1 契约合规加固：补齐独立键盘焦点环与 >=16px 防移动端缩放 */
+  .cmd-input-wrap:focus-within { outline: 2px solid #18181b; outline-offset: 2px; border-color: #737373; }
+  :focus-visible { outline: 2px solid #18181b; outline-offset: 2px; }
   .cmd-input-wrap svg { width: 16px; height: 16px; flex-shrink: 0; color: #737373; opacity: .5; }
-  .cmd-input { flex: 1; height: 20px; border: 0; outline: none; background: transparent;
-         font: inherit; font-size: 14px; line-height: 20px; font-weight: 400; color: #000;
+  .cmd-input { flex: 1; height: 22px; border: 0; outline: none; background: transparent;
+         font: inherit; font-size: 16px; line-height: 22px; font-weight: 400; color: #000;
          padding-left: 6px; min-width: 0; }
-  .cmd-input::placeholder { color: rgba(0,0,0,.5); }
+  .cmd-input::placeholder { color: rgba(0,0,0,.55); }
   .cmd-list { max-height: 288px; overflow-y: auto; overflow-x: hidden; outline: none; scrollbar-width: none; }
   .cmd-list::-webkit-scrollbar { display: none; }
   .cmd-group { padding: 4px; overflow: hidden; }
-  .cmd-heading { padding: 6px 8px; font-size: 12px; line-height: 16px; font-weight: 500; color: #737373; }
+  .cmd-heading { padding: 6px 8px; font-size: 12px; line-height: 16px; font-weight: 500; color: #52525b; }
   .cmd-item { display: flex; align-items: center; gap: 8px; height: 32px; padding: 6px 8px;
          border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 400; color: #000;
          cursor: default; user-select: none; }
   .cmd-item svg { width: 16px; height: 16px; flex-shrink: 0; }
-  .cmd-item[data-selected="true"] { background: #f5f5f5; }
-  .cmd-item[data-disabled="true"] { opacity: .5; }
+  /* v3.1 契约合规加固：选中态用 >=3:1 清晰描边标明状态 */
+  .cmd-item[data-selected="true"] { background: #f5f5f5; box-shadow: inset 0 0 0 1px #52525b; }
+  .cmd-item[data-disabled="true"] { opacity: .5; cursor: not-allowed; }
   .cmd-shortcut { margin-left: auto; font-size: 12px; line-height: 16px; font-weight: 400;
-         letter-spacing: 1.2px; color: #737373; }
+         letter-spacing: 1.2px; color: #52525b; }
   .cmd-separator { height: 1px; background: #e5e5e5; margin: 0 -4px; }
   .cmd-empty { display: none; padding: 24px 0; text-align: center; font-size: 14px;
          line-height: 20px; font-weight: 400; color: #000; }
   .cmd-empty.show { display: block; }
   .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .cmd-input-wrap { transition: none; } }
 </style>
 </head>
 <body>

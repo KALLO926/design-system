@@ -1,0 +1,1046 @@
+[
+  {
+    "id": 1,
+    "name": "Floating Dock（Aceternity）——图标随鼠标距离放大",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      29,
+      34
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 2,
+    "name": "Border Beam（Magic UI）——光束沿边框跑",
+    "category": "连线与图形",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      36,
+      41
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 3,
+    "name": "Aurora Background（Aceternity）——极光背景",
+    "category": "背景与氛围",
+    "stack": "html-native",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      43,
+      48
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 4,
+    "name": "Marquee（Magic UI）——无缝跑马灯",
+    "category": "展示与轮播",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      50,
+      55
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 5,
+    "name": "Number Ticker（Magic UI）——数字滚动",
+    "category": "数字与数据",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      57,
+      63
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "IntersectionObserver + rAF 三次缓出计数 + Intl.NumberFormat + tabular-nums（reduced-motion 直显终值）"
+  },
+  {
+    "id": 6,
+    "name": "Text Shimmer（Motion Primitives）——文字闪光扫过",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      65,
+      70
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 7,
+    "name": "ScrambledText 字符解码（React Bits）",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      72,
+      77
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 8,
+    "name": "BlobCursor 流体鼠标（React Bits）",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      79,
+      84
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 9,
+    "name": "Magnetic 磁吸（Motion Primitives）",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      86,
+      92
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "pointermove 阻尼 lerp + translate3d + (hover: hover) 与 reduced-motion 守卫"
+  },
+  {
+    "id": 10,
+    "name": "液态玻璃按钮（两条路线，复刻二选一）",
+    "category": "按钮与材质",
+    "stack": "html-native",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      94,
+      98
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 11,
+    "name": "Card Spotlight / Tilt 聚光倾斜卡片（Aceternity）",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      100,
+      104
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 12,
+    "name": "FLIP 卡片展开（View Transitions API）",
+    "category": "切换与转场",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      106,
+      111
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 13,
+    "name": "AI 思考/加载状态（SmoothUI AI Loader + Siri Orb）",
+    "category": "反馈与加载",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      113,
+      119
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "纯 CSS @keyframes 波形/网格加载 + rAF 0.1s 真实计时显示 + role=\"status\""
+  },
+  {
+    "id": 14,
+    "name": "Typewriter 打字机（Aceternity）",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      125,
+      131
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "DOM 完整保留原文防读屏缺失 + span 显隐定时器/steps() 光标（reduced-motion 全显）"
+  },
+  {
+    "id": 15,
+    "name": "Flip Words 翻词（Aceternity）",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      133,
+      138
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 16,
+    "name": "Text Generate Effect 逐词浮现（Aceternity）",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      140,
+      145
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 17,
+    "name": "Meteors 流星（Magic UI）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      147,
+      152
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 18,
+    "name": "Sparkles 粒子（Aceternity）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      154,
+      159
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 19,
+    "name": "Infinite Moving Cards 无限横滚（Aceternity）",
+    "category": "展示与轮播",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      161,
+      166
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 20,
+    "name": "Bento Grid 便当格（Aceternity）",
+    "category": "布局与容器",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      168,
+      174
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "纯 CSS Grid auto-fit + 子卡 <=2 层嵌套 + 160ms 单轴微移"
+  },
+  {
+    "id": 21,
+    "name": "弹性开关 Switch（React Bits SquishSwitch，同类；Lucian 原版无开源）",
+    "category": "按钮与材质",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      176,
+      182
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "原生 checkbox[role=\"switch\"] + CSS 弹簧曲线 translateX + :focus-visible 焦环"
+  },
+  {
+    "id": 22,
+    "name": "点阵涟漪（React Bits RippleGrid，同类）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      184,
+      189
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 23,
+    "name": "昼夜对比滑块 Compare（Aceternity，同类）",
+    "category": "切换与转场",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      191,
+      197
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "原生 input[type=\"range\"] + CSS --pos 变量 + clip-path: inset 零延迟裁切"
+  },
+  {
+    "id": 24,
+    "name": "滑动胶囊标签 Tabs（Motion layoutId）",
+    "category": "切换与转场",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      199,
+      205
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "WAAPI FLIP / 单背景滑块 transform: translateX + scaleX（仅动合成层）"
+  },
+  {
+    "id": 25,
+    "name": "半调圆点背景（Magic UI Dot Pattern，同类；RicoUI 原版未找到开源）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      207,
+      213
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 26,
+    "name": "AI 聊天流式呈现（AI Elements / Vercel）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      215,
+      220
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 27,
+    "name": "Hero Parallax 视差长廊（Aceternity）",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      226,
+      231
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 28,
+    "name": "Sticky Scroll Reveal 滚动换卡（Aceternity）",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      233,
+      238
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 29,
+    "name": "Macbook Scroll 滚动开盖（Aceternity）",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      240,
+      245
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 30,
+    "name": "Lamp Effect 台灯光锥（Aceternity）",
+    "category": "展示与轮播",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      247,
+      252
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 31,
+    "name": "Orbiting Circles 轨道环绕（Magic UI）",
+    "category": "展示与轮播",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      254,
+      259
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 32,
+    "name": "Globe 点阵地球（Magic UI / cobe）",
+    "category": "展示与轮播",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      261,
+      266
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 33,
+    "name": "命令面板 CmdK（cmdk）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      268,
+      274
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "原生 <dialog>/[popover] + Arrow 键单轴 0s 选中切换（patterns/shadcn-command.md）"
+  },
+  {
+    "id": 34,
+    "name": "Toast 通知（Sonner）",
+    "category": "反馈与加载",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      276,
+      282
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "Top-layer [popover=\"manual\"] + @starting-style 入场 + 定时与悬停暂停"
+  },
+  {
+    "id": 35,
+    "name": "Reasoning 思考折叠（AI Elements）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      284,
+      289
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 36,
+    "name": "PromptInput 提示词输入框（AI Elements）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      291,
+      296
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 37,
+    "name": "骨架屏 Skeleton（shadcn/ui）",
+    "category": "反馈与加载",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      298,
+      304
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "等高纯 CSS linear-gradient 斜向扫光（reduced-motion 自动变静态灰块）"
+  },
+  {
+    "id": 38,
+    "name": "定价月/年切换（Efferd Pricing 4；Kokonut 免费版无此组件，404 已核）",
+    "category": "切换与转场",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      306,
+      312
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "aria-pressed 切换 + WAAPI 滑块 + rAF tabular-nums 价格差值过渡"
+  },
+  {
+    "id": 39,
+    "name": "可变字体随鼠标（Fancy Components）",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      314,
+      319
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 40,
+    "name": "Text Reveal 滚动逐词显影（Aceternity）——整卡推断",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      325,
+      329
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 41,
+    "name": "Container Scroll 3D 板转正（Aceternity）",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      331,
+      336
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 42,
+    "name": "Background Beams 光束背景（Aceternity）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      338,
+      343
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 43,
+    "name": "Wavy Background 波浪背景（Aceternity）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      345,
+      350
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 44,
+    "name": "Animated Beam 节点连线光束（Magic UI）",
+    "category": "连线与图形",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      352,
+      357
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 45,
+    "name": "Retro Grid 透视网格（Magic UI）——现版是 WebGL",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      359,
+      364
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 46,
+    "name": "Animated Testimonials 评价轮播（Aceternity）",
+    "category": "展示与轮播",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      366,
+      371
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 47,
+    "name": "Accordion 手风琴（Motion Primitives）",
+    "category": "切换与转场",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      373,
+      379
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "原生 <details name=\"...\"> 互斥组 + interpolate-size / 0fr->1fr 平滑展开"
+  },
+  {
+    "id": 48,
+    "name": "Tooltip（Motion Primitives 仓库版）——实测为 Radix 包装、非跟随",
+    "category": "提示与浮层",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      381,
+      385
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 49,
+    "name": "Timeline 滚动时间轴（Aceternity）",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      387,
+      392
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 50,
+    "name": "CodeBlock 代码块（AI Elements）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      394,
+      399
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 51,
+    "name": "Tool 工具状态卡（AI Elements）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      401,
+      406
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 52,
+    "name": "可拖拽画布画廊（Motion drag；无限画布为组合推断）",
+    "category": "布局与容器",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      408,
+      413
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 53,
+    "name": "Vanish Input 粒子消散输入框（Aceternity）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      419,
+      424
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 54,
+    "name": "Multi-step Loader 多步加载（Aceternity）",
+    "category": "反馈与加载",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      426,
+      431
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 55,
+    "name": "Terminal 终端序列（Magic UI）",
+    "category": "AI 界面",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      433,
+      438
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 56,
+    "name": "Hero Highlight（Aceternity）",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      440,
+      445
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 57,
+    "name": "Background Gradient Animation 渐变团（Aceternity）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      447,
+      452
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 58,
+    "name": "Images Slider 全屏图切换（Aceternity）",
+    "category": "展示与轮播",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      454,
+      459
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 59,
+    "name": "Canvas Reveal 点阵揭示（Aceternity，独立版）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      461,
+      466
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 60,
+    "name": "Following Pointer 跟随标签（Aceternity）",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      468,
+      473
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 61,
+    "name": "Vortex 漩涡粒子（Aceternity）",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      475,
+      480
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 62,
+    "name": "Animated Tooltip 头像组提示（Aceternity）",
+    "category": "提示与浮层",
+    "stack": "react-motion",
+    "contract_risk": true,
+    "default_visible": false,
+    "line_range": [
+      482,
+      487
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 63,
+    "name": "Resizable Panels 拖拽分栏（react-resizable-panels）",
+    "category": "布局与容器",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      489,
+      494
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 64,
+    "name": "Drawer 手势抽屉（Vaul）",
+    "category": "切换与转场",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      496,
+      502
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "原生 <dialog> Top Layer + PointerEvent 下滑阈值关闭 + overscroll-behavior: contain"
+  },
+  {
+    "id": 65,
+    "name": "Text Hover Effect 文字描边光效（Aceternity）",
+    "category": "文字与排版动效",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      504,
+      509
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 66,
+    "name": "GSAP ScrollTrigger 横向滚动",
+    "category": "滚动叙事",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      515,
+      520
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 67,
+    "name": "Lenis 平滑滚动",
+    "category": "滚动叙事",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      522,
+      527
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 68,
+    "name": "滚动驱动 SVG 路径绘制",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      529,
+      534
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 69,
+    "name": "环形进度 + 迷你折线（Magic UI 环形实测；折线为推断）",
+    "category": "数字与数据",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      536,
+      541
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 70,
+    "name": "头像堆叠组 Avatar Circles（Magic UI）",
+    "category": "展示与轮播",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      543,
+      548
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 71,
+    "name": "多页页面转场 @view-transition",
+    "category": "切换与转场",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      550,
+      555
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 72,
+    "name": "SplashCursor 流体溅射（React Bits）",
+    "category": "悬停与光标",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      557,
+      562
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 73,
+    "name": "SVG 形状变形 Morph",
+    "category": "连线与图形",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      564,
+      569
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 74,
+    "name": "GSAP SplitText 逐行入场",
+    "category": "文字与排版动效",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      571,
+      576
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 75,
+    "name": "噪点 Grain 覆盖层",
+    "category": "背景与氛围",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      578,
+      583
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 76,
+    "name": "Preloader 开场加载——整卡推断",
+    "category": "开场",
+    "stack": "html-native",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      585,
+      590
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 77,
+    "name": "亮暗主题圆形扩散切换（Magic UI Animated Theme Toggler）",
+    "category": "切换与转场",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      592,
+      597
+    ],
+    "file": "research/component-recipes-2026-11-20.md"
+  },
+  {
+    "id": 78,
+    "name": "滚动进度指示（Motion 官方）",
+    "category": "滚动叙事",
+    "stack": "react-motion",
+    "contract_risk": false,
+    "default_visible": true,
+    "line_range": [
+      599,
+      605
+    ],
+    "file": "research/component-recipes-2026-11-20.md",
+    "vanilla_ready": true,
+    "vanilla_strategy": "CSS Scroll-Driven Animation animation-timeline: scroll() + JS scroll 兜底"
+  }
+]

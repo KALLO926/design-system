@@ -115,6 +115,8 @@
   }
   .acc-trigger:hover { background: var(--trigger-bg-hover); }
   .acc-trigger:focus { outline: none; } /* 焦点由项级描边承担 */
+  /* v3.1 契约合规加固：显式 :focus-visible 焦点环 + prefers-reduced-motion 兜底 */
+  .acc-trigger:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   .acc-chevron {
     width: 15px; height: 15px;
     flex: none;
@@ -137,6 +139,9 @@
     padding: 15px 20px;
     font-size: 15px; line-height: 22.5px; font-weight: 400;
     color: var(--content-text);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acc-chevron, .acc-content { transition: none; }
   }
 </style>
 </head>

@@ -8,8 +8,8 @@
 - 临摹沙盒与截图属过程文件，不入库（放 goal-3 hidden_files/design-learning/ 下按日期存）。
 
 ## 检索与使用
-- 做生产级工具类界面（SaaS、面板、命令菜单、表单、数据表）时，先查本库命中的模式，按其 tokens 与 state_deltas 落地。
-- 本库管「真实产品怎么做的」；做法卡（component-recipes）管动效机制；判断仍以 design-contract.md 为正本，冲突时契约优先。
+- **机读索引优先**：做生产级工具类界面或任何 L1a+ 任务时，先查 `patterns/index.json`（含 `category` / `tags` / `stack` / `key_tokens` / `when_to_use` / `avoid_when`），命中后再读对应 `<pattern_id>.md` 的 Tokens 与纯净代码。
+- 本库管「真实产品怎么做的」；做法卡（`research/recipes-index.json` / `component-recipes`）管动效机制；判断仍以 `design-contract.md` 为正本，冲突时契约优先。
 - 模式里的通用结论（克制点、层级手段）可按契约晋升规则提进 design-lessons.md；anti_patterns 里的禁止手法可入 design-anti-examples.md。
 
 ## 索引
@@ -21,3 +21,8 @@
 - `base-ui-switch` — Base UI Switch 开关 — 方形直角开关：轨道 36×20px、圆角 0、阴影 none、开/关黑白互换、滑块行程 16px、hover/active/disabled 零差值、focus-visible 2px outline（2026-11-25，第 1 轮盲审即通过）
 - `checklist-design-home` — Checklist Design 首页清单列表 — 全站无边框无阴影：三级明度阶梯＋文字透明度阶梯分层、五色面板等明度 tint、药丸 hover 白 70%→纯白＋scale 1.04、圆角三档 12/16/24（2026-11-25，2 轮盲审通过；专有字体与图标占位、精选卡随机抽取记已知限制）
 - `ramp-pricing` — Ramp 定价区三档卡片 — 全 weight 400 字阶、卡片圆角 8px 阴影 none、Plus 整圈 3px 柠檬黄边框、CTA hover 只变背景明度、原版 H1 源码显式 `<br>` 断行（2026-11-25，3 轮盲审结构层通过；脱敏改写、logo 标记缺失、卡高 +102px 记已知限制）
+- `data-table-dense` — 高密度可排序数据表（LIM B2B 基准）— 粘性表头、横向 1px 发丝线（无竖线斑马纹）、`tabular-nums` 右对齐、复选 `24×24px` 触控热区＋动态批量栏（2026-11-29，Playwright + `design-gate` 双视口全绿）
+- `filter-command-bar` — 多条件紧凑筛选与搜索组合条（LIM B2B 基准）— `16px` 搜索框、环境选择、瞬时状态分段与 `24×24px` 可移除条件芯片＋结果计数（2026-11-29，Playwright + `design-gate` 双视口全绿）
+- `inline-validation-form` — 复杂表单行内校验与防重提交（LIM B2B 基准）— `16px` 输入、失焦即验＋实时消错、`--ds-danger` 仅边/字（无红底洗版）、提交精确聚焦首个报错字段、不阻断粘贴（2026-11-29，Playwright + `design-gate` 双视口全绿）
+- `detail-sheet-drawer` — 右侧详情抽屉（LIM B2B 基准）— 原生 `<dialog>.showModal()` + `overscroll-behavior: contain`、纯位移无透底淡入、Esc/背板关闭后焦点精确归还触发按钮（2026-11-29，Playwright 隐藏/打开全态 + `design-gate` 全绿）
+- `async-states-trio` — 异步三态标准件（LIM B2B 基准）— 等高 64px 骨架加载（减动效静止）、带下一步主动作空态、仅红边局部错误恢复重试（2026-11-29，Playwright 三态切换 + `design-gate` 全绿）

@@ -1,0 +1,43 @@
+{
+  "name": "lim-design-system",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LIM DESIGN personal design system, verified UI pattern/aesthetics library, and deterministic gate/asset/color toolchain.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KALLO926/design-system.git"
+  },
+  "keywords": [
+    "design-system",
+    "oklch",
+    "design-gate",
+    "wcag",
+    "ui-patterns"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "npm run lint && npm test && npm run verify:v31",
+    "lint": "node tools/aesthetics-lint.mjs",
+    "test": "node tools/test-learning-system.mjs",
+    "verify:v31": "node tools/verify-v31-suite.mjs",
+    "gate:prd": "node tools/prd-gate.mjs",
+    "gate:ui": "node tools/design-gate.mjs",
+    "review:pack": "node tools/blind-review-pack.mjs",
+    "report": "node tools/weekly-report.mjs",
+    "seed": "node tools/seed-direction.mjs",
+    "learn:discover": "node tools/auto-learn.mjs --discover --limit 6",
+    "learn:pick": "node tools/auto-learn.mjs --pick",
+    "query": "node tools/query-aesthetics.mjs",
+    "color": "node tools/color-tool.mjs",
+    "asset": "node tools/asset-tool.mjs",
+    "flow:check": "ego-browser nodejs -e \"await import('file:///f:/design-system/tools/ego-flow-check.mjs')\""
+  },
+  "dependencies": {
+    "culori": "^4.0.2",
+    "sharp": "^0.34.2",
+    "svgo": "^3.3.2"
+  }
+}

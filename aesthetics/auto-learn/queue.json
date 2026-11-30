@@ -1,0 +1,129 @@
+{
+  "version": "2.0",
+  "updated": "2026-11-28",
+  "purpose": "LIM DESIGN 每日自动学习发现源与单案例叶节点队列：仅收录单案例具体链接，目录索引站单独存于 discovery_channels。",
+  "discovery_channels": [
+    {
+      "id": "typographic-posters",
+      "url": "https://www.typographicposters.com/",
+      "domain_type": "poster-typography",
+      "note": "发现渠道：瑞士与当代网格海报，须点进单张作品再学习"
+    },
+    {
+      "id": "minimal-gallery",
+      "url": "https://minimal.gallery/",
+      "domain_type": "web-design",
+      "note": "发现渠道：极简品牌官网目录（国内偶发超时），严禁拿目录本身作学习本体"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "codrops",
+      "name": "Codrops (Tympanus)",
+      "url": "https://tympanus.net/codrops/feed/",
+      "domain_type": "interactive-motion",
+      "enabled": true
+    },
+    {
+      "id": "bpando",
+      "name": "BP&O (Branding, Packaging & Opinion)",
+      "url": "https://bpando.org/feed/",
+      "domain_type": "poster-typography",
+      "enabled": true
+    },
+    {
+      "id": "itsnicethat",
+      "name": "It's Nice That (Graphic & Poster Design)",
+      "url": "https://www.itsnicethat.com/rss",
+      "domain_type": "poster-typography",
+      "enabled": false
+    },
+    {
+      "id": "smashing-design",
+      "name": "Smashing Magazine (Web Design & UI)",
+      "url": "https://www.smashingmagazine.com/feed/",
+      "domain_type": "web-design",
+      "enabled": true
+    },
+    {
+      "id": "fontsinuse",
+      "name": "Fonts In Use (Editorial & Poster Typography)",
+      "url": "https://fontsinuse.com/feed",
+      "domain_type": "poster-typography",
+      "enabled": true
+    }
+  ],
+  "queue": [
+    {
+      "id": "codrops-sliding-tiles-a-sticky-note-in-the-wind-an",
+      "title": "Sliding Tiles, a Sticky Note in the Wind and a Clock Full of Shapes: Building Loopsii",
+      "url": "https://tympanus.net/codrops/2026/11/28/loopsii/",
+      "domain_type": "interactive-motion",
+      "source_channel": "codrops",
+      "discovered_at": "2026-11-28",
+      "status": "learned",
+      "note": "拆解笔记 2026-11-28-codrops-loopsii-grid-motion.md；新增 grid-unit-css-vars-reversible-choreography 与 small-sharp-image-once-gpu-blur-dither",
+      "updated_at": "2026-11-28"
+    },
+    {
+      "id": "codrops-build-like-an-agency-think-as-an-individua",
+      "title": "Build Like an Agency, Think as an Individual: Introducing Neue Academy",
+      "url": "https://tympanus.net/codrops/2026/11/27/neue-academy/",
+      "domain_type": "interactive-motion",
+      "source_channel": "codrops",
+      "discovered_at": "2026-11-28",
+      "status": "learned",
+      "note": "已在 2026-11-28-neue-academy-collage-and-type.md 完成深度拆解与单文件原语",
+      "updated_at": "2026-11-28"
+    },
+    {
+      "id": "bpando-play-studio-gives-midlife-women-s-healthca",
+      "title": "Play Studio gives midlife women’s healthcare brand Midi a bold new identity inspired by protest",
+      "url": "https://bpando.org/2026/11/26/play-studio-midlife-womens-healthcare-brand-midi-identity-protest/",
+      "domain_type": "poster-typography",
+      "source_channel": "bpando",
+      "discovered_at": "2026-11-28",
+      "status": "learned",
+      "note": "拆解笔记 2026-11-28-bpando-midi-protest-poster-typography.md；新增 inline-pill-spec-tokens-in-display-copy 与 high-contrast-diptych-pairing-attitude-and-spec",
+      "updated_at": "2026-11-28"
+    },
+    {
+      "id": "bpando-when-packaging-heads-west",
+      "title": "When Packaging Heads West",
+      "url": "https://bpando.org/2026/11/25/when-packaging-heads-west/",
+      "domain_type": "poster-typography",
+      "source_channel": "bpando",
+      "discovered_at": "2026-11-28",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": "smashing-design-ai-sped-up-the-build-how-can-accessibility",
+      "title": "AI Sped Up The Build: How Can Accessibility Testing Keep Up?",
+      "url": "https://smashingmagazine.com/2026/11/ai-sped-up-build-how-can-accessibility-testing-keep-up/",
+      "domain_type": "web-design",
+      "source_channel": "smashing-design",
+      "discovered_at": "2026-11-28",
+      "status": "pending",
+      "note": ""
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-28",
+      "id": "bpando-play-studio-gives-midlife-women-s-healthca",
+      "domain_type": "poster-typography",
+      "mode": "deep",
+      "url": "https://bpando.org/2026/11/26/play-studio-midlife-womens-healthcare-brand-midi-identity-protest/",
+      "note": "拆解笔记 2026-11-28-bpando-midi-protest-poster-typography.md；新增 inline-pill-spec-tokens-in-display-copy 与 high-contrast-diptych-pairing-attitude-and-spec"
+    },
+    {
+      "date": "2026-11-28",
+      "id": "codrops-sliding-tiles-a-sticky-note-in-the-wind-an",
+      "domain_type": "interactive-motion",
+      "mode": "deep",
+      "url": "https://tympanus.net/codrops/2026/11/28/loopsii/",
+      "note": "拆解笔记 2026-11-28-codrops-loopsii-grid-motion.md；新增 grid-unit-css-vars-reversible-choreography 与 small-sharp-image-once-gpu-blur-dither"
+    }
+  ]
+}

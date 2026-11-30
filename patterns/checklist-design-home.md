@@ -217,6 +217,9 @@ margin: 0 8px; border-radius: 12px; font-size: 16px;
 transition: background-color 0.1s var(--ease);}
 .overlay-row:hover { background: rgba(0,0,0,.06);}
 .overlay-row.active { background: rgba(0,0,0,.08);}
+/* v3.1 契约合规加固：补齐键盘焦点环与 prefers-reduced-motion */
+:focus-visible { outline: 2px solid #26211c; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>

@@ -166,12 +166,12 @@
     height: 43px; width: 100%;
     background: rgba(33, 33, 33, 0.024);
     border: 1px solid rgba(33, 33, 33, 0.1); border-radius: 6px;
-    font-size: 15px; line-height: 22.5px; font-family: inherit; color: var(--ink);
+    font-size: 16px; line-height: 24px; font-family: inherit; color: var(--ink);
     text-align: center;
     transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
   input[type="email"]::placeholder { color: var(--hushed); }
-  input[type="email"]:focus { outline: 0; border-color: rgba(33, 33, 33, 0.2); }
+  input[type="email"]:focus:not(:focus-visible) { outline: 0; border-color: rgba(33, 33, 33, 0.35); }
   .cta {
     height: 42px; border: none; border-radius: 6px; cursor: pointer;
     display: flex; align-items: center; justify-content: center; text-align: center;
@@ -179,7 +179,7 @@
     padding: 0 20px; width: 100%;
     transition: background-color 300ms ease-in-out, color 300ms ease-in-out, box-shadow 300ms ease-in-out;
   }
-  .cta:focus { outline: 0; box-shadow: rgba(255, 255, 255, 0.2) 0 0 0 4px; }
+  .cta:focus:not(:focus-visible) { outline: 0; box-shadow: rgba(255, 255, 255, 0.2) 0 0 0 4px; }
   .cta--free { background: var(--gray-light); color: var(--hushed); }
   .cta--free:hover { background: var(--line); }
   .cta--plus { background: var(--solar); color: var(--ink); }
@@ -210,6 +210,9 @@
     .sub { font-size: 18px; line-height: 22px; margin-top: 24px; }
     .grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 40px; }
   }
+  /* v3.1 契约合规加固：补齐 :focus-visible 与减弱动态降级 */
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cta, input[type="email"] { transition: none; } }
 </style>
 </head>
 <body>

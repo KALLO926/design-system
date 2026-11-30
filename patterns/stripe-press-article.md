@@ -235,6 +235,7 @@
     .bib-list .kind{display:none}
     .bib-list .btitle{padding-right:0}
   }
+  @media (prefers-reduced-motion:reduce){.nav-links div{transition:none}}
 </style>
 </head>
 <body>

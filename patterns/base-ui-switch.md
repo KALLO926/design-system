@@ -90,12 +90,18 @@ transition: background-color 0.15s ease;
 .switch:focus-visible {
 outline: 2px solid var(--ink); outline-offset: 2px;
 }
+/* v3.1 契约合规加固：补齐禁用态全站统一 opacity 与减弱动态降级 */
+.switch:disabled, .switch[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .switch .thumb {
 width: 14px; height: 14px; border-radius: 0;
 background: var(--ink);
 transition: translate 0.15s ease, background-color 0.15s ease;
 }
 .switch[data-checked] .thumb { translate: 16px 0; background: #fff;}
+
+@media (prefers-reduced-motion: reduce) {
+.switch, .switch .thumb { transition: none; }
+}
 
 @media (prefers-color-scheme: dark) {
 body { background: var(--ink); color: #fff;}

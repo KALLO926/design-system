@@ -62,4 +62,4 @@ triggers:
 1. **落盘代码回跑校验（2026-11-25 新增防损坏门）**：将纯净代码写入 `patterns/<pattern_id>.md` 第 6 节后，**必须从最终落盘的 `.md` 文件中抽出第 6 节代码块重新检查/渲染一遍**，至少验证：
    - 无 CSS 语法拼接损坏（如丢失空格导致 `.switch.thumb`、`transform.15s`、`background-color.15s` 等失效规则）；
    - 所有自定义样式选择器在自身 HTML 中至少命中 1 个节点（状态类除外）。
-2. **沉淀与失败归档**：按 `patterns/REPORT-TEMPLATE.md` 落盘，并更新 `patterns/README.md` 索引与 `research/learning-sources.md` 状态表；未通过结构层验证的草稿丢弃不入库，但须在当日日志与短消息记一句**失败卡点**。
+2. **沉淀与失败归档**：按 `patterns/REPORT-TEMPLATE.md` 落盘，并同步更新 `patterns/index.json`、`patterns/README.md` 索引与 `research/learning-sources.md` 状态表；未通过结构层验证的草稿丢弃不入库，但须在当日日志与短消息记一句**失败卡点**。

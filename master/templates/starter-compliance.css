@@ -1,0 +1,138 @@
+/* ==========================================================================
+   LIM DESIGN v3.1 Compliance Starter CSS (Zero-Style Defensive Baseline)
+   目的：把「焦点环、16px 输入防缩放、禁用透明度、弹窗防滚动穿透、tabular-nums、
+        图片保真、prefers-reduced-motion」等隐形工程底线基础设施化，
+        绝不预设字体风格、字阶张力、布局骨架或品牌色彩。
+   配合：先运行 `node tools/color-tool.mjs --derive "<主色>" --mode both`
+        粘贴 9+6 双层 `:root` 变量块到文件顶部，再引用本底板。
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ds-bg-page, oklch(0.975 0.004 250));
+  color: var(--ds-text-primary, oklch(0.19 0.01 250));
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 键盘独立焦点环：仅键盘触发，保证 >=3:1 对比且不被 overflow:hidden 裁死 */
+:focus-visible {
+  outline: 2px solid var(--ds-accent, currentColor);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 触控防双击延迟 + 重置浏览器按钮默认 13.3333px 小字 */
+a,
+button,
+[role="button"],
+summary,
+select {
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+}
+
+/* 移动端表单 >=16px 防 iOS 自动放大，同时显式绑定控件描边与报错态边界 */
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+textarea,
+select {
+  font-size: max(16px, 1rem);
+  font-family: inherit;
+  color: var(--ds-text-primary);
+  border-color: var(--ds-border);
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--ds-danger);
+  color: var(--ds-danger);
+}
+
+/* 全站统一禁用态 */
+:disabled,
+[aria-disabled="true"],
+[data-disabled="true"],
+[data-disabled] {
+  opacity: var(--ds-disabled-opacity, 0.5);
+  cursor: not-allowed;
+}
+
+/* 数据表与 KPI 数字防跳动 */
+table,
+.kpi,
+[data-ds-metric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 原生弹窗与浮层防滚动穿透 + 平滑进场（严格遵守唯一缓动与 <=0.5s 上限） */
+dialog,
+[role="dialog"],
+[popover] {
+  overscroll-behavior: contain;
+  color: var(--ds-text-primary);
+  background-color: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: calc(var(--ds-radius-unit, 6px) * 2);
+}
+
+dialog::backdrop,
+[popover]::backdrop {
+  background: var(--ds-scrim, oklch(0.14 0.005 250 / 0.62));
+}
+
+dialog[open],
+[popover]:popover-open {
+  transition: opacity 0.2s var(--ds-ease, ease-out), transform 0.2s var(--ds-ease, ease-out), overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+@starting-style {
+  dialog[open],
+  [popover]:popover-open {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* 图片默认不溢出、不变形（配 object-fit: cover 需给容器明确比例） */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img:not([data-ds-cover]) {
+  height: auto;
+}
+
+/* 静态等价降级（非空规则，满足 design-gate G10 校验） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

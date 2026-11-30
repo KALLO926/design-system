@@ -1,50 +1,45 @@
-# 贾维斯设计工作体系总览（2026-11-25 v2.3 优化版）
+# LIM DESIGN 体系总览（v3.1）
 
-一份文档看全：现行技能、判断规范、四步纯净流水线与学习治理闭环。本版基于 2026-11-25 仓库源码级审计完成重构。
+一份文档看全：四层架构、统一五步门禁流水线与治理闭环。本版完成契约减负、9+6 双层 OKLCH `:root` 接口统一、`prd-gate` + `design-gate v3.1` 全状态门禁收口与四处流水线文档对齐。
 
 ## 一、全景：四层
 
 | 层 | 职责 | 核心物件 |
 |---|---|---|
-| 判断层 | 定义「什么算好、什么不许」 | `contract/design-contract.md`、`design-lessons.md`、`design-anti-examples.md`、`master/design-system-master_v2.3.md` |
-| 执行层 | 实际设计交付链 | 四步纯净流水线 ＋ `skills/SKILLS-ROUTING.md` ＋ 各技能 `LOCAL-NOTE.md` |
-| 学习层 | 持续积累已验证模式与资产 | `ui-pattern-learner`、模式库（6 条）、做法卡（78 张带风险/栈标签）、状态化素材池 |
-| 治理层 | 防膨胀、防冲突、量化闭环 | 契约双上限、规则代码化下沉、每周五 4 指标复盘、回收站清退 |
+| 判断层 | 定义「什么算好、什么不许」 | `contract/design-contract.md`、`design-anti-examples.md`、`design-lessons.md`、`contract/anchors/`、`master/design-system-master_v3.0.md` |
+| 执行层 | 实际设计交付链 | `skills/runtime/` 编译卡 ＋ `master/templates/starter-compliance.css` ＋ `tools/`（`prd-gate` / `seed-direction` / `color-tool` / `asset-tool` / `design-gate` / `blind-review-pack` / `weekly-report`）＋ `skills/SKILLS-ROUTING.md` |
+| 学习层 | 持续积累已验证模式与审美资产 | `ui-pattern-learner`、`patterns/index.json`（11 条，含 B 端 5 模式）、`research/recipes-index.json`（78 张，25 张原生/CSS·WAAPI 可用，17 张高危默认屏蔽）、`aesthetics/`（22 站目录、18 条启发式、6 份原语与 8 份笔记） |
+| 治理层 | 防膨胀、防冲突、量化闭环 | 契约双上限、规则代码化下沉（`design-gate.mjs` `G00`–`G19` + `aesthetics-lint.mjs` `L01`–`L10`）、`contract/metrics-ledger.jsonl` ＋ `tools/weekly-report.mjs` 周五 4 指标复盘 |
 
-## 二、判断层：分层加载（不再全量灌入）
+## 二、判断层：分层加载
 
 | 文件 | 现行定位 | 常规任务加载时机 | 容量约束 |
 |---|---|---|---|
-| `contract/design-contract.md` | **唯一判断正本**（仅收审美与验收红线） | 每次任务＋每日自学习**必读** | ≤95 行且 ≤4,500 字（留 ≥20 行余量） |
+| `contract/design-contract.md` | **唯一判断正本**（仅收审美与验收红线） | 每次任务＋每日自学习**必读** | ≤95 行且 ≤4,500 字 |
 | `contract/design-anti-examples.md` | 否决手法速查表（含聚合标本＋二阶默认） | 每次任务＋盲审标尺包**必读** | ≤80 行 |
-| `contract/design-lessons.md` | 活跃教训缓冲区（已晋升项归档至 `archive/`） | 开工按需扫读，周五强制分流 | ≤80 行 |
-| `master/design-system-master_v2.3.md` | 流程、分级、模板与工具手册 | L2 启动、改流程、周五复盘**按需查阅** | 不随 L0/L1a 全量载入 |
+| `contract/design-lessons.md` | 活跃教训缓冲区（已晋升项归档至 `contract/archive/`） | 开工按需扫读，周五强制分流 | ≤80 行 |
+| `contract/anchors/` | 盲审反例锚点（仅放 2–4 张反例图，不放好样张防带偏） | 盲审子 Agent 启动时注入 | 总计 < 500KB（无图自动降级） |
+| `master/design-system-master_v3.0.md` | 流程、分级、15 槽 `:root` 契约与工具手册 | L2 启动、改流程、周五复盘**按需查阅** | 不随 L0/L1a 全量载入 |
 
-## 三、执行层：四步纯净流水线（替代原六步冲突链）
+## 三、执行层：统一五步门禁流水线（Gate 1–5）
 
-| 步 | 环节 | 技能 / 工具 | 说明 |
+| 门禁步 | 环节 | 入口 / 工具 | 核心产出与硬门槛 |
 |---|---|---|---|
-| 1 | 定向与原型 | `frontend-design` ＋ `gemini-frontend-design` 原型附录 | 定方向、骨架、唯一缓动；遵循 `LOCAL-NOTE.md` 禁用 `forest` 绿底 |
-| 2 | 制作与减法自查 | 制作方（先查内库＋填开工声明＋7 格色板） | 全页一底到底；减法四查后进门 |
-| 3 | 工艺双闸门（前置！） | `impeccable`（仅机检 Hook）＋ `unslop`（仅 `signs.md` + `tokens.md`） | **先拦低成本确定性与 Token 级 slop**，未过原地返修；镜像无脚本时用 `unslop` 清单＋实测替代 |
-| 4 | 语义审核＋受控盲审 | `better-interface` ＋ 带 30 行标尺包盲审 | 吸收 `web-design-guidelines` 独有工程项；盲审隔离过程但对齐 kk 红线 |
-
-**降级/退出常驻项**（详情见 `skills/SKILLS-ROUTING.md`）：
-- `taste-skill`：因 `One section per screen`（PPT 冲突）、`sand|sky|sage` 底色发牌与 `Stop` Hook 冲突，移出常驻流水线，仅按需取用 `copy-lint` / `copy-voice`。
-- `ui-ux-pro-max`：移出常驻，降为点名查 UX/图表/图标词典，禁用 `--design-system` 与 `MASTER.md`。
-- `web-design-guidelines`：规则已由 `better-interface` 覆盖并消除 `WebFetch` / `Title Case` 冲突，降为备查。
-- `local_self_hosted_fonts`：与契约单文件中文降级系统栈规则冲突，**已清退**（2026-11-25 移入回收站）。
-- `emil-motion`：Emil 动效组**已合并（9 合 1，点名参考）**，正文为场景路由、原 9 个技能全文存 `references/`。
+| **Gate 1** | **需求收敛与轻量 PRD** | `master/templates/PRODUCT.template.md` + `node tools/prd-gate.mjs` | 按 L1a（1–3 节）/ L1b·L2（全 8 节 Showcase/Tool 双轨）落盘 `PRODUCT.md`，须过 **`prd-gate` 零 P0** |
+| **Gate 2** | **灵感发散、定调与资产构图** | `skills/runtime/step1-direction.md` + `query-aesthetics` + `seed-direction` + `color-tool` + `asset-tool` / `EGO Lite` | 真实参考量测 + 正交发散 + 同源选片 + `DESIGN.md`（无字剪影＋9+6 `:root` 色表）→ **✋ 带图/动图确认后写代码** |
+| **Gate 3** | **精工实现与前置机检** | `master/templates/starter-compliance.css` + `node tools/design-gate.mjs` | 三层规则 `G00`–`G19`（P0 焦点真聚焦/对比度/压图/溢出/无障碍/图比例/离线字体；P1 靶标/弹窗/Token 等），**零 P0 放行** |
+| **Gate 4** | **轻量语义审查** | `skills/runtime/step4-semantic-review.md` | 仅查机器查不出的 **6 项**语义问题（视线顺序、文案、边缘态、删除优先重构、真实认知摩擦、原创度/同源） |
+| **Gate 5** | **受控校准盲审** | 无过程上下文子 Agent ＋ ≤30 行标尺包 ＋ `contract/anchors/` | L1b/L2 方向切片走 `(A,B)/(B,A)` 成对交换；交付走「盲读反推＋硬红线二值＋首屏延续核对」（熔断 ≤3 轮） |
 
 ## 四、任务流与分级（L0 / L1a / L1b / L2）
 
-1. **分级**：L0 微调（免方向与盲审）；**L1a 体系内延展**（复用母版，免方向稿，单轮受控盲审）；**L1b 常规新设计**（2 个首屏＋核心区高保真切片）；L2 旗舰级（3 个实质分化切片＋全量资产盘点＋四门验收）。
-2. **消费闭环**：L1a+ 开工前先查内库，在《开工声明》必填 `内库引用`，L1a+ 必附 7 格 OKLCH 色板功能表（强调色标资产采样部位）。
-3. **验收**：减法自查 → 工艺双闸门前置 → `better-interface` 审核 → 受控盲审（熔断 ≤3 轮）→ 四态/三态实测 → 双通道交付（单文件 `.html` 换版本号防缓存 ＋ Space 版）。
+1. **分级**：L0 微调（`design-gate` 机检后交付）；L1a 体系内延展（PRD 1–3 节、复用母版、单轮锚定盲审）；L1b 常规新设计（2 个实质分化切片成对盲审筛选）；L2 旗舰级（3 个实质分化切片＋全量资产盘点＋完整五步门禁）。
+2. **消费闭环**：L1a+ 开工前按场景运行 `node tools/query-aesthetics.mjs --stage step1-direction --surface <showcase|tool> --with-patterns --with-recipes`（核对 `break_when` 与 `conflicts_with`），使用 `node tools/color-tool.mjs --derive "<主色>" --mode both` 生成 9+6 双层 `:root` 契约块。
+3. **双通道交付**：单文件 `.html`（换版本号防缓存 ＋ 离线降级系统栈，可选 `--vanilla-only` 直筛原生动效）＋ 工程/Space 版。
 
-## 五、学习层与治理闭环
+## 五、资产库与治理闭环
 
-- **模式库（`patterns/`）**：已正式入库 **6 条**（`shadcn-command`、`radix-accordion`、`stripe-press-article`、`base-ui-switch`、`checklist-design-home`、`ramp-pricing`）；Step 5 新增「第 6 节落盘代码回跑校验」防 CSS 选择器损坏，分层验收将结构层 P0 与资产层已知限制物理分表。
-- **每日节奏**：1 个精学入库 ＋ 2 个轻采样或项目定向采风；素材池 `research/learning-sources.md` 改为状态追踪表，避开强登录墙与已失证资产陷阱。
-- **做法卡（`research/component-recipes-2026-11-20.md`）**：全部 78 张补齐 `[HTML原生可用]` / `[React/Motion耦合]` 栈标签，17 张高危装饰卡标红 `[⚠️ 契约高危]`。
-- **周五复盘**：固定追踪 4 指标——kk 一次通过率、盲审平均返工轮次、规则代码化率、内库消费率。
+- **模式库（`patterns/`）**：已正式入库 **11 条**（含 5 条 Playwright 全绿验证的 B 端高密度模式），同步维护含 `surface` / `used_in` 的机读索引 `patterns/index.json`。
+- **做法卡（`research/recipes-index.json`）**：78 张卡片全部建立机读索引，其中 25 张支持零依赖 HTML/CSS/WAAPI 直接落地（含 15 张 `vanilla_ready` 双轨升级），17 张高危装饰卡标记 `default_visible: false` 默认过滤。
+- **审美与启发式库（`aesthetics/`）**：收录 22 站源码目录（`showcase-catalog.md` / `index.json`）、18 条场景化启发式（`heuristics.json` v2.1）、6 份单文件原语（`primitives/`）、8 份拆解笔记（`notes/`），配套 `query-aesthetics.mjs` v3.1、`aesthetics-lint.mjs`（`L01`–`L10`）及自动化测试（`npm run check`）。
+- **观测账本与周五 4 指标（`tools/weekly-report.mjs`）**：通过 `contract/metrics-ledger.jsonl` 自动追踪 kk 一次通过率、盲审平均返工轮次、规则代码化率与内库消费率，并回填 `validated_in` / `used_in`。

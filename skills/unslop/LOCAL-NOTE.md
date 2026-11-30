@@ -1,7 +1,7 @@
-# 本地定位说明（2026-11-25：Token 工艺审计清单转正入常驻第 3 步）
+# 本地定位说明（2026-11-25：Token 工艺审计清单收口进确定性机检）
 
 - **现行定位（一分为二）**：
-  1. **常驻流水线第 3 步（工艺双闸门之一）**：抽用 `references/signs.md` 与 `references/tokens.md` 作为 **Token 级工艺审计表**，与 `impeccable` 机检并行前置。依据：2026-11-24 渴茶官网实证三轮盲审全部漏检 `font-weight: 600`、`.1em` 字距、`12.5px` 离阶字号、`.7s` 入场超时等 Token 级 slop，唯靠本审计表检出。
+  1. **常驻流水线第 3 步（确定性机检语义底本）**：其核心 Token 与工艺红线（`font-weight: 600`、`.1em` 字距、离阶字号、超时动效、`transition: all`）已代码化收口进 `tools/design-gate.mjs`；本目录 `references/signs.md` 与 `tokens.md` 作为人工/语义补充对照，不再让 LLM 逐行硬读代替机检。依据：2026-11-24 渴茶官网实证三轮盲审全漏检，唯靠 Token 级审计检出。
   2. **完整 9-pass 去 AI 味重构流程**：保持点名触发，不强行覆盖正常设计的方向与节奏。
 - **与本地契约的冲突覆写**：
   1. **禁用纸感与暖米/绿底倾向**：上游 `SKILL.md` 提及 `near paper and ink` 或按世界观把 landing page 底面染暖/染绿——本地一律服从 `design-contract.md`「禁纸面风」「禁墨绿/米黄底」「底面中性阶 OKLCH `C ≤ 0.02`」。
