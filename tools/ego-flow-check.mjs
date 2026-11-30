@@ -1,14 +1,14 @@
 // LIM DESIGN — EGO Lite Silent Google Flow Health & Quota Check
 // Run via PowerShell:
 //   npm run flow:check
-//   (or: ego-browser nodejs -e "await import('file:///f:/design-system/tools/ego-flow-check.mjs')")
+//   (or: ego-browser nodejs -e "const {pathToFileURL}=await import('node:url'); await import(pathToFileURL('./tools/ego-flow-check.mjs').href)")
 
 if (typeof globalThis.taskSpace !== "function") {
   console.error(
     [
       "[ego-flow-check] 必须在 EGO Lite 运行时中执行，不可直接用普通 node 运行。",
       "请改用: npm run flow:check",
-      '或直接执行: ego-browser nodejs -e "await import(\'file:///f:/design-system/tools/ego-flow-check.mjs\')"',
+      '或直接执行: ego-browser nodejs -e "const {pathToFileURL}=await import(\'node:url\'); await import(pathToFileURL(\'./tools/ego-flow-check.mjs\').href)"',
       "完整静默生图步骤见: tools/ego-flow-workflow.md",
     ].join("\n")
   );

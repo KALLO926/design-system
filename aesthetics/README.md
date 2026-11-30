@@ -22,6 +22,7 @@
 - `index.json`：22 个源码集合的机读索引，按 `study_layer`（学习层级）与 `best_for_stage`（适用流水线阶段）标注。
 - `heuristics.json`：**核心经验库**——按设计难题/触发场景索引的可迁移决策单元（`when` / `instead_of` / `do` / `break_when`），供 Agent 做设计时直接检索消费。
 - `primitives/`：**可执行交互原语库（程序化记忆）**——剥离原站皮肤与重依赖后，用原生轻量代码重写并经浏览器实测跑通的交互机制模块（如双循环定格笔触、物理回缩轨迹），与 `heuristics.json` 的 `primitive` 字段双向绑定，确保不仅“懂道理”，还能“真做得出同样手感”。
+- `archetypes/`：**代表性视觉原型切片图（WebP）**——配合拆解笔记与启发式留存的关键区块紧凑视觉切片，避免引用不可移植的本机临时截图路径。
 - `auto-learn/`：**每日自动学习模块**——含多源发现队列（`queue.json`，覆盖网站设计、海报排版与创意交互 RSS 源）、无人值守执行手册（`PLAYBOOK.md`）与每日学习日志（`daily-log.md`），由 `tools/auto-learn.mjs` 驱动搜集、轮换选材与回写。
 - `notes/STUDY-TEMPLATE.md`：单篇源码审美拆解笔记模板（拆解记录存放在 `notes/<YYYY-MM-DD>-<slug>.md`）。
 
@@ -45,21 +46,20 @@
 
 ## 四、任务调用、治理门禁与回流闭环（确保学完真的用得上）
 
-### 1. 设计任务中按阶段一键召回（v3.0 智能加权排序 + `conflicts_with` 互斥提醒）
-支持中英文词边界分词、领域同义词扩展、相关性阈值防误召回与跨库联合检索（`--with-patterns`）：
-- **Step 1 定向构图期**：`node tools/query-aesthetics.mjs --stage step1-direction --query "<题材/难题>" --with-patterns`
+### 1. 设计任务中按阶段一键召回（v3.1 跨三库加权排序 + `--surface` 场景过滤 + `conflicts_with` 互斥提醒）
+支持中英文词边界分词、领域同义词扩展、场景过滤（`--surface showcase|tool|both`）与跨库联合检索（`--with-patterns` / `--with-recipes` / `--vanilla-only`）：
+- **Step 1 定向构图期**：`node tools/query-aesthetics.mjs --stage step1-direction --surface <showcase|tool> --query "<题材/难题>" --with-patterns`
 - **Step 2 细化配色与排版**：`node tools/query-aesthetics.mjs --stage step2-design --query "<关键词>"`
-- **Step 3 编码与交互实现**：`node tools/query-aesthetics.mjs --stage step3-code --query "<关键词>"`（命中带 `primitive` 的条目，直接读单文件原语代码改写）
+- **Step 3 编码与交互实现**：`node tools/query-aesthetics.mjs --stage step3-code --query "<关键词>" --with-recipes --vanilla-only`（命中带 `primitive` 的条目，直接读单文件原语代码改写）
 
 ### 2. 战后一键回流与置信度晋升
 - 实战生效回写（幂等去重，满 2 个不同项目自动升 `confidence: verified`）：  
-  `node tools/query-aesthetics.mjs --validate <id> --project <项目名>`
+  `node tools/query-aesthetics.mjs --validate <id> --project <项目名>`（或直接运行 `node tools/weekly-report.mjs --record ...` 一并记账回填）
 - 实战踩坑补边界：`node tools/query-aesthetics.mjs --add-break <id> --note "<边界说明>"`
 - 淘汰过时/翻车经验：`node tools/query-aesthetics.mjs --deprecate <id> --reason "<原因>"`
 
 ### 3. 自动化治理门禁（每次新增笔记/原语/经验后必跑）
-- `node tools/aesthetics-lint.mjs`：强制校验 `L01`–`L09`（Schema/枚举/对称 `conflicts_with`、零死链、零孤儿原语与笔记、单文件无外链且含 `prefers-reduced-motion`、`index.json` 与 `showcase-catalog.md` 双向一致、置信度门槛、`queue.json` 合法性及笔记模板结构）。
-- `node tools/test-learning-system.mjs`：一键运行五轮正向、对抗、召回基准、回写幂等与自动学习测试。
+- `npm run check`：一键执行 `repo-lint.mjs`（`R01`–`R05`）＋ `aesthetics-lint.mjs`（`L01`–`L10`）＋ `test-learning-system.mjs` ＋ `verify-v31-suite.mjs`。
 
 ### 4. 色彩校验与单文件资产处理（`package.json` 工具链）
 - **色彩与潘通核对（`culori`）**：

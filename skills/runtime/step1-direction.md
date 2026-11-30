@@ -19,7 +19,7 @@
    - **编码实现期（进入 Part C 后）**：运行 `node tools/query-aesthetics.mjs --stage step3-code --surface <showcase|tool> --with-patterns --with-recipes --query "<关键词>"`（单文件 `.html` 可加 `--vanilla-only` 直筛原生/CSS·WAAPI 写法），配合 `patterns/index.json` 与 `research/recipes-index.json`（默认过滤 `default_visible: false` 的 17 张高危装饰卡）。
    - **战后回流**：交付验收后运行 `node tools/weekly-report.mjs --record --project <项目名> ...` 写入 `contract/metrics-ledger.jsonl` 并自动回填 `heuristics.json` (`validated_in`) 与 `patterns/index.json` (`used_in`)；需单独追加边界或淘汰条目时跑 `--add-break` / `--deprecate` 并执行 `node tools/aesthetics-lint.mjs` 过门禁。
 2. **外部发散与真实参考双轨**：
-   - **有真实参考站时**：实看 1–2 个标杆官网实测截图与量测，记录色温、光影与骨架，禁止照搬数值。
+   - **有真实参考站时（法医级抓包 + 并排纠偏）**：先运行 `npm run learn:extract -- <url> --full`（Playwright + CDP 自动穿透开场幕布，提取计算态字重/OpenType/色值、WebGL/mix-blend-mode 与 DOM 坐标框）；复刻或迁移核心区后用 `npm run learn:diff -- <replica.html> <forensicsDir>` 生成原站 vs 复刻上下对比图与坐标差值，至少完成 1 轮视觉纠偏，再抽离技法卡入 `aesthetics/heuristics.json`。
    - **无明确参考、需要多方向发散（L1b 做 2 个 / L2 做 3 个）、或触发「连否熔断」时**：运行外部随机发散脚本获取正交候选（已内置契约硬禁区过滤）：
      `node tools/seed-direction.mjs --count <2|3> --type <showcase|tool|editorial|commerce>`
 3. **实质分化与连否熔断**：

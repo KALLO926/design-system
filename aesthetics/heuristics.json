@@ -700,6 +700,143 @@
       "confidence": "draft",
       "updated": "2026-11-29",
       "status": "active"
+    },
+    {
+      "id": "linear-510-weight-dark-product-stage",
+      "stage": "step1-direction",
+      "kind": "layout-rhythm",
+      "asset_vs_code": "code-only",
+      "context": [
+        "dark-saas",
+        "developer-tool",
+        "ai-workspace",
+        "product-homepage"
+      ],
+      "keywords": [
+        "暗黑产品官网",
+        "Linear风格",
+        "510字重",
+        "细线微光",
+        "活体工作台",
+        "Agent面板",
+        "高反差证言卡",
+        "linear",
+        "dark-mode",
+        "inter-variable",
+        "hairline",
+        "product-stage"
+      ],
+      "when": "设计高端暗色开发者工具、AI 协作平台或现代 B 端软件官网，想做出精密克制的工业软件质感而非廉价发光霓虹黑",
+      "instead_of": "用纯黑配粗白边框、大面积紫蓝光晕和静态截图冒充产品演示",
+      "do": "使用 #08090a 深灰黑底 + #f7f8f8 主字 + #8a8f98 弱字 + 1px rgba(255,255,255,0.08) 细线；标题与核心按钮采用 Inter Variable 510 字重配 OpenType \"cv01\",\"ss03\"；72px 顶栏下方留 200px 呼吸带再放 64px 左对齐标题；产品区用底部径向微光托起真实可交互工作台（左侧可切任务、右下角活体 Agent 流），中后段用冰紫渐变与 #d8ef14 荧光绿证言双卡打破暗色疲劳",
+      "break_when": "面向低对比老年群体、高密度纯白表格后台或品牌主色为强暖调的消费品站点",
+      "conflicts_with": [],
+      "source": "aesthetics/notes/2026-11-30-forensic-13-site-motion-synthesis.md",
+      "validated_in": [],
+      "confidence": "draft",
+      "updated": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "stripe-dual-blend-typography-over-webgl-silk",
+      "stage": "step3-code",
+      "kind": "material-shader",
+      "asset_vs_code": "code-only",
+      "context": [
+        "fintech-hero",
+        "webgl-gradient",
+        "optical-blend",
+        "light-canvas"
+      ],
+      "keywords": [
+        "流动彩带",
+        "丝带着色器",
+        "双层混色字",
+        "光学混合",
+        "浅色金融首屏",
+        "stripe",
+        "webgl2",
+        "glsl",
+        "mix-blend-mode",
+        "silk-ribbon"
+      ],
+      "when": "浅色高规格科技/金融官网首屏需要流动彩色 WebGL 丝带穿过标题下方，既要强色彩冲击又要保证白底与彩带交界处的文字锐利可读",
+      "instead_of": "用静态 PNG 渐变图垫底，或直接把黑字/白字硬压在流动彩带上导致交界处发脏发灰",
+      "do": "将 WebGL2 3 层折光丝带画布定位在首屏右侧并给左边缘乘以 smoothstep(0.02, 0.16, uv.x) 彻底消除裁切硬边；标题采用同坐标双层堆叠，底层用深蓝墨 #061b31 / #4f6b84 保白底清晰度，上层叠 mix-blend-mode: color-burn 令落在丝带上的字迹自动折射出电光紫光学层次",
+      "break_when": "纯暗色背景或低端无 WebGL 设备且未提供静态渐变降级时",
+      "conflicts_with": [],
+      "source": "aesthetics/notes/2026-11-30-forensic-13-site-motion-synthesis.md",
+      "validated_in": [],
+      "confidence": "draft",
+      "updated": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "obys-wheel-inertia-aperture-gallery",
+      "stage": "step3-code",
+      "kind": "interaction-physics",
+      "asset_vs_code": "asset-plus-code",
+      "context": [
+        "creative-portfolio",
+        "editorial-gallery",
+        "wheel-inertia",
+        "awwwards-showcase"
+      ],
+      "keywords": [
+        "动态画廊",
+        "滚轮惯性",
+        "双括号聚焦",
+        "胶片带",
+        "无滚动条官网",
+        "obys",
+        "awwwards",
+        "aperture",
+        "filmstrip",
+        "lerp"
+      ],
+      "when": "设计先锋创意机构、摄影师或视觉作品集首页，希望用整屏无滚动条的强记忆点交互取代常规纵向瀑布流",
+      "instead_of": "传统 3 列等比缩略图网格或普通横向轮播图",
+      "do": "锁死 100vw×100vh 纯白画布，左侧排 11px 紧凑项目目录并加底部渐隐遮罩；中央用 rAF lerp(0.12) 驱动多长宽比作品胶片带随滚轮/方向键/目录点击平滑滑动；中央固定一对几何双括号 ( )，进入括号的作品自动去灰显色，括号宽度随激活作品宽窄动态伸缩贴合",
+      "break_when": "需要 SEO 长文阅读、多维度表格筛选或移动端高频表单输入的业务系统",
+      "conflicts_with": [],
+      "source": "aesthetics/notes/2026-11-30-forensic-13-site-motion-synthesis.md",
+      "validated_in": [],
+      "confidence": "draft",
+      "updated": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "cal-inline-live-widgets-in-display-headline",
+      "stage": "step2-design",
+      "kind": "color-type",
+      "asset_vs_code": "code-only",
+      "context": [
+        "swiss-light-saas",
+        "display-headline",
+        "inline-micro-widget",
+        "interactive-hero"
+      ],
+      "keywords": [
+        "标题内嵌组件",
+        "行内微件",
+        "活体时钟",
+        "预约胶囊",
+        "浅色SaaS首屏",
+        "cal",
+        "inline-widget",
+        "headline",
+        "micro-interaction"
+      ],
+      "when": "浅色极简 SaaS 首屏希望只靠大号标题就传达核心产品功能（如时间、协作、状态），避免落入“大标题 + 一段套话 + 一张静态后台截图”的俗套",
+      "instead_of": "纯文字大标题下方强行塞 3 个装饰图标徽章或普通静态插图",
+      "do": "将 72–80px 两行主标题设为 inline-flex 对齐基线，在关键动词/名词旁直接嵌入 1–2 个真实可点击的微缩产品组件（如可切时区的模拟指针时钟、可点击切换预约状态的确认卡片），同时严格限制高度与行高对齐并保证移动端自动换行不溢出",
+      "break_when": "多语种动态翻译导致语序频繁变化、或超窄屏未设置内联微件缩放断点时",
+      "conflicts_with": [],
+      "source": "aesthetics/notes/2026-11-30-forensic-13-site-motion-synthesis.md",
+      "validated_in": [],
+      "confidence": "draft",
+      "updated": "2026-11-30",
+      "status": "active"
     }
   ]
 }

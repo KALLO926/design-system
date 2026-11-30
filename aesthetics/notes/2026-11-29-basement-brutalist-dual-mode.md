@@ -60,12 +60,12 @@
 
 - **全新跨题材考题**：`ORBITAL FOUNDRY` 商业航天推进器与星载算力实验室官网
 - **视觉实拍证据**：
-  - 首屏暗黑实验室与 `HUMAN | MACHINE` 胶囊：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_bsmnt_hero.png`
-  - 非对称作品行与 `[Inspect Valkyrie-9]` 悬浮光标：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_bsmnt_missions.png`
-  - 全幅 `ORBITAL.26` 尾标：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_bsmnt_footer.png`
-  - 真实 `MACHINE` 机器视图切换：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_bsmnt_machine.png`
+  - 首屏暗黑实验室与 `HUMAN | MACHINE` 胶囊：`<session-evidence>/award_bsmnt_hero.png`
+  - 非对称作品行与 `[Inspect Valkyrie-9]` 悬浮光标：`<session-evidence>/award_bsmnt_missions.png`
+  - 全幅 `ORBITAL.26` 尾标：`<session-evidence>/award_bsmnt_footer.png`
+  - 真实 `MACHINE` 机器视图切换：`<session-evidence>/award_bsmnt_machine.png`
 - **无上下文视觉盲比结论**：`PASS`（无上下文 Awwwards 评审打分 **8.5 / 10 PASS**，验证悬浮光标、人机双视图切换与全幅尾标全部达标；已按评审建议将页脚底部留白加至 `128px` 避免与悬浮胶囊贴近）。
 - **2026-11-30 字体真实加载与真动效深度重构补验**：
   - 通过 `tools/asset-tool.mjs --subset-font` 内联开源可变字体 `SpaceGrotesk`（12.9 KB）与 `JetBrainsMono`（30.5 KB）WOFF2，零系统字体回退；`design-gate.mjs` 新增 **`G20`** 门禁校验实测 `displayFontLoaded: { family: "SpaceGrotesk", loaded: true }`，桌面与移动端均 **0 P0 / 0 P1**。
   - 补齐 6 项真实交互与动效：首屏 3D 透视视差 + 实时 HUD 坐标、NumberFlow 式纵向滚轮数字、`Telemetry (5)` 实时遥测浮层 + Web Audio 5 柱均衡器、作品行弹簧滞后光标 + `<dialog>` 任务检视抽屉与试车推力实时滑块、`ORBITAL.26` 非压缩真字体尾标，以及 **15 帧像素块 Canvas 快门擦除**切入 `MACHINE` 多端点 JSON 视图。
-  - **可播放动效实录证据（GIF）**：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\orbital_motion_proof.gif`（Playwright 实录 22 帧交互全链路）。
+  - **可播放动效实录证据（GIF）**：`<session-evidence>/orbital_motion_proof.gif`（Playwright 实录 22 帧交互全链路）。

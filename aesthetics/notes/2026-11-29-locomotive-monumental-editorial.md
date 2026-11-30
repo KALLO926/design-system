@@ -59,7 +59,7 @@
 
 - **全新跨题材考题**：`SOLSTICE ARCHIVE` 2026 建筑与声音艺术双年展官网
 - **视觉实拍证据**：
-  - 首屏钴蓝像素马赛克与反色字标：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_loco_hero.png`
-  - 作品行正中劈裂插图展开态：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_loco_split.png`
-  - 巨型坐标与 CAD 图符海报尾屏：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\award_loco_footer.png`
+  - 首屏钴蓝像素马赛克与反色字标：`<session-evidence>/award_loco_hero.png`
+  - 作品行正中劈裂插图展开态：`<session-evidence>/award_loco_split.png`
+  - 巨型坐标与 CAD 图符海报尾屏：`<session-evidence>/award_loco_footer.png`
 - **无上下文视觉盲比结论**：`PASS`（无上下文 Awwwards 评审打分 **8.0 / 10 PASS**，确认具备当代获奖级编辑部张力与辨识度；评审指出的未展开标题词间距缺失与顶栏透字已原地修平）。

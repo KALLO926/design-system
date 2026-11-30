@@ -19,7 +19,9 @@ ego-browser import --browser chrome --profile Default
 > Windows PowerShell 5.1 严禁向 `-e` 传多行脚本或中文；统一用 `await import('file:///...')` 加载 `.mjs` 文件。
 
 ```powershell
-ego-browser nodejs -e "await import('file:///f:/design-system/tools/ego-flow-check.mjs')"
+npm run flow:check
+# 等价跨平台写法：
+ego-browser nodejs -e "const {pathToFileURL}=await import('node:url'); await import(pathToFileURL('./tools/ego-flow-check.mjs').href)"
 ```
 
 预期输出：`loggedIn: true` 与当前可用 `Google Flow 点数` 及重置时间。

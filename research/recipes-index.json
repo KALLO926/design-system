@@ -10,7 +10,7 @@
       29,
       34
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 2,
@@ -23,7 +23,7 @@
       36,
       41
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 3,
@@ -36,7 +36,7 @@
       43,
       48
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 4,
@@ -49,7 +49,7 @@
       50,
       55
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 5,
@@ -62,7 +62,7 @@
       57,
       63
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "IntersectionObserver + rAF 三次缓出计数 + Intl.NumberFormat + tabular-nums（reduced-motion 直显终值）"
   },
@@ -77,7 +77,7 @@
       65,
       70
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 7,
@@ -90,7 +90,7 @@
       72,
       77
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 8,
@@ -103,7 +103,7 @@
       79,
       84
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 9,
@@ -116,7 +116,7 @@
       86,
       92
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "pointermove 阻尼 lerp + translate3d + (hover: hover) 与 reduced-motion 守卫"
   },
@@ -131,7 +131,7 @@
       94,
       98
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 11,
@@ -144,7 +144,7 @@
       100,
       104
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 12,
@@ -157,7 +157,7 @@
       106,
       111
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 13,
@@ -170,7 +170,7 @@
       113,
       119
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "纯 CSS @keyframes 波形/网格加载 + rAF 0.1s 真实计时显示 + role=\"status\""
   },
@@ -185,7 +185,7 @@
       125,
       131
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "DOM 完整保留原文防读屏缺失 + span 显隐定时器/steps() 光标（reduced-motion 全显）"
   },
@@ -200,7 +200,7 @@
       133,
       138
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 16,
@@ -213,7 +213,7 @@
       140,
       145
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 17,
@@ -226,7 +226,7 @@
       147,
       152
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 18,
@@ -239,7 +239,7 @@
       154,
       159
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 19,
@@ -252,7 +252,7 @@
       161,
       166
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 20,
@@ -265,7 +265,7 @@
       168,
       174
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "纯 CSS Grid auto-fit + 子卡 <=2 层嵌套 + 160ms 单轴微移"
   },
@@ -280,7 +280,7 @@
       176,
       182
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "原生 checkbox[role=\"switch\"] + CSS 弹簧曲线 translateX + :focus-visible 焦环"
   },
@@ -295,7 +295,7 @@
       184,
       189
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 23,
@@ -308,7 +308,7 @@
       191,
       197
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "原生 input[type=\"range\"] + CSS --pos 变量 + clip-path: inset 零延迟裁切"
   },
@@ -323,7 +323,7 @@
       199,
       205
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "WAAPI FLIP / 单背景滑块 transform: translateX + scaleX（仅动合成层）"
   },
@@ -338,7 +338,7 @@
       207,
       213
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 26,
@@ -351,7 +351,7 @@
       215,
       220
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 27,
@@ -364,7 +364,7 @@
       226,
       231
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 28,
@@ -377,7 +377,7 @@
       233,
       238
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 29,
@@ -390,7 +390,7 @@
       240,
       245
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 30,
@@ -403,7 +403,7 @@
       247,
       252
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 31,
@@ -416,7 +416,7 @@
       254,
       259
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 32,
@@ -429,7 +429,7 @@
       261,
       266
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 33,
@@ -442,7 +442,7 @@
       268,
       274
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "原生 <dialog>/[popover] + Arrow 键单轴 0s 选中切换（patterns/shadcn-command.md）"
   },
@@ -457,7 +457,7 @@
       276,
       282
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "Top-layer [popover=\"manual\"] + @starting-style 入场 + 定时与悬停暂停"
   },
@@ -472,7 +472,7 @@
       284,
       289
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 36,
@@ -485,7 +485,7 @@
       291,
       296
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 37,
@@ -498,7 +498,7 @@
       298,
       304
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "等高纯 CSS linear-gradient 斜向扫光（reduced-motion 自动变静态灰块）"
   },
@@ -513,7 +513,7 @@
       306,
       312
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "aria-pressed 切换 + WAAPI 滑块 + rAF tabular-nums 价格差值过渡"
   },
@@ -528,7 +528,7 @@
       314,
       319
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 40,
@@ -541,7 +541,7 @@
       325,
       329
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 41,
@@ -554,7 +554,7 @@
       331,
       336
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 42,
@@ -567,7 +567,7 @@
       338,
       343
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 43,
@@ -580,7 +580,7 @@
       345,
       350
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 44,
@@ -593,7 +593,7 @@
       352,
       357
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 45,
@@ -606,7 +606,7 @@
       359,
       364
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 46,
@@ -619,7 +619,7 @@
       366,
       371
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 47,
@@ -632,7 +632,7 @@
       373,
       379
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "原生 <details name=\"...\"> 互斥组 + interpolate-size / 0fr->1fr 平滑展开"
   },
@@ -647,7 +647,7 @@
       381,
       385
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 49,
@@ -660,7 +660,7 @@
       387,
       392
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 50,
@@ -673,7 +673,7 @@
       394,
       399
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 51,
@@ -686,7 +686,7 @@
       401,
       406
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 52,
@@ -699,7 +699,7 @@
       408,
       413
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 53,
@@ -712,7 +712,7 @@
       419,
       424
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 54,
@@ -725,7 +725,7 @@
       426,
       431
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 55,
@@ -738,7 +738,7 @@
       433,
       438
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 56,
@@ -751,7 +751,7 @@
       440,
       445
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 57,
@@ -764,7 +764,7 @@
       447,
       452
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 58,
@@ -777,7 +777,7 @@
       454,
       459
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 59,
@@ -790,7 +790,7 @@
       461,
       466
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 60,
@@ -803,7 +803,7 @@
       468,
       473
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 61,
@@ -816,7 +816,7 @@
       475,
       480
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 62,
@@ -829,7 +829,7 @@
       482,
       487
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 63,
@@ -842,7 +842,7 @@
       489,
       494
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 64,
@@ -855,7 +855,7 @@
       496,
       502
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "原生 <dialog> Top Layer + PointerEvent 下滑阈值关闭 + overscroll-behavior: contain"
   },
@@ -870,7 +870,7 @@
       504,
       509
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 66,
@@ -883,7 +883,7 @@
       515,
       520
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 67,
@@ -896,7 +896,7 @@
       522,
       527
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 68,
@@ -909,7 +909,7 @@
       529,
       534
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 69,
@@ -922,7 +922,7 @@
       536,
       541
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 70,
@@ -935,7 +935,7 @@
       543,
       548
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 71,
@@ -948,7 +948,7 @@
       550,
       555
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 72,
@@ -961,7 +961,7 @@
       557,
       562
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 73,
@@ -974,7 +974,7 @@
       564,
       569
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 74,
@@ -987,7 +987,7 @@
       571,
       576
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 75,
@@ -1000,7 +1000,7 @@
       578,
       583
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 76,
@@ -1013,7 +1013,7 @@
       585,
       590
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 77,
@@ -1026,7 +1026,7 @@
       592,
       597
     ],
-    "file": "research/component-recipes-2026-11-20.md"
+    "file": "research/component-recipes.md"
   },
   {
     "id": 78,
@@ -1039,7 +1039,7 @@
       599,
       605
     ],
-    "file": "research/component-recipes-2026-11-20.md",
+    "file": "research/component-recipes.md",
     "vanilla_ready": true,
     "vanilla_strategy": "CSS Scroll-Driven Animation animation-timeline: scroll() + JS scroll 兜底"
   }

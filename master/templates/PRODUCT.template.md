@@ -1,4 +1,4 @@
-# PRODUCT.md — 项目轻量设计 PRD（LIM DESIGN v3.0）
+# PRODUCT.md — 项目轻量设计 PRD（LIM DESIGN v3.1）
 
 > 定位：每个新项目（L1a+）的**唯一需求正本**，供人与 AI Agent 共读，不套用全局风格公式。
 > 分级与门禁：**L0** 跳过｜**L1a** 仅填第 1–3 节（豁免第 8 节，无未填占位符即放行）｜**L1b / L2** 填全 8 节，且必须通过 `node tools/prd-gate.mjs <PRODUCT.md>`（第 8 节硬体检 ≥ 5/6 且零 P0）方可进入灵感发散或写代码。

@@ -12,9 +12,9 @@
 ## 0. 视觉原图取证与反常识淘汰门（2026-11-29 强制必填）
 
 - **原站视觉截图路径**（主 Agent 已亲自 `read_file` 审图）：
-  - 首屏暗黑负空间与水平细线字标：`C:\Users\14589\.gemini\antigravity\brain\4dc12a3a-e5e5-4299-8764-7f0f6364db93\browser_sandbox\screenshots\step_12_shot_1_hero_desktop.png`
-  - 滚屏镂空大字 + 红光 LED 编号规格账本（`01–10`）：`C:\Users\14589\.gemini\antigravity\brain\4dc12a3a-e5e5-4299-8764-7f0f6364db93\browser_sandbox\screenshots\step_12_shot_2_scrolled_desktop.png`
-  - 商店高留白实拍网格：`C:\Users\14589\.gemini\antigravity\brain\4dc12a3a-e5e5-4299-8764-7f0f6364db93\browser_sandbox\screenshots\step_28_shot_2_store_grid.png`
+  - 首屏暗黑负空间与水平细线字标：`<session-evidence>/step_12_shot_1_hero_desktop.png`
+  - 滚屏镂空大字 + 红光 LED 编号规格账本（`01–10`）：`<session-evidence>/step_12_shot_2_scrolled_desktop.png`
+  - 商店高留白实拍网格：`<session-evidence>/step_28_shot_2_store_grid.png`
 - **反常识自检（核心增量证明）**：
   - 如果不写本条经验，普通 AI 接到「精密工业硬件/光学仪器官网」需求时，**几乎必然滑向深蓝灰 SaaS 模板**（居中胶囊标签 + 蓝白渐变 H1 + 一段套话 + 两个圆角 CTA 按钮 + 3 列圆角特性卡片，见下方基线图 A）。
   - 本次真正超出 AI 先验常识的视觉增量是**整套工业仪器展陈语法**：① 顶栏用无底无框的 CAD 线框图符 + 竖排小字取代常规导航栏与圆角 CTA；② 首屏上方 50%+ 纯黑 `#000000` 负空间只放紧凑的**水平 1px 细线分隔字标块 + 紧贴底行的微缩双语参数**，零套话、零按钮，硬件实拍从屏幕下缘无接缝切入；③ 特性区彻底放弃 3 列卡片，改用**镂空描边大字标 + 单列窄幅 `01–08` 红光 LED 编号细线账本**压在暗化微距摄影底图之上。
@@ -73,8 +73,8 @@
 ## 6. 学前 vs 学后视觉 A/B 盲比考核（强制必填）
 
 - **全新跨题材考题**：`KRONOS M-01` 精密工业光学与单色成像系统发布页（非音乐/合成器题材）
-- **学前基线图（Baseline，普通 AI 裸做）**：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\ab_baseline_hero.png`
+- **学前基线图（Baseline，普通 AI 裸做）**：`<session-evidence>/ab_baseline_hero.png`
 - **学后实验图（Treatment，应用本次所学 + Wikimedia CC 真实影棚素材）**：
-  - 首屏：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\ab_treatment_hero.png`
-  - 滚屏红光 LED 账本：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\ab_treatment_ledger.png`
+  - 首屏：`<session-evidence>/ab_treatment_hero.png`
+  - 滚屏红光 LED 账本：`<session-evidence>/ab_treatment_ledger.png`
 - **无上下文视觉盲比结论**：`PASS`（无上下文视觉评审员在不知 A/B 身份前提下打分：基线 A 均分 **2.1 / 10**，判定为普通深蓝 SaaS 模板；实验 B 均分 **8.3 / 10**，在视觉权威感、负空间张力、排版原创度与硬件材质真实感 4 个维度全面拉开多个档次；同时已按评审指出的细节修正了底部读数条在 340px 下的折行问题）。

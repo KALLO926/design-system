@@ -16,7 +16,7 @@ All notable changes to the **LIM DESIGN** system are documented in this file.
 
 ### Changed
 - **契约正本减负**：精简 [contract/design-contract.md](contract/design-contract.md) 至 62 行（余量 33 行），保持审美与验收红线零删减。
-- **单一五步门禁流水线收口**：对齐 [README.md](README.md)、[overview/design-work-system-overview.md](overview/design-work-system-overview.md)、[master/design-system-master_v3.0.md](master/design-system-master_v3.0.md) 与 [skills/SKILLS-ROUTING.md](skills/SKILLS-ROUTING.md)。
+- **单一五步门禁流水线收口**：对齐 [README.md](README.md)、[overview/design-work-system-overview.md](overview/design-work-system-overview.md)、[master/design-system-master.md](master/design-system-master.md) 与 [skills/SKILLS-ROUTING.md](skills/SKILLS-ROUTING.md)。
 - **技能降噪与冲突覆写**：将 `skills/taste-skill/` 冲突大文件迁至 [archive/skills-demoted/taste-skill/](archive/skills-demoted/taste-skill/)，为活跃外部技能补齐 `LOCAL-NOTE.md` 与 `skills/runtime/` 编译卡。
 - **既有模式合规修复**：补齐 `patterns/shadcn-command.md` 与 `patterns/base-ui-switch.md` 焦点环、`16px` 输入、选中对比度与禁用态。
 

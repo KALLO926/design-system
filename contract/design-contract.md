@@ -1,7 +1,7 @@
 # LIM DESIGN 设计判断契约（自学习与设计产出共用 · v3.1）
 
 定位：kk 的审美判断正本。只守底线与个人否决，具体视觉语言由各项目 `PRODUCT.md` + `DESIGN.md` 独立定调；与外部技能冲突时以本契约为准（kk 当场指令除外）。
-治理：流程、Token 接口与工具细则归 `master/design-system-master_v3.0.md`，待验证观察归 `contract/design-lessons.md`，否决详述归 `contract/design-anti-examples.md`。
+治理：流程、Token 接口与工具细则归 `master/design-system-master.md`，待验证观察归 `contract/design-lessons.md`，否决详述归 `contract/design-anti-examples.md`。
 容量：上限 **≤95 行且 ≤4,500 字**（常留 ≥20 行安全余量），单行简洁。
 
 ## 总纲

@@ -171,7 +171,7 @@ console.log('\n=== Suite 3 & 4: WU-14 B 端 5 模式 & WU-15 做法卡真实核�
 {
   // 校验全部 78 张卡片 line_range 是否精确指向 ## <id>.
   const recipesIdx = JSON.parse(fs.readFileSync(path.join(root, 'research', 'recipes-index.json'), 'utf8'));
-  const mdLines = fs.readFileSync(path.join(root, 'research', 'component-recipes-2026-11-20.md'), 'utf8').replace(/\r\n/g, '\n').split('\n');
+  const mdLines = fs.readFileSync(path.join(root, 'research', 'component-recipes.md'), 'utf8').replace(/\r\n/g, '\n').split('\n');
   let rangeOk = recipesIdx.length === 78;
   for (const entry of recipesIdx) {
     const startText = mdLines[(entry.line_range?.[0] || 0) - 1] || '';

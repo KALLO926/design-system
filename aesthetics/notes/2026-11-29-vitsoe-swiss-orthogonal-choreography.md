@@ -76,10 +76,10 @@
 ## 6. 学前 vs 学后视觉 A/B 盲比考核（强制必填）
 
 - **全新跨题材考题**：`KOKU` 建筑模块化声学系统品牌官网（完整 4 屏整站）
-- **学前基线图（对照组 A，未挂载四元包裸做）**：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\koku_ab_baseline.png`
+- **学前基线图（对照组 A，未挂载四元包裸做）**：`<session-evidence>/koku_ab_baseline.png`
 - **学后实验图（实验组 B，挂载图文骨四元包 + Google Flow 4 张同源高清实景图）**：
-  - 第 1 幕：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\koku_ab_act1.png`
-  - 第 2 幕：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\koku_ab_act2.png`
-  - 第 3 幕：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\koku_ab_act3.png`
-  - 第 4 幕：`C:\Users\14589\.gemini\antigravity\brain\7bd24e0d-4b93-42b3-a50c-65a3fd81fcd9\koku_ab_act4.png`
+  - 第 1 幕：`<session-evidence>/koku_ab_act1.png`
+  - 第 2 幕：`<session-evidence>/koku_ab_act2.png`
+  - 第 3 幕：`<session-evidence>/koku_ab_act3.png`
+  - 第 4 幕：`<session-evidence>/koku_ab_act4.png`
 - **无上下文视觉盲比结论**：`PASS`（无上下文首席视觉评审对全站 4 屏连续截图盲评：对照组 A 均分 **2.0 / 10 REJECT**，实验组 B 均分 **8.9 / 10 PASS**；评审指出的首屏 H1 孤字“统”、宣言断行与页脚工程字样 4 处细节已在最终落盘原语中全部修平）。

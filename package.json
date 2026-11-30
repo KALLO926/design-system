@@ -19,7 +19,8 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "check": "npm run lint && npm test && npm run verify:v31",
+    "check": "npm run lint:repo && npm run lint && npm test && npm run verify:v31",
+    "lint:repo": "node tools/repo-lint.mjs",
     "lint": "node tools/aesthetics-lint.mjs",
     "test": "node tools/test-learning-system.mjs",
     "verify:v31": "node tools/verify-v31-suite.mjs",
@@ -30,10 +31,12 @@
     "seed": "node tools/seed-direction.mjs",
     "learn:discover": "node tools/auto-learn.mjs --discover --limit 6",
     "learn:pick": "node tools/auto-learn.mjs --pick",
+    "learn:extract": "node tools/forensic-extract.mjs",
+    "learn:diff": "node tools/replica-diff.mjs",
     "query": "node tools/query-aesthetics.mjs",
     "color": "node tools/color-tool.mjs",
     "asset": "node tools/asset-tool.mjs",
-    "flow:check": "ego-browser nodejs -e \"await import('file:///f:/design-system/tools/ego-flow-check.mjs')\""
+    "flow:check": "ego-browser nodejs -e \"const {pathToFileURL}=await import('node:url'); await import(pathToFileURL('./tools/ego-flow-check.mjs').href)\""
   },
   "dependencies": {
     "culori": "^4.0.2",

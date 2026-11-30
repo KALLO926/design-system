@@ -1,9 +1,11 @@
 # Dependencies
 node_modules/
 
-# Local business deliverables & practice projects (kept out of design system repo)
+# Local business deliverables, practice & forensic replica outputs (kept out of design system repo)
 deliverables/
 lianxi/
+replicas/
+forensics/
 
 # Runtime, blind-review & temporary outputs
 .blind-review-pack/
