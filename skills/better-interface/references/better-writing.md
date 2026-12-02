@@ -48,7 +48,7 @@ Skip unnecessary gender: "Subscribers can post recipes", not "each subscriber ca
 
 ## Build strings whole
 
-Never assemble a sentence from fragments around a variable (`"You have " + n + " new messages"`), because word order changes per language. Write one message with placeholders, and use the locale's plural rules rather than `n === 1 ? "" : "s"`. Many languages have more than two plural forms. Format numbers, dates and lists through `Intl`. Recipes are in [patterns.md](patterns.md#plurals-and-placeholders).
+Never assemble a sentence from fragments around a variable (`"You have " + n + " new messages"`), because word order changes per language. Write one message with placeholders, and use the locale's plural rules rather than `n === 1 ? "" : "s"`. Many languages have more than two plural forms. Format numbers, dates and lists through `Intl`. Recipes are in [patterns.md](better-writing--patterns.md#plurals-and-placeholders).
 
 ## Verb-first buttons
 
@@ -95,7 +95,7 @@ Confirm before acting when the action cannot be reversed, affects other people o
 - The buttons are verb plus object, `Delete project` and `Cancel`, never `Yes` and `No`.
 - For an account, a workspace or a repository, ask the person to type the object's name.
 
-Templates are in [patterns.md](patterns.md#destructive-flows). The destructive button's distinct color is `better-colors`'.
+Templates are in [patterns.md](better-writing--patterns.md#destructive-flows). The destructive button's distinct color is `better-colors`'.
 
 ## Empty states point forward
 
@@ -113,7 +113,7 @@ An empty state says what this place is and how to fill it, and offers one clear 
 
 A filtered empty state names the query and offers an exit: "No results for 'quarterly'. Clear filters". Never park persistent information in an empty state. It disappears the moment content exists.
 
-Loading, saving and success copy is in [patterns.md](patterns.md#status-copy).
+Loading, saving and success copy is in [patterns.md](better-writing--patterns.md#status-copy).
 
 ## Placeholders show an example
 

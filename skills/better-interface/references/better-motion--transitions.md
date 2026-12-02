@@ -1,6 +1,6 @@
-# Animations
+# Transitions
 
-Recipes for interruptible transitions, press feedback, first-render behavior, theme switches and the reduced-motion fallback. Staged entrances and exits live in [enter-exit.md](better-ui--enter-exit.md), and icon swaps in [icon-transitions.md](better-ui--icon-transitions.md).
+Recipes for interruptible transitions, press feedback, a shared spring, first-render behavior, theme switches and the reduced-motion fallback. Staged entrances and exits live in [enter-exit.md](better-motion--enter-exit.md), and icon swaps in [icon-transitions.md](better-motion--icon-transitions.md).
 
 ## Interruptible animations
 
@@ -14,7 +14,7 @@ Recipes for interruptible transitions, press feedback, first-render behavior, th
 /* Good: clicking again mid-animation reverses smoothly */
 .drawer {
   transform: translateX(-100%);
-  transition: transform 200ms ease-out;
+  transition: transform 350ms ease-out;
 }
 .drawer.open {
   transform: translateX(0);
@@ -22,7 +22,7 @@ Recipes for interruptible transitions, press feedback, first-render behavior, th
 
 /* Bad: closing mid-animation snaps */
 .drawer.open {
-  animation: slideIn 200ms ease-out forwards;
+  animation: slideIn 350ms ease-out forwards;
 }
 ```
 
@@ -47,10 +47,16 @@ Recipes for interruptible transitions, press feedback, first-render behavior, th
 </button>
 
 // Motion
-<motion.button whileTap={disabled ? undefined : { scale: 0.96 }} disabled={disabled}>
+<motion.button
+  whileTap={disabled ? undefined : { scale: 0.96 }}
+  transition={{ duration: 0.15, ease: "easeOut" }}
+  disabled={disabled}
+>
   Click me
 </motion.button>
 ```
+
+`:enabled` never matches a link. A button that can render as `<a>` uses `:not(:disabled):active`, or `not-disabled:active:` in Tailwind 4.
 
 ### Static prop pattern
 
@@ -79,9 +85,19 @@ function Button({ static: isStatic, className, children, ...props }) {
 <Button static>Submit</Button>       {/* no scale */}
 ```
 
+## One transition for the surface
+
+`MotionConfig` sets the default transition for every `motion` element inside it. A child overrides it only where it differs, as a tab indicator at `0.4` does:
+
+```tsx
+<MotionConfig transition={{ type: "spring", duration: 0.3, bounce: 0 }}>
+  <Dialog />
+</MotionConfig>
+```
+
 ## Skip animation on page load
 
-The icon recipe in [icon-transitions.md](icon-transitions.md#motion) shows `initial={false}` used correctly. It suits icon swaps, toggles, tabs and segmented controls, anything with a default state on page load.
+The icon recipe in [icon-transitions.md](better-motion--icon-transitions.md#motion) shows `initial={false}` used correctly. It suits icon swaps, toggles, tabs and segmented controls, anything with a default state on page load.
 
 Setting it around a first-time entrance skips that entrance entirely. Check the component on a full page refresh before adding it.
 

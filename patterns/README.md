@@ -13,7 +13,7 @@
 - 模式里的通用结论（克制点、层级手段）可按契约晋升规则提进 design-lessons.md；anti_patterns 里的禁止手法可入 design-anti-examples.md。
 
 ## 索引
-（由每日自学习入库时追加：pattern_id — 来源 — 一句话适用场景）
+（按需学习入库时追加：pattern_id — 来源 — 一句话适用场景）
 
 - `shadcn-command` — shadcn/ui 命令面板 — 键盘优先的命令菜单：选中只换 3.5% 明度底色、hover 即选中、空态不降灰（2026-11-22，五步法首轮）
 - `radix-accordion` — Radix UI 手风琴 — 无边框折叠：分隔线是 1px 阴影＋间隙透底色、明度三档分层、焦点环框住整行、展开动效只动高度与箭头（2026-11-24，第 1 轮盲审即通过）
@@ -21,6 +21,9 @@
 - `base-ui-switch` — Base UI Switch 开关 — 方形直角开关：轨道 36×20px、圆角 0、阴影 none、开/关黑白互换、滑块行程 16px、hover/active/disabled 零差值、focus-visible 2px outline（2026-11-25，第 1 轮盲审即通过）
 - `checklist-design-home` — Checklist Design 首页清单列表 — 全站无边框无阴影：三级明度阶梯＋文字透明度阶梯分层、五色面板等明度 tint、药丸 hover 白 70%→纯白＋scale 1.04、圆角三档 12/16/24（2026-11-25，2 轮盲审通过；专有字体与图标占位、精选卡随机抽取记已知限制）
 - `ramp-pricing` — Ramp 定价区三档卡片 — 全 weight 400 字阶、卡片圆角 8px 阴影 none、Plus 整圈 3px 柠檬黄边框、CTA hover 只变背景明度、原版 H1 源码显式 `<br>` 断行（2026-11-25，3 轮盲审结构层通过；脱敏改写、logo 标记缺失、卡高 +102px 记已知限制）
+- `linear-home-hero` — Linear 首页首屏 Hero — 深色首屏零 CTA、H1 64/64 w510 上方 199px 纯空、导航 hover 灰→白＋8% 底、Sign up 米白→纯白、画框三档白边框与表面明度阶梯、移动端 0.5 缩放（2026-11-26，3 轮盲审结构层通过；字体代位、图标近似、文案脱敏记已知限制）
+- `oatly-home-hero` — Oatly 首页首屏 Hero — 假浏览器窗口画框（1px 黑框＋方格纸）、巨字压图、零阴影零圆角、导航 5 列无分隔线、覆盖式子菜单（hover 后 hero 不动）、焦点环 2px 黑＋4px #98C5D3、移动端标签被裁成 14×14 粉块（原站缺陷）（2026-11-27，3 轮盲审结构层通过；照片、手绘 logo、专有字体记已知限制）
+- `raycast-extension-showcase` — Raycast 首页扩展商店 — 深色分类陈列：标题左、pill 右，滑动胶囊只变颜色不变字重，卡片零边框零阴影零悬停（唯一差值是 chevron 圆环亮度），每张卡一个独立渐变，卷轴首次 +310 之后 +416、终点差 64px 禁用（2026-11-28，2 轮盲审结构层通过；Inter 代位、应用截图与品牌图标记已知限制）
 - `data-table-dense` — 高密度可排序数据表（LIM B2B 基准）— 粘性表头、横向 1px 发丝线（无竖线斑马纹）、`tabular-nums` 右对齐、复选 `24×24px` 触控热区＋动态批量栏（2026-11-29，Playwright + `design-gate` 双视口全绿）
 - `filter-command-bar` — 多条件紧凑筛选与搜索组合条（LIM B2B 基准）— `16px` 搜索框、环境选择、瞬时状态分段与 `24×24px` 可移除条件芯片＋结果计数（2026-11-29，Playwright + `design-gate` 双视口全绿）
 - `inline-validation-form` — 复杂表单行内校验与防重提交（LIM B2B 基准）— `16px` 输入、失焦即验＋实时消错、`--ds-danger` 仅边/字（无红底洗版）、提交精确聚焦首个报错字段、不阻断粘贴（2026-11-29，Playwright + `design-gate` 双视口全绿）
