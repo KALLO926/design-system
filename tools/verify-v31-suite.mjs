@@ -54,7 +54,7 @@ function runNode(relScript, args = []) {
 
 function makeSandbox() {
   const sb = fs.mkdtempSync(path.join(os.tmpdir(), 'lim-v31-test-'));
-  for (const dir of ['aesthetics', 'patterns', 'research', 'contract', 'tools']) {
+  for (const dir of ['aesthetics', 'patterns', 'research', 'contract', 'skills', 'tools']) {
     fs.cpSync(path.join(root, dir), path.join(sb, dir), { recursive: true });
   }
   return sb;
@@ -162,6 +162,25 @@ console.log('\n=== Suite 2: WU-13 query-aesthetics v3.1 (--surface / --with-reci
 
   const rBadSurf = runNode('tools/query-aesthetics.mjs', ['--surface', 'unknown']);
   assert('S2.4 拒绝非法 --surface 参数', rBadSurf.code === 1);
+
+  const rCraft = runNode('tools/query-aesthetics.mjs', [
+    '--mode', 'craft', '--stage', 'step1-direction', '--top', '10', '--json'
+  ]);
+  const jCraft = JSON.parse(rCraft.stdout || '{}');
+  const craftNoSkin = Array.isArray(jCraft.heuristics) && jCraft.heuristics.length > 0 &&
+    jCraft.heuristics.every((h) => !('archetype_skeleton' in h) && !('pantone_formula' in h) && !('visual_slices' in h));
+  const craftSourceCounts = new Map();
+  for (const h of jCraft.heuristics || []) {
+    const s = h.source || 'unknown';
+    craftSourceCounts.set(s, (craftSourceCounts.get(s) || 0) + 1);
+  }
+  const craftSourceCapped = Array.from(craftSourceCounts.values()).every((c) => c <= 2);
+  assert('S2.5 --mode craft 自动剥离整站皮肤字段并限制同源条目 <=2',
+    rCraft.code === 0 && jCraft.mode === 'craft' && craftNoSkin && craftSourceCapped
+  );
+
+  const rBadMode = runNode('tools/query-aesthetics.mjs', ['--mode', 'invalid']);
+  assert('S2.6 拒绝非法 --mode 参数', rBadMode.code === 1);
 }
 
 // =========================================================

@@ -2,6 +2,19 @@
 
 All notable changes to the **LIM DESIGN** system are documented in this file.
 
+## [3.2.0] - 2026-12-02
+
+### Added
+- **双模块架构收口（LIM DESIGN vs LIM DESIGN LEARN）**：在 [README.md](README.md)、[AGENTS.md](AGENTS.md)、[overview/design-work-system-overview.md](overview/design-work-system-overview.md)、[master/design-system-master.md](master/design-system-master.md) 与 [tools/README.md](tools/README.md) 中统一确立两大模块分工——**LIM DESIGN** 负责交付门禁与工程下限，**LIM DESIGN LEARN** 默认按需触发（停用日常空转堆料），双轨沉淀组件模式（`patterns/`）与去皮肤化原理/原语（`aesthetics/`）。
+- **去皮肤手艺检索模式（`--mode craft`）**：[tools/query-aesthetics.mjs](tools/query-aesthetics.mjs) 新增 `--mode craft`（过滤整站皮肤骨架/潘通公式/切片、同源限流、优先加权 `principle`/`variations`），并在 [tools/verify-v31-suite.mjs](tools/verify-v31-suite.mjs) 补齐专项回归测试。
+- **反例库与案例补充**：新增「官网后台 UI 化（HEIPC v3）」反例条目（[contract/design-anti-examples.md](contract/design-anti-examples.md)），纳入 [aesthetics/notes/2026-12-02-usepeeko-spatial-habitat-theater.md](aesthetics/notes/2026-12-02-usepeeko-spatial-habitat-theater.md) 及去皮肤化启发式升级（[aesthetics/heuristics.json](aesthetics/heuristics.json)）。
+- **连续过渡动效专项优化技能**：新增 [skills/continuous-motion-audit/SKILL.md](skills/continuous-motion-audit/SKILL.md)（登记至 [skills/SKILLS-ROUTING.md](skills/SKILLS-ROUTING.md)）及 `continuous-transition-no-ghosting-interruptible` 启发式（[aesthetics/heuristics.json](aesthetics/heuristics.json)），覆盖 8 大连续过渡模式、错峰防重影、中途可打断、桌面端 2/3 时长与极限验收清单。
+
+### Changed
+- **Gate 2 与 Gate 4 流程升级**：[skills/runtime/step1-direction.md](skills/runtime/step1-direction.md) 升级为「先空手立意 → 再 `--mode craft` 调手艺 → 先做透首屏确认再铺整页」；[skills/runtime/step4-semantic-review.md](skills/runtime/step4-semantic-review.md) 第 6 项升级为去后台 UI 味「设计师四问」。
+- **边框 Token 严格分工**：明确 `--ds-border`（`≥3:1`）仅用于交互控件，布局分隔线改用 `--ds-border-subtle` 或留白（同步至 `AGENTS.md`、`master/`、`starter-compliance.css` 与 `tools/design-gate.mjs` `G00` 提示）。
+- **LIM DESIGN LEARN 文档统一与仓库清理**：消除 `ui-pattern-learner` 与 `aesthetics/` 的“唯一方法”冲突与日常自动堆料指令；清理本地非受控残留目录、修正历史路径与动态硬编码数字、统一自有文档为 `LF` 换行。
+
 ## [3.1.0] - 2026-11-30
 
 ### Added

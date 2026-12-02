@@ -1,11 +1,11 @@
-# patterns/ · 已验证 UI 模式库
+# patterns/ · LIM DESIGN LEARN 组件模式库
 
-定位：设计自学习（ui-pattern-learner 五步法，唯一方法）的沉淀物。只有通过沙盒临摹＋视觉找茬闭环（≤3 轮）的组件才准入库；未通过的草稿直接丢弃，不在此留存。
+定位：隶属于 **LIM DESIGN LEARN · 组件模式线**（执行方法见 `skills/ui-pattern-learner/SKILL.md`，按需触发），与 `aesthetics/`（原理与交互原语线）互补。只有通过沙盒临摹、并排盲审（≤3 轮）及 `design-gate` 回跑校验的组件/区块模式才准入库；未通过的草稿直接丢弃，不在此留存。
 
 ## 结构
 - 每条模式一个文件：`<pattern_id>.md`，即《UI 模式学习完成报告》（按 REPORT-TEMPLATE.md 模板填写：基础档案／审美解剖／Tokens 与差值表／纠偏记录／视觉禁忌／纯净代码）。pattern_id = `<source>-<对象名>`，对象不限于组件——区块、页面模式、排版系统、交互/状态系统都算，如 `linear-command-menu`、`stripe-pricing-section`。
-- 沉淀形式只有完成报告（2026-11-21 kk 定，YAML 不用了）。
-- 临摹沙盒与截图属过程文件，不入库（放 goal-3 hidden_files/design-learning/ 下按日期存）。
+- 沉淀形式只有完成报告（YAML 格式已停用），并须同步登记到机读索引 `patterns/index.json`。
+- 临摹沙盒与过程截图属临时产物，**严禁纳入本纯体系仓库**。
 
 ## 检索与使用
 - **机读索引优先**：做生产级工具类界面或任何 L1a+ 任务时，先查 `patterns/index.json`（含 `category` / `tags` / `stack` / `key_tokens` / `when_to_use` / `avoid_when`），命中后再读对应 `<pattern_id>.md` 的 Tokens 与纯净代码。

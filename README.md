@@ -1,6 +1,8 @@
-# LIM DESIGN（v3.1）
+# LIM DESIGN（v3.2）
 
-kk 的个人设计工作体系（LIM DESIGN）纯体系仓库，供 AI Agent 与工程流水线直接读取和校验。采用**单项目 `PRODUCT.md` + `DESIGN.md` 独立定调**、**双层 15-Token OKLCH 接口**、**统一五步门禁流水线（`prd-gate` → `seed/color/asset` → `design-gate G00–G19` → `step4` → 校准盲审）**与**去冲突运行时编译卡（`skills/runtime/`）**。
+kk 的个人设计工作体系（**LIM DESIGN**）纯体系仓库，供 AI Agent 与工程流水线直接读取和校验。体系由两大模块与共享中枢构成：
+- **LIM DESIGN（核心设计交付体系）**：单项目 `PRODUCT.md` + `DESIGN.md` 独立定调、双层 15-Token OKLCH 接口、统一五步门禁流水线（`prd-gate` → 先空手立意＋`--mode craft` 调手艺 → `design-gate G00–G19` → `step4` 设计师四问 → 校准盲审）与去冲突运行时编译卡（`skills/runtime/`），负责**保工程下限与体验稳定**。
+- **LIM DESIGN LEARN（按需取证与资产沉淀体系）**：默认**按需触发**（项目遇到缺口或用户点名时定向启动，停用日常空转堆料），双轨沉淀组件模式（`patterns/`）与去皮肤化原理/原语（`aesthetics/`）。
 
 > 本仓库**只收录设计体系本体**（规范、模板、模式库、做法卡、审美经验与确定性门禁工具链），不包含业务交付物、练习工程或第三方网站临摹副本；Agent 入口见 [AGENTS.md](AGENTS.md)，版本演进见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -13,17 +15,17 @@ kk 的个人设计工作体系（LIM DESIGN）纯体系仓库，供 AI Agent 与
 ```bash
 npm ci                       # 安装 culori / sharp / svgo
 npm run check                # 一键运行全量门禁（repo-lint + aesthetics-lint + test + verify:v31）
-npm run report -- --summary  # 查看实时资产盘点与周五 4 项量化指标
+npm run report -- --summary  # 查看实时资产盘点与复盘 4 项量化指标
 ```
 
 常用工作流命令（全部脚本说明见 [tools/README.md](tools/README.md)）：
 
 ```bash
-npm run gate:prd -- <PRODUCT.md>                                               # Gate 1: 轻量 PRD 机检
-npm run query -- --surface tool --with-patterns --with-recipes --vanilla-only  # Gate 2: 跨三库联合查
-npm run color -- --derive "#1D4ED8" --mode both                                # Gate 2: 9+6 双层 OKLCH Token
-npm run gate:ui -- <target.html> --strict-tokens --offline                     # Gate 3: G00-G19 双视口/暗色/弹窗机检
-npm run review:pack -- --target <target.html> --project <dir>                  # Gate 5: 无上下文盲审素材包
+npm run gate:prd -- <PRODUCT.md>                                                             # Gate 1: 轻量 PRD 机检
+npm run query -- --mode craft --surface tool --with-patterns --with-recipes --vanilla-only   # Gate 2: 去皮肤跨三库联合查
+npm run color -- --derive "#1D4ED8" --mode both                                              # Gate 2: 9+6 双层 OKLCH Token
+npm run gate:ui -- <target.html> --strict-tokens --offline                                   # Gate 3: G00-G19 双视口/暗色/弹窗机检
+npm run review:pack -- --target <target.html> --project <dir>                                # Gate 5: 无上下文盲审素材包
 ```
 
 ---

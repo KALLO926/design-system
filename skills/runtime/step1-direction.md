@@ -12,17 +12,22 @@
 
 ---
 
-## Part B · 灵感发散与视觉定调（不碰代码）
+## Part B · 灵感发散与视觉定调（先空手立意，再调手艺打磨）
 
-1. **按阶段查机读内库（≤1 分钟，强绑定召回防遗忘）**：
-   - **定向与构图期（本步）**：按项目语境运行 `node tools/query-aesthetics.mjs --stage step1-direction --surface <showcase|tool|both> --with-patterns` 与 `--stage step2-design`（或按题材加 `--query "<关键词>"`）精准召回可迁移经验与已验证模式；**若命中条目含 `visual_slices`（原站构图切片），主 Agent 必须先 `read_file` 看图建立空间比例与疏密感（严禁只读文字总结直接盲写 CSS，严禁抄原文案与皮肤）**；采用前必须逐条核对 `break_when` 与 `conflicts_with`（互斥宏观骨架同一页面只选其一），并将采用的条目 ID 写入《开工声明》内库引用（无适用项亦须说明原因）；**此阶段不看具体组件源码**。
-   - **编码实现期（进入 Part C 后）**：运行 `node tools/query-aesthetics.mjs --stage step3-code --surface <showcase|tool> --with-patterns --with-recipes --query "<关键词>"`（单文件 `.html` 可加 `--vanilla-only` 直筛原生/CSS·WAAPI 写法），配合 `patterns/index.json` 与 `research/recipes-index.json`（默认过滤 `default_visible: false` 的 17 张高危装饰卡）。
+1. **先空手立意（枪毙默认壳，从产品真相长出结构，不查整页模板）**：
+   - **枪毙默认壳与「后台 UI 味」**：先写出当前品类最常见的流水线模板（例如"左文案右卡片 + 01/02/03 步骤条 + 双栏证言"）并明令禁止；**品牌/产品官网严禁画成带框线、状态药丸、工具条与输入表单的后台线框界面**，首屏须以真实主视觉画面/光影质感、克制大字排版与大留白立住气场（装饰分隔线仅用 `--ds-border-subtle` 或留白，严禁把 3:1 控件边框 `--ds-border` 铺满布局）。
+   - **真资产先行 + 先定首屏**：视觉主角须使用真实界面、实拍或统一画风定制素材，禁止用 CSS 色块硬凑插画；品牌展示页优先做出可运行首屏经人工确认后再铺展整页，避免一次性闷头生成全页返工。
+   - **从产品真相生长**：紧扣当前产品最核心的物理反差或交互真相（例如体积对比、实时翻译、空间调度），推导出页面独有的第一屏空间与交互形式。
+   - **换名自检**：遮住品牌名和文案，换成别的行业还能直接套用吗？如果能，说明还没长出自己的骨架，必须重写。
+2. **再调手艺打磨（立意锁定后查机读内库，`--mode craft` 只取原理与手艺）**：
+   - **定向与构图期（本步）**：原创项目运行 `node tools/query-aesthetics.mjs --mode craft --stage step1-direction --surface <showcase|tool|both> --query "<关键词>"` 召回底层设计原理、跨题材变体与已验证模式（默认过滤整站皮肤与整页骨架，防照抄锚定；仅显式复刻练习才调取 `visual_slices` 对照）；采用前必须逐条核对 `break_when` 与 `conflicts_with`（互斥宏观骨架同一页面只选其一），并将采用的条目 ID 写入《开工声明》内库引用（无适用项亦须说明原因）；**此阶段不看具体组件源码**。
+   - **编码实现期（进入 Part C 后）**：运行 `node tools/query-aesthetics.mjs --mode craft --stage step3-code --surface <showcase|tool> --with-patterns --with-recipes --query "<关键词>"`（单文件 `.html` 可加 `--vanilla-only` 直筛原生/CSS·WAAPI 写法），配合 `patterns/index.json` 与 `research/recipes-index.json`（默认过滤 `default_visible: false` 的高危装饰卡）。
    - **战后回流**：交付验收后运行 `node tools/weekly-report.mjs --record --project <项目名> ...` 写入 `contract/metrics-ledger.jsonl` 并自动回填 `heuristics.json` (`validated_in`) 与 `patterns/index.json` (`used_in`)；需单独追加边界或淘汰条目时跑 `--add-break` / `--deprecate` 并执行 `node tools/aesthetics-lint.mjs` 过门禁。
-2. **外部发散与真实参考双轨**：
-   - **有真实参考站时（法医级抓包 + 并排纠偏）**：先运行 `npm run learn:extract -- <url> --full`（Playwright + CDP 自动穿透开场幕布，提取计算态字重/OpenType/色值、WebGL/mix-blend-mode 与 DOM 坐标框）；复刻或迁移核心区后用 `npm run learn:diff -- <replica.html> <forensicsDir>` 生成原站 vs 复刻上下对比图与坐标差值，至少完成 1 轮视觉纠偏，再抽离技法卡入 `aesthetics/heuristics.json`。
+3. **外部发散与真实参考双轨**：
+   - **有真实参考站时（法医级抓包 + 并排纠偏）**：先运行 `npm run learn:extract -- <url> --full`（Playwright + CDP 自动穿透开场幕布，提取计算态字重/OpenType/色值、WebGL/mix-blend-mode 与 DOM 坐标框）；复刻或迁移核心区后用 `npm run learn:diff -- <replica.html> <forensicsDir>` 生成原站 vs 复刻上下对比图与坐标差值，至少完成 1 轮视觉纠偏，再抽离技法卡入 `aesthetics/heuristics.json`。**原创项目红线**：经验库召回的是底层设计原理与交互机制，严禁在原创项目中照搬单一参考站的招牌配色组合、标志性卡片皮肤或整页段落顺序，视觉色系与构图节奏必须由当前产品性格独立派生。
    - **无明确参考、需要多方向发散（L1b 做 2 个 / L2 做 3 个）、或触发「连否熔断」时**：运行外部随机发散脚本获取正交候选（已内置契约硬禁区过滤）：
      `node tools/seed-direction.mjs --count <2|3> --type <showcase|tool|editorial|commerce>`
-3. **实质分化与连否熔断**：
+4. **实质分化与连否熔断**：
    - **取消默认脸（禁同图换皮）**：多方向切片（仅做「首屏＋1 个核心区」）须在**骨架 / 字体 / 排版 / 色彩 / 质感**中至少 3 项实质分化；缺差异化视觉资产时禁止强行出多版，应先对齐 1 个真实参考锚点再单点精雕。
    - **连否熔断**：若用户连续 2 轮否决“丑 / 雷同 / AI 味”，立即终止盲目批量出稿，先向用户对齐 1–2 个真实参考官网与审美重心后再写代码。
    - **明确规避二阶默认**：
@@ -31,7 +36,7 @@
      - 墨绿 / 鼠尾草绿 / 米黄 / 暖米作底色或主色；
      - 全大写追踪小标签（eyebrow）、`01/02/03` 无序编号、标题单字变色/斜体、`→` 尾缀按钮；
      - 统一 `rgba(0,0,0,.1)` 阴影卡片阵列。
-4. **落盘 `DESIGN.md`（锁定无字骨架与资产清单）**：按 `master/templates/DESIGN.template.md` 写明胜出理由、**首屏与下方 2–3 区的无字剪影草图**、**素材资产清单（Asset Manifest）**及色/字/空间/动效口径，获确认后再进入 Part C。
+5. **落盘 `DESIGN.md`（锁定无字骨架与资产清单）**：按 `master/templates/DESIGN.template.md` 写明胜出理由、**首屏与下方 2–3 区的无字剪影草图**、**素材资产清单（Asset Manifest）**及色/字/空间/动效口径，获确认后再进入 Part C。
 
 ---
 

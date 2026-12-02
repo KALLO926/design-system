@@ -55,6 +55,7 @@ function createSandboxCopy() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lim-aesthetics-test-'));
   fs.cpSync(path.join(root, 'aesthetics'), path.join(tmp, 'aesthetics'), { recursive: true });
   fs.cpSync(path.join(root, 'patterns'), path.join(tmp, 'patterns'), { recursive: true });
+  fs.cpSync(path.join(root, 'skills'), path.join(tmp, 'skills'), { recursive: true });
   return tmp;
 }
 

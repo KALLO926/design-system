@@ -1,16 +1,16 @@
-# aesthetics/ · 审美学习与经验转化区
+# aesthetics/ · LIM DESIGN LEARN 原理与交互原语线
 
-定位：独立于生产交付流水线的**审美输入、源码/视觉研读与经验转化模块**（双轨覆盖：**带公开源码的交互/网页案例** ＋ **海报/品牌平面构图与色彩案例**）。不存可直接照搬的换皮模板；只负责把优秀案例拆解为**在未来设计任务中可按场景精准调用的决策经验与原生交互原语**。
+定位：隶属于 **LIM DESIGN LEARN（按需学习引擎）** 的**中宏观审美原理与可执行交互原语模块**（双轨覆盖：**带公开源码的交互/网页案例** ＋ **海报/品牌平面构图与色彩案例**）。不存可直接照搬的换皮模板，也不再为了“学习积累”每日空转堆料；仅在**项目遇到具体体验缺口或用户点名定向取证时按需触发**，把优秀案例去皮肤化拆解为**可按场景精准调用的底层原理（`principle`/`variations`）与离线交互原语（`primitives/`）**。
 
 ---
 
-## 一、与仓库其他模块的分工与交接边界
+## 一、在 LIM DESIGN LEARN 中的分工与交接边界
 
-| 目录 | 定位 | 协同与交接关系 |
+| 目录 / 模块 | 定位 | 协同与交接关系 |
 |---|---|---|
-| `aesthetics/`（本区） | **中宏观审美输入与可迁移经验库**（构图骨架、海报排版、潘通色卡关系、交互物理原语） | 聚焦中宏观编排、动效原语与视觉关系；发现值得沉淀为生产级组件模式的候选时，记入 `research/learning-sources.md` 交由 `ui-pattern-learner` 走沙盒临摹与盲审 |
-| `patterns/` | **生产级已验证 UI 模式库**（唯一方法：`ui-pattern-learner` 沙盒临摹与并排盲审） | 与本区互补：`patterns/` 管单个商业组件/区块的精确像素与状态还原，`aesthetics/` 管跨题材决策经验与原生交互原语 |
-| `research/learning-sources.md` | **商业闭源产品官网选材池**（无源码的真实上线产品本体） | 发现渠道（如 Minimal Gallery）只用于发现单页本体，严禁把目录索引站本身放入学习队列 |
+| `aesthetics/`（本区） | **LIM DESIGN LEARN · 原理与交互原语线**（构图骨架、去皮肤原理、潘通色卡关系、离线物理原语） | 聚焦跨题材底层原理与原生交互机制；原创项目默认通过 `query-aesthetics --mode craft` 过滤整站皮肤仅召回原理与手艺；发现值得沉淀为生产级组件模式的候选时，记入 `research/learning-sources.md` 交由 `ui-pattern-learner` 走沙盒临摹 |
+| `patterns/` | **LIM DESIGN LEARN · 组件模式线**（方法：`skills/ui-pattern-learner/SKILL.md`） | 与本区互补：`patterns/` 管单个可复用商业组件/区块的精确像素、状态与 `design-gate` 校验，`aesthetics/` 管跨题材决策原理与原生交互原语 |
+| `research/learning-sources.md` | **按需学习选材池**（无源码的真实上线产品本体） | 发现渠道（如 Minimal Gallery）只用于按需发现单页本体，严禁把目录索引站本身放入学习队列 |
 | `contract/design-contract.md` | **审美判断正本** | 冲突时一律以契约为准；未跨项目验证的候选规律先记入 `heuristics.json`（`draft`）或 `contract/design-lessons.md`，经 ≥2 个不同题材实战验证（`verified`）后再提案晋升至 `contract/design-contract.md`（由 kk 拍板） |
 
 ---
@@ -19,11 +19,11 @@
 
 - `README.md`：本区定位、学习方法与任务转化闭环。
 - `showcase-catalog.md`：按 5 大类别整理的**带公开源码**优秀网页集合（含审美观察点与契约避坑提示）。
-- `index.json`：22 个源码集合的机读索引，按 `study_layer`（学习层级）与 `best_for_stage`（适用流水线阶段）标注。
-- `heuristics.json`：**核心经验库**——按设计难题/触发场景索引的可迁移决策单元（`when` / `instead_of` / `do` / `break_when`），供 Agent 做设计时直接检索消费。
+- `index.json`：源码集合的机读索引，按 `study_layer`（学习层级）与 `best_for_stage`（适用流水线阶段）标注（实时资产数运行 `npm run report -- --summary` 查看）。
+- `heuristics.json`：**核心经验库**——按设计难题/触发场景索引的去皮肤化决策单元（`when` / `principle` / `variations` / `instead_of` / `do` / `break_when`），供 Agent 做设计时通过 `--mode craft` 检索消费。
 - `primitives/`：**可执行交互原语库（程序化记忆）**——剥离原站皮肤与重依赖后，用原生轻量代码重写并经浏览器实测跑通的交互机制模块（如双循环定格笔触、物理回缩轨迹），与 `heuristics.json` 的 `primitive` 字段双向绑定，确保不仅“懂道理”，还能“真做得出同样手感”。
 - `archetypes/`：**代表性视觉原型切片图（WebP）**——配合拆解笔记与启发式留存的关键区块紧凑视觉切片，避免引用不可移植的本机临时截图路径。
-- `auto-learn/`：**每日自动学习模块**——含多源发现队列（`queue.json`，覆盖网站设计、海报排版与创意交互 RSS 源）、无人值守执行手册（`PLAYBOOK.md`）与每日学习日志（`daily-log.md`），由 `tools/auto-learn.mjs` 驱动搜集、轮换选材与回写。
+- `auto-learn/`：**按需采风工具目录（日常定时默认暂停）**——含多源候选队列（`queue.json`）、手动采风执行手册（`PLAYBOOK.md`）与历史学习日志（`daily-log.md`），仅在用户显式开启定向采风时由 `tools/auto-learn.mjs` 驱动。
 - `notes/STUDY-TEMPLATE.md`：单篇源码审美拆解笔记模板（拆解记录存放在 `notes/<YYYY-MM-DD>-<slug>.md`）。
 
 ---
@@ -46,11 +46,11 @@
 
 ## 四、任务调用、治理门禁与回流闭环（确保学完真的用得上）
 
-### 1. 设计任务中按阶段一键召回（v3.1 跨三库加权排序 + `--surface` 场景过滤 + `conflicts_with` 互斥提醒）
-支持中英文词边界分词、领域同义词扩展、场景过滤（`--surface showcase|tool|both`）与跨库联合检索（`--with-patterns` / `--with-recipes` / `--vanilla-only`）：
-- **Step 1 定向构图期**：`node tools/query-aesthetics.mjs --stage step1-direction --surface <showcase|tool> --query "<题材/难题>" --with-patterns`
-- **Step 2 细化配色与排版**：`node tools/query-aesthetics.mjs --stage step2-design --query "<关键词>"`
-- **Step 3 编码与交互实现**：`node tools/query-aesthetics.mjs --stage step3-code --query "<关键词>" --with-recipes --vanilla-only`（命中带 `primitive` 的条目，直接读单文件原语代码改写）
+### 1. 设计任务中按阶段一键召回（跨三库加权排序 + `--mode craft` 去皮肤 + `--surface` 场景过滤）
+支持中英文词边界分词、领域同义词扩展、去皮肤模式（`--mode craft`，过滤整站皮肤与同源限流）、场景过滤（`--surface showcase|tool|both`）与跨库联合检索（`--with-patterns` / `--with-recipes` / `--vanilla-only`）：
+- **Step 1 定向构图期**：`node tools/query-aesthetics.mjs --mode craft --stage step1-direction --surface <showcase|tool> --query "<题材/难题>" --with-patterns`
+- **Step 2 细化配色与排版**：`node tools/query-aesthetics.mjs --mode craft --stage step2-design --query "<关键词>"`
+- **Step 3 编码与交互实现**：`node tools/query-aesthetics.mjs --mode craft --stage step3-code --query "<关键词>" --with-recipes --vanilla-only`（命中带 `primitive` 的条目，直接读单文件原语代码改写）
 
 ### 2. 战后一键回流与置信度晋升
 - 实战生效回写（幂等去重，满 2 个不同项目自动升 `confidence: verified`）：  

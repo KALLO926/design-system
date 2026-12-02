@@ -229,7 +229,8 @@ export function runDesignGateInPage(opts = {}) {
         if (tCol && tCol[3] > 0.5) {
           const r = contrastRatio(tCol, bgTok);
           if (r < minR) {
-            addFinding(strictTokens ? p0 : p1, 'G00', `Declared ${tName} vs --ds-bg-page contrast < ${minR}:1`, ':root', `ratio=${r.toFixed(2)}:1`);
+            const hint = tName === '--ds-border' ? ' (--ds-border仅用于交互控件，布局分隔线请改用--ds-border-subtle)' : '';
+            addFinding(strictTokens ? p0 : p1, 'G00', `Declared ${tName} vs --ds-bg-page contrast < ${minR}:1`, ':root', `ratio=${r.toFixed(2)}:1${hint}`);
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "name": "lim-design-system",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "private": true,
   "type": "module",
   "description": "LIM DESIGN personal design system, verified UI pattern/aesthetics library, and deterministic gate/asset/color toolchain.",

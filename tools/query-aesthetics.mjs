@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(__dirname, '..');
 
 const VALID_SURFACES = new Set(['showcase', 'tool', 'both']);
+const VALID_MODES = new Set(['all', 'craft']);
 
 const args = process.argv.slice(2);
 const opts = {
@@ -23,6 +24,7 @@ const opts = {
   stage: '',
   kind: '',
   surface: '',
+  mode: 'all',
   query: '',
   top: 5,
   all: false,
@@ -61,6 +63,14 @@ for (let i = 0; i < args.length; i++) {
     }
     opts.surface = val;
     i++;
+  } else if (a === '--mode') {
+    const val = requireVal(a, i).trim().toLowerCase();
+    if (!VALID_MODES.has(val)) {
+      console.error(`Error: 非法 --mode "${val}"，允许 all / craft`);
+      process.exit(1);
+    }
+    opts.mode = val;
+    i++;
   } else if (a === '--query' || a === '-q') { opts.query = requireVal(a, i).trim(); i++; }
   else if (a === '--top') {
     const n = Number(requireVal(a, i));
@@ -80,7 +90,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--deprecate') { opts.deprecateId = requireVal(a, i).trim(); i++; }
   else if (a === '--reason') { opts.reason = requireVal(a, i).trim(); i++; }
   else if (a === '--help' || a === '-h') {
-    console.log('Usage: node tools/query-aesthetics.mjs [--stage step1-direction|step2-design|step3-code] [--kind ...] [--surface showcase|tool|both] [--query "..."] [--with-patterns] [--with-recipes] [--vanilla-only] [--allow-risk] [--top N] [--json]');
+    console.log('Usage: node tools/query-aesthetics.mjs [--stage step1-direction|step2-design|step3-code] [--kind ...] [--surface showcase|tool|both] [--mode all|craft] [--query "..."] [--with-patterns] [--with-recipes] [--vanilla-only] [--allow-risk] [--top N] [--json]');
     process.exit(0);
   } else {
     console.error(`Error: 未知参数 "${a}"`);
@@ -247,7 +257,8 @@ const SYNONYM_GROUPS = [
   ['校验', '验证', '报错', '错误态', '输入框', 'validation', 'inline-error', 'form', 'input', 'invalid'],
   ['抽屉', '详情面板', '侧边栏', '弹窗', 'drawer', 'sheet', 'dialog', 'modal', 'slide-over'],
   ['空状态', '空态', '骨架屏', '加载态', '重试', '异步', 'empty', 'skeleton', 'loading', 'error-recovery', 'async', 'toast'],
-  ['原生', '零依赖', 'waapi', 'vanilla', 'html-native', 'css']
+  ['原生', '零依赖', 'waapi', 'vanilla', 'html-native', 'css'],
+  ['轻量化', '轻量', '体积', '反差', '空间', '翻译', 'lightweight', 'spatial', 'scale', 'translate']
 ];
 
 const CN_STOPWORDS = /(怎么|如何|做一个|做个|效果|样式|设计|页面|网站|风格|才能|不显得|廉价|可以|以及|需要|想要|一个|的|了)/g;
@@ -306,7 +317,7 @@ function scoreHeuristic(item, tokens, rawQuery) {
   const fields = {
     high: [item.id, ...(item.context || []), ...(item.keywords || [])].join(' ').toLowerCase(),
     when: (item.when || '').toLowerCase(),
-    body: `${item.do || ''} ${item.instead_of || ''}`.toLowerCase(),
+    body: `${item.do || ''} ${item.instead_of || ''} ${item.principle || ''} ${(item.variations || []).join(' ')}`.toLowerCase(),
     brk: (item.break_when || '').toLowerCase()
   };
 
@@ -363,7 +374,7 @@ function scoreHeuristic(item, tokens, rawQuery) {
 
 const tokens = extractTokens(opts.query);
 
-const matchedHeuristics = data.heuristics
+const matchedHeuristicsRaw = data.heuristics
   .filter((item) => {
     if (!opts.all && item.status !== 'active') return false;
     if (opts.stage && (item.stage || '').toLowerCase() !== opts.stage) return false;
@@ -371,13 +382,35 @@ const matchedHeuristics = data.heuristics
     if (opts.surface && !matchesSurface(inferHeuristicSurface(item), opts.surface)) return false;
     return true;
   })
-  .map((item) => ({ item, surface: inferHeuristicSurface(item), ...scoreHeuristic(item, tokens, opts.query) }))
+  .map((item) => {
+    const base = scoreHeuristic(item, tokens, opts.query);
+    let score = base.score;
+    if (score > 0 && opts.mode === 'craft') {
+      if (item.principle || (Array.isArray(item.variations) && item.variations.length > 0)) score += 0.35;
+      if (item.kind !== 'layout-rhythm') score += 0.2;
+      if (item.archetype_skeleton) score -= 0.25;
+      score = Number(Math.max(0.1, score).toFixed(2));
+    }
+    return { item, surface: inferHeuristicSurface(item), ...base, score };
+  })
   .filter((r) => r.score > 0)
   .sort((a, b) => {
     if (a.item.status !== b.item.status) return a.item.status === 'active' ? -1 : 1;
     return b.score - a.score;
-  })
-  .slice(0, opts.top);
+  });
+
+const matchedHeuristics = [];
+const sourceCounts = new Map();
+for (const entry of matchedHeuristicsRaw) {
+  if (opts.mode === 'craft') {
+    const src = entry.item.source || 'unknown';
+    const c = sourceCounts.get(src) || 0;
+    if (c >= 2) continue;
+    sourceCounts.set(src, c + 1);
+  }
+  matchedHeuristics.push(entry);
+  if (matchedHeuristics.length >= opts.top) break;
+}
 
 const matchedIds = new Set(matchedHeuristics.map((r) => r.item.id));
 const conflicts = [];
@@ -458,15 +491,26 @@ if (opts.withRecipes && fs.existsSync(recipesPath)) {
   }
 }
 
+function serializeHeuristicForOutput(r) {
+  const item = { ...r.item };
+  if (opts.mode === 'craft') {
+    delete item.archetype_skeleton;
+    delete item.pantone_formula;
+    delete item.visual_slices;
+  }
+  return { score: r.score, inferred_surface: r.surface, ...item };
+}
+
 if (opts.json) {
   const payload = {
     query: opts.query,
+    mode: opts.mode,
     stage: opts.stage || null,
     kind: opts.kind || null,
     surface: opts.surface || null,
     tokens,
     conflicts,
-    heuristics: matchedHeuristics.map((r) => ({ score: r.score, inferred_surface: r.surface, ...r.item })),
+    heuristics: matchedHeuristics.map(serializeHeuristicForOutput),
     patterns: matchedPatterns.map((r) => ({ score: r.score, ...r.pattern }))
   };
   if (opts.withRecipes) {
@@ -498,12 +542,18 @@ for (const { item, surface, score } of matchedHeuristics) {
   console.log(`[${item.stage} | ${item.kind} | surface=${surface} | score=${score}] ${item.id}${badge}`);
   console.log(`  资产协同: ${item.asset_vs_code} | 置信度: ${item.confidence} | 已验证: ${uniqueVal} 次`);
   console.log(`  适用场景(When): ${item.when}`);
+  if (item.principle) console.log(`  底层原理(Principle): ${item.principle}`);
+  if (Array.isArray(item.variations) && item.variations.length > 0) {
+    console.log(`  跨题材变体(Variations): ${item.variations.join(' | ')}`);
+  }
   console.log(`  反默认(Instead): ${item.instead_of}`);
   console.log(`  做法(Do): ${item.do}`);
-  if (item.archetype_skeleton) console.log(`  多屏叙事骨架(Skeleton): ${item.archetype_skeleton}`);
-  if (item.pantone_formula) console.log(`  潘通配比公式(Pantone): ${item.pantone_formula}`);
-  if (Array.isArray(item.visual_slices) && item.visual_slices.length > 0) {
-    console.log(`  👁️ 必看原站构图切片(开工前必须 read_file 审图建立空间感，严禁抄文案与皮肤): ${item.visual_slices.join(' , ')}`);
+  if (opts.mode !== 'craft') {
+    if (item.archetype_skeleton) console.log(`  多屏叙事骨架(Skeleton): ${item.archetype_skeleton}`);
+    if (item.pantone_formula) console.log(`  潘通配比公式(Pantone): ${item.pantone_formula}`);
+    if (Array.isArray(item.visual_slices) && item.visual_slices.length > 0) {
+      console.log(`  👁️ 必看原站构图切片(开工前必须 read_file 审图建立空间感，严禁抄文案与皮肤): ${item.visual_slices.join(' , ')}`);
+    }
   }
   console.log(`  失效边界(Break): ${item.break_when}`);
   if (item.primitive) console.log(`  可执行原语: ${item.primitive}`);

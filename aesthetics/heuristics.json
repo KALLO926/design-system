@@ -713,23 +713,21 @@
         "product-homepage"
       ],
       "keywords": [
-        "暗黑产品官网",
-        "Linear风格",
-        "510字重",
-        "细线微光",
-        "活体工作台",
-        "Agent面板",
-        "高反差证言卡",
-        "linear",
+        "软件官网",
+        "产品工作台",
+        "可变字重",
+        "细线层级",
+        "活体演示",
+        "高反差换气",
         "dark-mode",
         "inter-variable",
         "hairline",
         "product-stage"
       ],
-      "when": "设计高端暗色开发者工具、AI 协作平台或现代 B 端软件官网，想做出精密克制的工业软件质感而非廉价发光霓虹黑",
-      "instead_of": "用纯黑配粗白边框、大面积紫蓝光晕和静态截图冒充产品演示",
-      "do": "使用 #08090a 深灰黑底 + #f7f8f8 主字 + #8a8f98 弱字 + 1px rgba(255,255,255,0.08) 细线；标题与核心按钮采用 Inter Variable 510 字重配 OpenType \"cv01\",\"ss03\"；72px 顶栏下方留 200px 呼吸带再放 64px 左对齐标题；产品区用底部径向微光托起真实可交互工作台（左侧可切任务、右下角活体 Agent 流），中后段用冰紫渐变与 #d8ef14 荧光绿证言双卡打破暗色疲劳",
-      "break_when": "面向低对比老年群体、高密度纯白表格后台或品牌主色为强暖调的消费品站点",
+      "when": "设计工具型或效率型软件官网，需要用真实产品体验建立信任，避免用空洞抽象插画或发光模板充数",
+      "instead_of": "用静态低清截图、大面积霓虹光晕和三栏营销套话卡片替代产品本身",
+      "do": "遵守去皮肤化迁移原则（严禁照搬单一参考站的色号与整页段落顺序）：① 用真实可交互的产品核心界面代替抽象插画，让访客在首屏就能直接点按体验核心功能；② 通过低饱和中性底面 + 1px 极细边界线拉开层级，避免粗重边框和廉价阴影；③ 用可变字体精细字重（如 500–560）与充足顶部呼吸留白建立克制张力；④ 长页中后段按自身品牌色板安排一处视觉节奏换气区，打破单调",
+      "break_when": "纯品牌故事展陈页或无需展示软件交互界面的纯内容媒体站点；严禁在原创项目中直接照搬某参考站的标志性色块组合（如特定双色证言卡）或同序页面模板",
       "conflicts_with": [],
       "source": "aesthetics/notes/2026-11-30-forensic-13-site-motion-synthesis.md",
       "validated_in": [],
@@ -742,6 +740,12 @@
       "stage": "step3-code",
       "kind": "material-shader",
       "asset_vs_code": "code-only",
+      "principle": "动态高彩背景与文字共存时，用同坐标双层文字（底层深墨保锐度、上层 mix-blend-mode: color-burn 吃背景色）+ smoothstep 羽化边缘，避免文字发灰或硬边裁切",
+      "variations": [
+        "金融/支付官网：流体渐变丝带穿过深蓝主标题",
+        "AI/硬件工具首屏：局部热力/能量波纹穿过大号数据指标",
+        "编辑部专题页：低饱和水彩/噪点光带穿过衬线标题"
+      ],
       "context": [
         "fintech-hero",
         "webgl-gradient",
@@ -776,6 +780,12 @@
       "stage": "step3-code",
       "kind": "interaction-physics",
       "asset_vs_code": "asset-plus-code",
+      "principle": "用固定几何取景框 + 惯性横移序列取代常规纵向瀑布流，让用户视线始终锁定在同一焦点区，通过去灰/显色与取景框自适应伸缩建立焦点节奏",
+      "variations": [
+        "作品集画廊：固定双括号 ( ) 取景框 + 多比例作品胶片带",
+        "硬件/软件功能巡检：固定放大镜框 + 横向滑过的内部构造切片",
+        "时间线叙事：固定中心刻度线 + 惯性滑动的历史节点"
+      ],
       "context": [
         "creative-portfolio",
         "editorial-gallery",
@@ -810,6 +820,12 @@
       "stage": "step2-design",
       "kind": "color-type",
       "asset_vs_code": "code-only",
+      "principle": "文字即界面：把静态大标题里的核心动词或名词直接替换成 1-2 个真实可交互的微缩产品组件，第一眼不靠废话和截图就让用户摸到产品机制",
+      "variations": [
+        "日程/效率工具：标题内嵌可切时区的微型指针时钟与状态胶囊",
+        "系统清理/诊断工具：标题内嵌真实 14MB 微型体积点或可点击翻译的路径胶囊",
+        "音频/视频工具：标题内嵌可拖动的微型波形滑块"
+      ],
       "context": [
         "swiss-light-saas",
         "display-headline",
@@ -836,6 +852,89 @@
       "validated_in": [],
       "confidence": "draft",
       "updated": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "spatial-habitat-scroll-theater-product-showcase",
+      "stage": "step1-direction",
+      "kind": "layout-rhythm",
+      "asset_vs_code": "code-only",
+      "principle": "视口即产品栖息地：把产品在真实操作系统里驻留的位置做成常驻状态锚点，配合极净底色、高精拟真软件浮窗（带窗外破框主角）与“出现→干活→安静退场”的首尾闭环，替代呆板的说明书排版或粗框后台 Demo",
+      "variations": [
+        "Mac 桌面伴侣：屏幕顶部黑色刘海常驻锚点 + 滚动钻入刘海 + 原生 macOS 浮窗剧场 + 页脚入睡闭环",
+        "Windows 轻量系统工具：屏幕底部任务栏托盘常驻胶囊 + 轻盈毛玻璃人话清理窗（窗外破框文件道具）+ 清理后缩回托盘待命",
+        "浏览器效率插件：视口右侧常驻贴边微标 + 滚动演示一键摘录归档 + 归档完成收起静默"
+      ],
+      "context": [
+        "desktop-app-launch",
+        "spatial-habitat",
+        "story-theater",
+        "native-ui-showcase"
+      ],
+      "keywords": [
+        "视口栖息地",
+        "滚动剧场",
+        "桌面软件官网",
+        "破框主角",
+        "首尾闭环",
+        "任务栏托盘",
+        "轻量化",
+        "habitat",
+        "theater",
+        "desktop-app"
+      ],
+      "when": "桌面端效率工具、AI 电脑管家或系统级小软件做品牌官网，既要一眼看懂真实产品体验，又要避开“粗边框后台 Demo 味”与“无产品真身的冷冰冰空壳图”",
+      "instead_of": "用粗线框卡片堆砌后台表单，或放一张和软件毫无关系的抽象冷白装饰图配大段说明书文案",
+      "do": "用 #FBFBFD 极净底色与深墨 #121212 灰度阶梯把视觉空间完全让位给主角；在视口边缘常驻一个随用户滚动与交互实时变动的真实系统栖息地锚点（如底部托盘胶囊）；中段用多层柔和阴影 + 毛玻璃打造高精拟真原生软件窗，让立体产品物件从窗后探出破框，并支持真实一键交互反馈；页脚用“做完事安静退回托盘休息”完成首尾故事闭环",
+      "break_when": "纯内容阅读媒体站、重交易电商列表页，或没有明确系统驻留形态的纯后端 API 文档站",
+      "conflicts_with": [],
+      "source": "aesthetics/notes/2026-12-02-usepeeko-spatial-habitat-theater.md",
+      "validated_in": [],
+      "confidence": "draft",
+      "updated": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "continuous-transition-no-ghosting-interruptible",
+      "stage": "step3-code",
+      "kind": "interaction-physics",
+      "asset_vs_code": "code-only",
+      "principle": "连续性过渡三铁律：被操作元素用 View Transitions API 或 FLIP（纯 transform）连续形变到新状态；旧内容在 25%–35% 进度先退完、新内容在 45%–55% 后进入以消除重影；动画中途随时可打断接管且永不锁输入，桌面端时长按移动端 2/3 缩放并禁止缩放整窗或给窗口 resize 加动画",
+      "variations": [
+        "卡片展开弹窗/抽屉：保留卡片自身圆角与图片连续扩张，标题单节点缩放，关闭沿原路缩回原位",
+        "Tab 选中胶囊切换：前缘先动后缘跟进形成约 15% 高度拉伸再回弹落位，新内容从对应方向进入",
+        "列表/网格重排与筛选：元素从旧坐标 FLIP 滑向新坐标，跨行从行尾出、下一行首入，不斜穿网格"
+      ],
+      "context": [
+        "app-transition",
+        "card-expansion",
+        "drawer-modal",
+        "list-reflow",
+        "tab-switching"
+      ],
+      "keywords": [
+        "连续过渡",
+        "防重影",
+        "可打断",
+        "卡片展开",
+        "列表重排",
+        "共享元素",
+        "View Transitions",
+        "FLIP",
+        "continuity",
+        "interruptible",
+        "ghosting",
+        "animation"
+      ],
+      "when": "优化 Web 应用、Electron/Tauri 桌面软件或移动端页面的状态切换，消除点击后生硬闪切、弹窗凭空蹦出、交叉淡化重影或连击卡死感",
+      "instead_of": "点击列表/卡片直接硬切路由或居中淡入新弹窗、同时淡入淡出造成文字重影、动画 width/height 触发重排掉帧，或动画期间锁死点击且照搬手机整屏缩放到桌面端",
+      "do": "优先用原生 View Transitions API（不支持时退回 FLIP 纯 transform 位移缩放），在现有组件与布局内仅优化过渡：① 仅起点内容在前 25%–35% 淡出、仅终点内容在 45%–55% 后淡入防重影；② 展开面板保持不透明，中途点返回/新点击从当前帧立即接管不锁输入；③ 桌面端按移动端 2/3 时长（常规 180–340ms，键盘触发更短，严格遵守契约 <=500ms）且仅局部展开不缩整窗，窗口 resize/断点切换不做动画；④ prefers-reduced-motion 移除位移缩放仅留约 150ms 淡入淡出，开关时精确转移并归还键盘焦点（完整 8 模式与逐项验收见 skills/continuous-motion-audit/SKILL.md）",
+      "break_when": "高密度键盘命令面板瞬间选中（应 0s 瞬时切底色防拖沓）、窗口拖拽缩放与响应式断点切换，或无真实状态关联的纯装饰漂浮动画",
+      "conflicts_with": [],
+      "source": "skills/continuous-motion-audit/SKILL.md",
+      "validated_in": [],
+      "confidence": "draft",
+      "updated": "2026-12-02",
       "status": "active"
     }
   ]

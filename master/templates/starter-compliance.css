@@ -1,8 +1,10 @@
 /* ==========================================================================
-   LIM DESIGN v3.1 Compliance Starter CSS (Zero-Style Defensive Baseline)
+   LIM DESIGN v3.2 Compliance Starter CSS (Zero-Style Defensive Baseline)
    目的：把「焦点环、16px 输入防缩放、禁用透明度、弹窗防滚动穿透、tabular-nums、
         图片保真、prefers-reduced-motion」等隐形工程底线基础设施化，
         绝不预设字体风格、字阶张力、布局骨架或品牌色彩。
+   边框分工：`--ds-border`（>=3:1）仅用于真实交互控件与弹窗轮廓；
+        纯视觉布局分隔线请使用 `--ds-border-subtle` 或留白，避免官网后台 UI 化。
    配合：先运行 `node tools/color-tool.mjs --derive "<主色>" --mode both`
         粘贴 9+6 双层 `:root` 变量块到文件顶部，再引用本底板。
    ========================================================================== */
