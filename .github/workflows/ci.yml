@@ -2,7 +2,7 @@ name: Design System CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/lim-design-validation-20261205]
   pull_request:
     branches: [main]
 
