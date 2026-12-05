@@ -78,7 +78,7 @@
       --ds-border-subtle: oklch(0.869 0.0089 264.5);
       --ds-danger: oklch(0.520 0.1902 27.0);
       --ds-scrim: oklch(0.140 0.0050 264.4 / 0.62);
-      --ds-disabled-opacity: 0.5;
+      --ds-disabled-text: var(--ds-text-muted);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -104,7 +104,12 @@
       color: var(--ds-text-primary);
       border-color: var(--ds-border);
     }
-    :disabled, [aria-disabled="true"] { opacity: var(--ds-disabled-opacity); cursor: not-allowed; }
+    :disabled, [aria-disabled="true"] { color: var(--ds-disabled-text); cursor: not-allowed; }
+    button:is(:disabled, [aria-disabled="true"]) {
+      color: var(--ds-disabled-text);
+      background: var(--ds-bg-subtle);
+      border-color: var(--ds-border);
+    }
     [data-ds-metric] { font-variant-numeric: tabular-nums; }
 
     .wrap { max-width: 880px; margin: 0 auto; }

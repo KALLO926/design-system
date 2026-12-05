@@ -260,6 +260,7 @@
     },
     {
       "id": "single-font-extreme-scale-and-negative-tracking",
+      "surface": "showcase",
       "stage": "step2-design",
       "kind": "color-type",
       "asset_vs_code": "design-relation",
@@ -287,9 +288,7 @@
       "do": "拉大展示字/标题/正文倍率（如 8–11:3:1，取整像素避免小数 px，超 5 档字号时在 DESIGN.md 标 data-ds-deliberate），字号越大行高越压紧（1.0–1.08）且字距收负（-0.03em ~ -0.045em）；数字对齐用 tabular-nums；嵌套表单与按钮采用同心圆角（外圆角 = 内圆角 + 间距）",
       "break_when": "高密度业务后台或长文阅读页；落地时最小文字 >=12px 且移动端表单输入框必须 >=16px 防 iOS 缩放",
       "source": "aesthetics/notes/2026-11-28-neue-academy-collage-and-type.md",
-      "validated_in": [
-        "lianxi/knoba-01"
-      ],
+      "validated_in": [],
       "confidence": "draft",
       "updated": "2026-11-29",
       "status": "active"
@@ -336,6 +335,7 @@
     },
     {
       "id": "dual-layer-torn-paper-edge-reveal",
+      "surface": "showcase",
       "stage": "step3-code",
       "kind": "material-shader",
       "asset_vs_code": "asset-plus-code",
@@ -376,6 +376,7 @@
     },
     {
       "id": "inline-pill-spec-tokens-in-display-copy",
+      "surface": "showcase",
       "stage": "step1-direction",
       "kind": "layout-rhythm",
       "asset_vs_code": "design-relation",
@@ -563,6 +564,7 @@
     },
     {
       "id": "swiss-orthogonal-four-act-editorial-brand",
+      "surface": "showcase",
       "stage": "step1-direction",
       "kind": "layout-rhythm",
       "asset_vs_code": "asset-plus-code",
@@ -610,6 +612,7 @@
     },
     {
       "id": "locomotive-cobalt-hero-and-split-title-reveal",
+      "surface": "showcase",
       "stage": "step1-direction",
       "kind": "layout-rhythm",
       "asset_vs_code": "asset-plus-code",
@@ -656,6 +659,7 @@
     },
     {
       "id": "basement-oled-brutalist-dual-mode-foundry",
+      "surface": "showcase",
       "stage": "step1-direction",
       "kind": "layout-rhythm",
       "asset_vs_code": "asset-plus-code",
@@ -703,6 +707,7 @@
     },
     {
       "id": "linear-510-weight-dark-product-stage",
+      "surface": "showcase",
       "stage": "step1-direction",
       "kind": "layout-rhythm",
       "asset_vs_code": "code-only",
@@ -737,6 +742,7 @@
     },
     {
       "id": "stripe-dual-blend-typography-over-webgl-silk",
+      "surface": "showcase",
       "stage": "step3-code",
       "kind": "material-shader",
       "asset_vs_code": "code-only",
@@ -817,6 +823,7 @@
     },
     {
       "id": "cal-inline-live-widgets-in-display-headline",
+      "surface": "showcase",
       "stage": "step2-design",
       "kind": "color-type",
       "asset_vs_code": "code-only",

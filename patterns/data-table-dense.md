@@ -30,7 +30,7 @@
 | **色彩与层级** | 页底 `#F5F7FB` / 表体 `#FBFCFF` / 粘性表头 `#EAEDF2` / 行分隔 `#D1D4DA` / 强调色 `#1D4ED8` | 全页中性底彩度 `C <= 0.0075`，交互描边 `#878B92`（`3.19:1`） |
 | **排版比例** | 表头 `12px/16px/w600` · 正文单元格 `14px/20px/w400` · 数值列 `tabular-nums` 右对齐 | 零 `<12px` 小字，长文本列设 `max-width + text-overflow: ellipsis` |
 | **间距与触控热区** | 单元格 `10px 14px` · 排序表头与行动作按钮 `min-height: 32px` · 复选框 hit area `24×24px` | 视觉勾选框 `16×16px`，外围隐形 hit 框保 `24×24px`（过 `G19`） |
-| **交互与批量栏** | 点击排序表头即时更新 `aria-sort`；选中 ≥1 行时批量栏从折叠态平稳显现（`160ms var(--ds-ease)`） | 禁用批操作保持 `opacity: 0.5`，减少冗余弹窗确认 |
+| **交互与批量栏** | 点击排序表头即时更新 `aria-sort`；选中 ≥1 行时批量栏从折叠态平稳显现（`160ms var(--ds-ease)`） | 禁用批操作使用弱化文字与底色，减少冗余弹窗确认 |
 | **边缘态** | 移动端 `390px` 下 `.table-scroll` 内横向滚动（整页零横溢）；空筛选时显示明确「重置排序」按钮 | 全表键盘 `Tab` 焦点环清晰不裁切 |
 
 ---
@@ -78,7 +78,7 @@
       --ds-border-subtle: oklch(0.869 0.0089 264.5);
       --ds-danger: oklch(0.520 0.1902 27.0);
       --ds-scrim: oklch(0.140 0.0050 264.4 / 0.62);
-      --ds-disabled-opacity: 0.5;
+      --ds-disabled-text: var(--ds-text-muted);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -104,7 +104,12 @@
       color: var(--ds-text-primary);
       border-color: var(--ds-border);
     }
-    :disabled, [aria-disabled="true"] { opacity: var(--ds-disabled-opacity); cursor: not-allowed; }
+    :disabled, [aria-disabled="true"] { color: var(--ds-disabled-text); cursor: not-allowed; }
+    button:is(:disabled, [aria-disabled="true"]) {
+      color: var(--ds-disabled-text);
+      background: var(--ds-bg-subtle);
+      border-color: var(--ds-border);
+    }
     table, .kpi, [data-ds-metric] { font-variant-numeric: tabular-nums; }
 
     .shell {

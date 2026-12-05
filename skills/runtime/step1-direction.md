@@ -22,7 +22,7 @@
 2. **再调手艺打磨（立意锁定后查机读内库，`--mode craft` 只取原理与手艺）**：
    - **定向与构图期（本步）**：原创项目运行 `node tools/query-aesthetics.mjs --mode craft --stage step1-direction --surface <showcase|tool|both> --query "<关键词>"` 召回底层设计原理、跨题材变体与已验证模式（默认过滤整站皮肤与整页骨架，防照抄锚定；仅显式复刻练习才调取 `visual_slices` 对照）；采用前必须逐条核对 `break_when` 与 `conflicts_with`（互斥宏观骨架同一页面只选其一），并将采用的条目 ID 写入《开工声明》内库引用（无适用项亦须说明原因）；**此阶段不看具体组件源码**。
    - **编码实现期（进入 Part C 后）**：运行 `node tools/query-aesthetics.mjs --mode craft --stage step3-code --surface <showcase|tool> --with-patterns --with-recipes --query "<关键词>"`（单文件 `.html` 可加 `--vanilla-only` 直筛原生/CSS·WAAPI 写法），配合 `patterns/index.json` 与 `research/recipes-index.json`（默认过滤 `default_visible: false` 的高危装饰卡）。
-   - **战后回流**：交付验收后运行 `node tools/weekly-report.mjs --record --project <项目名> ...` 写入 `contract/metrics-ledger.jsonl` 并自动回填 `heuristics.json` (`validated_in`) 与 `patterns/index.json` (`used_in`)；需单独追加边界或淘汰条目时跑 `--add-break` / `--deprecate` 并执行 `node tools/aesthetics-lint.mjs` 过门禁。
+   - **战后回流**：交付验收后运行 `node tools/weekly-report.mjs --record --project <项目名> ...` 写入 `contract/metrics-ledger.jsonl` ，检索和报告从账本派生项目引用与验证状态；需单独追加边界或淘汰条目时跑 `--add-break` / `--deprecate` 并执行 `node tools/aesthetics-lint.mjs` 过门禁。
 3. **外部发散与真实参考双轨**：
    - **有真实参考站时（法医级抓包 + 并排纠偏）**：先运行 `npm run learn:extract -- <url> --full`（Playwright + CDP 自动穿透开场幕布，提取计算态字重/OpenType/色值、WebGL/mix-blend-mode 与 DOM 坐标框）；复刻或迁移核心区后用 `npm run learn:diff -- <replica.html> <forensicsDir>` 生成原站 vs 复刻上下对比图与坐标差值，至少完成 1 轮视觉纠偏，再抽离技法卡入 `aesthetics/heuristics.json`。**原创项目红线**：经验库召回的是底层设计原理与交互机制，严禁在原创项目中照搬单一参考站的招牌配色组合、标志性卡片皮肤或整页段落顺序，视觉色系与构图节奏必须由当前产品性格独立派生。
    - **无明确参考、需要多方向发散（L1b 做 2 个 / L2 做 3 个）、或触发「连否熔断」时**：运行外部随机发散脚本获取正交候选（已内置契约硬禁区过滤）：

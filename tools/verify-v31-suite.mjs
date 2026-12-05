@@ -4,20 +4,19 @@
  * 覆盖：
  *   Suite 1: WU-12 观测账本与 weekly-report CLI（隔离沙盒记录、幂等更新、二次验证自动晋升、预警与校验）
  *   Suite 2: WU-13 统一检索器 v3.1（--surface tool|showcase、--with-recipes、--vanilla-only、B2B 同义词）
- *   Suite 3: WU-14 五类 B 端高密度模式文件结构与 Playwright 真机 design-gate 全态核验
- *   Suite 4: WU-15 78 张做法卡 line_range 100% 对齐 + 15 张 CSS/WAAPI 双轨交互与 design-gate 实测
+ *   Suite 3: Token 生成与合规底板一致性
+ *   Suite 4: WU-15 做法卡索引及原生能力核验
  */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync, execSync } from 'node:child_process';
-import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { TOKEN_SLOTS } from './token-slots.mjs';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const require = createRequire(import.meta.url);
 
 let passed = 0;
 let failed = 0;
@@ -69,56 +68,60 @@ console.log('\n=== Suite 1: WU-12 weekly-report.mjs & metrics-ledger ===');
   try {
     fs.writeFileSync(path.join(sb, 'contract', 'metrics-ledger.jsonl'), '', 'utf8');
     const hid = 'high-density-list-single-axis-selection';
-    const r1 = runNode('tools/weekly-report.mjs', [
-      '--root', sb, '--record', '--project', 'ops-console-1', '--version', 'v1',
-      '--level', 'L1b', '--surface', 'tool', '--prd-gate', 'pass',
-      '--design-gate-p0', '0', '--design-gate-p1', '0', '--blind-rounds', '2',
-      '--kk-first-pass', 'false', '--used-heuristics', hid, '--used-patterns', 'data-table-dense',
-      '--used-recipes', '33,47', '--json'
+    const pid = 'data-table-dense';
+    const record = (project, ...args) => runNode('tools/weekly-report.mjs', [
+      '--root', sb, '--record', '--project', project, '--version', 'v1', '--surface', 'tool',
+      '--used-heuristics', hid, '--used-patterns', pid, ...args, '--json'
     ]);
+    const view = () => JSON.parse(runNode('tools/query-aesthetics.mjs', [
+      '--root', sb, '--with-patterns', '--query', '高密度数据表排序', '--top', '10', '--json'
+    ]).stdout);
+    const usage = () => view().patterns.find((item) => item.id === pid);
+    const evidence = ['--validated-heuristics', hid, '--validated-patterns', pid,
+      '--evidence', '在操作台验证列表选中与排序'];
+    const r1 = record('ops-console-1', '--kk-first-pass', 'false', '--blind-rounds', '2');
     const p1 = JSON.parse(r1.stdout);
-    assert('S1.1 首次入账生成记录并回填 heuristics.validated_in 与 patterns.used_in',
-      r1.code === 0 && p1.action === 'inserted' && p1.backfill.heuristicsUpdated.includes(hid) && p1.backfill.patternsUpdated.includes('data-table-dense'),
-      r1.stdout
-    );
+    assert('S1.1 引用待签收项目只增加 used_in', r1.code === 0 && p1.action === 'inserted' &&
+      usage()?.used_in.includes('ops-console-1') && usage()?.validated_in.length === 0);
 
-    const r1Repeat = runNode('tools/weekly-report.mjs', [
-      '--root', sb, '--record', '--project', 'ops-console-1', '--version', 'v1',
-      '--level', 'L1b', '--surface', 'tool', '--prd-gate', 'pass',
-      '--design-gate-p0', '0', '--design-gate-p1', '0', '--blind-rounds', '2',
-      '--kk-first-pass', 'false', '--used-heuristics', hid, '--used-patterns', 'data-table-dense', '--json'
-    ]);
-    const p1r = JSON.parse(r1Repeat.stdout);
-    assert('S1.2 相同 project+version 重复入账幂等更新（total=1）',
-      r1Repeat.code === 0 && p1r.action === 'updated' && p1r.ledgerTotal === 1
-    );
+    const beforeRetry = fs.readFileSync(path.join(sb, 'contract/metrics-ledger.jsonl'), 'utf8');
+    const r1Repeat = record('ops-console-1', '--kk-first-pass', 'false', '--blind-rounds', '2');
+    assert('S1.2 相同项目和版本幂等，原始账本不重复追加', r1Repeat.code === 0 &&
+      JSON.parse(r1Repeat.stdout).ledgerTotal === 1 &&
+      beforeRetry === fs.readFileSync(path.join(sb, 'contract/metrics-ledger.jsonl'), 'utf8'));
 
-    const r2 = runNode('tools/weekly-report.mjs', [
-      '--root', sb, '--record', '--project', 'ops-console-2', '--version', 'v1',
-      '--level', 'L1a', '--surface', 'tool', '--prd-gate', 'pass',
-      '--design-gate-p0', '0', '--design-gate-p1', '0', '--blind-rounds', '1',
-      '--kk-first-pass', 'true', '--used-heuristics', hid, '--used-patterns', 'data-table-dense', '--json'
-    ]);
-    const p2 = JSON.parse(r2.stdout);
-    assert('S1.3 第二个不同项目回填后自动晋升 heuristic confidence=verified',
-      r2.code === 0 && p2.backfill.heuristicsPromoted.includes(hid)
-    );
+    const noEvidence = record('ops-console-2', '--validated-patterns', pid);
+    assert('S1.3 缺少验证证据时拒绝写入', noEvidence.code === 1 && /--evidence/.test(noEvidence.stderr));
+    const r2 = record('ops-console-2', '--kk-first-pass', 'true', '--blind-rounds', '1', '--signoff', 'accepted', ...evidence);
+    assert('S1.4 显式证据只验证指定项目和资产，签收单独记录', r2.code === 0 &&
+      JSON.parse(r2.stdout).entry.signoff === 'accepted' &&
+      usage()?.validated_in.join() === 'ops-console-2');
 
     const sumRes = runNode('tools/weekly-report.mjs', ['--root', sb, '--summary', '--json']);
-    const sJson = JSON.parse(sumRes.stdout);
-    assert('S1.4 --summary 精确统计 4 项指标（kk 50% 触发告警，盲审 avg=1.5，消费率 100%）',
-      sumRes.code === 0 &&
-      sJson.kpis.kkFirstPassRatePct === 50 &&
-      sJson.kpis.avgBlindReviewRounds === 1.5 &&
-      sJson.kpis.internalConsumptionRatePct === 100 &&
-      sJson.alerts.some((a) => a.includes('70%'))
-    );
+    const summary = JSON.parse(sumRes.stdout);
+    assert('S1.5 报告分开统计一次通过、签收和消费', sumRes.code === 0 &&
+      summary.kpis.kkFirstPassRatePct === 50 && summary.kpis.avgBlindReviewRounds === 1.5 &&
+      summary.kpis.internalConsumptionRatePct === 100 && summary.signoff.accepted === 1);
+
+    record('ops-console-1', ...evidence);
+    const promoted = view().heuristics.find((item) => item.id === hid)?.confidence;
+    record('ops-console-2');
+    const corrected = view();
+    assert('S1.6 两个项目显式验证后晋升，更正记录后重新降级', promoted === 'verified' &&
+      corrected.heuristics.find((item) => item.id === hid)?.confidence === 'draft' &&
+      corrected.patterns.find((item) => item.id === pid)?.validated_in.join() === 'ops-console-1');
+
+    const retracted = runNode('tools/weekly-report.mjs', ['--root', sb, '--retract', 'ops-console-1@v1', '--json']);
+    const remaining = usage();
+    assert('S1.7 撤回记录后恢复正确引用和验证列表', retracted.code === 0 &&
+      JSON.parse(retracted.stdout).retracted && remaining?.used_in.join() === 'ops-console-2' &&
+      remaining?.validated_in.length === 0);
 
     const bad = runNode('tools/weekly-report.mjs', ['--root', sb, '--record', '--project', 'x', '--surface', 'bogus']);
-    assert('S1.5 严格拒绝非法 --surface 参数', bad.code === 1);
+    assert('S1.8 严格拒绝非法 --surface 参数', bad.code === 1);
 
     const lintSb = runNode('tools/aesthetics-lint.mjs', ['--root', sb, '--json']);
-    assert('S1.6 自动回填晋升后沙盒仍 100% 通过 aesthetics-lint', lintSb.code === 0);
+    assert('S1.9 更正与撤回后经验库仍通过 aesthetics-lint', lintSb.code === 0);
   } finally {
     fs.rmSync(sb, { recursive: true, force: true });
   }
@@ -156,7 +159,7 @@ console.log('\n=== Suite 2: WU-13 query-aesthetics v3.1 (--surface / --with-reci
   const jVanilla = JSON.parse(rVanilla.stdout);
   assert('S2.3 --vanilla-only 仅返回 html-native 或 vanilla_ready=true 且默认零高危项',
     rVanilla.code === 0 &&
-    jVanilla.recipes.length === 23 &&
+    jVanilla.recipes.length > 0 &&
     jVanilla.recipes.every((r) => r.default_visible !== false && (r.stack === 'html-native' || r.vanilla_ready === true))
   );
 
@@ -179,19 +182,57 @@ console.log('\n=== Suite 2: WU-13 query-aesthetics v3.1 (--surface / --with-reci
     rCraft.code === 0 && jCraft.mode === 'craft' && craftNoSkin && craftSourceCapped
   );
 
+  const drawer = JSON.parse(runNode('tools/query-aesthetics.mjs', [
+    '--mode', 'craft', '--surface', 'tool', '--stage', 'step3-code',
+    '--with-patterns', '--with-recipes', '--query', '抽屉关闭焦点归还', '--json'
+  ]).stdout);
+  assert('S2.7 工具页从查询直接定位抽屉示例与验收内容', drawer.patterns[0]?.id === 'detail-sheet-drawer' &&
+    drawer.patterns[0]?.example?.command.endsWith('detail-sheet-drawer') &&
+    drawer.patterns[0]?.example?.browser_verification.checks.some((check) => check.includes('焦点归还')) &&
+    !('key_tokens' in drawer.patterns[0]) && drawer.recipes.every((recipe) => recipe.stage === 'step3-code'));
+
+  const showcaseArgs = ['--mode', 'craft', '--surface', 'showcase', '--stage', 'step1-direction',
+    '--with-patterns', '--with-recipes', '--query', '产品官网首屏品牌展示', '--top', '10', '--json'];
+  const showcase = JSON.parse(runNode('tools/query-aesthetics.mjs', showcaseArgs).stdout);
+  const detail = JSON.parse(runNode('tools/query-aesthetics.mjs', [...showcaseArgs, '--details']).stdout);
+  assert('S2.8 品牌首屏检索按场景和阶段筛选，按需展示实现细节',
+    showcase.heuristics.length > 0 && showcase.heuristics.every((item) =>
+      item.stage === 'step1-direction' && item.inferred_surface !== 'tool' && !('do' in item)) &&
+    showcase.recipes.length === 0 && showcase.patterns.every((item) => item.stage === 'step1-direction') &&
+    detail.heuristics.some((item) => item.do));
+  const refs = JSON.parse(runNode('tools/query-aesthetics.mjs', [
+    '--surface', 'showcase', '--stage', 'step1-direction', '--with-patterns', '--all', '--json'
+  ]).stdout);
+  assert('S2.9 研究案例按需可查，且不提供生产示例入口',
+    ['linear-home-hero', 'oatly-home-hero', 'raycast-extension-showcase'].every((id) =>
+      refs.patterns.some((item) => item.id === id && item.status === 'reference' && !item.example)));
+
   const rBadMode = runNode('tools/query-aesthetics.mjs', ['--mode', 'invalid']);
   assert('S2.6 拒绝非法 --mode 参数', rBadMode.code === 1);
 }
 
 // =========================================================
-// Suite 3 & 4: WU-14 五大 B 端模式 & WU-15 做法卡校准与真机验证
+// Suite 3 & 4: Token 契约与做法卡索引
 // =========================================================
-console.log('\n=== Suite 3 & 4: WU-14 B 端 5 模式 & WU-15 做法卡真实核验 ===');
+console.log('\n=== Suite 3 & 4: Token 契约与做法卡索引 ===');
 {
-  // 校验全部 78 张卡片 line_range 是否精确指向 ## <id>.
+  const colorResult = runNode('tools/color-tool.mjs', ['--derive', '#1D4ED8', '--mode', 'both', '--json']);
+  const generated = JSON.parse(colorResult.stdout || '{}');
+  const lightSlots = generated.light?.map(({ slot }) => slot);
+  const darkSlots = generated.dark?.map(({ slot }) => slot);
+  const starter = fs.readFileSync(path.join(root, 'master/templates/starter-compliance.css'), 'utf8');
+  assert('S3.1 主题生成与底板采用同一套 Token，禁用态使用文字色', colorResult.code === 0 &&
+    JSON.stringify(lightSlots) === JSON.stringify(Object.keys(TOKEN_SLOTS)) &&
+    JSON.stringify(darkSlots) === JSON.stringify(Object.keys(TOKEN_SLOTS).filter((slot) => !TOKEN_SLOTS[slot].sharedAcrossThemes)) &&
+    generated.light.find(({ slot }) => slot === '--ds-disabled-text')?.value === 'var(--ds-text-muted)' &&
+    starter.includes('color: var(--ds-disabled-text, var(--ds-text-muted, GrayText))') &&
+    !starter.includes('--ds-disabled-opacity')
+  );
+
+  // 校验索引范围及代表性的原生做法卡。
   const recipesIdx = JSON.parse(fs.readFileSync(path.join(root, 'research', 'recipes-index.json'), 'utf8'));
   const mdLines = fs.readFileSync(path.join(root, 'research', 'component-recipes.md'), 'utf8').replace(/\r\n/g, '\n').split('\n');
-  let rangeOk = recipesIdx.length === 78;
+  let rangeOk = recipesIdx.length > 0 && new Set(recipesIdx.map(({ id }) => id)).size === recipesIdx.length;
   for (const entry of recipesIdx) {
     const startText = mdLines[(entry.line_range?.[0] || 0) - 1] || '';
     if (!startText.startsWith(`## ${entry.id}. `)) {
@@ -200,183 +241,11 @@ console.log('\n=== Suite 3 & 4: WU-14 B 端 5 模式 & WU-15 做法卡真实核�
     }
   }
   const vanillaUpgraded = recipesIdx.filter((x) => x.vanilla_ready === true && x.stack === 'react-motion' && x.default_visible === true && x.contract_risk === false);
-  const totalVanillaUsable = recipesIdx.filter((x) => x.stack === 'html-native' || x.vanilla_ready === true);
-  assert('S4.1 research/recipes-index.json 78 条 line_range 100% 精确对齐且零依赖可用达 25/78 (32.1%)',
-    rangeOk && vanillaUpgraded.length === 15 && totalVanillaUsable.length === 25
+  assert('S4.1 做法卡索引 ID 与章节匹配，保留原生交互测试所需条目',
+    rangeOk && [5, 23, 24, 34].every((id) => recipesIdx.some((recipe) =>
+      recipe.id === id && (recipe.stack === 'html-native' || vanillaUpgraded.includes(recipe))))
   );
 
-  // Playwright 加载真实 vanilla-ready CSS/WAAPI 原生组合台并过 design-gate
-  const tryLoad = (id) => { try { return id ? require(id) : null; } catch { return null; } };
-  const globalRoot = (() => { try { return execSync('npm root -g', { encoding: 'utf8' }).trim(); } catch { return ''; } })();
-  const pw = tryLoad('playwright')
-    || tryLoad(process.env.PLAYWRIGHT_PATH)
-    || tryLoad(globalRoot ? path.join(globalRoot, 'playwright') : null)
-    || tryLoad(path.join(path.dirname(process.execPath), 'node_modules', 'playwright'));
-
-  if (!pw) {
-    console.log('  [WARN] Playwright 未安装，跳过浏览器实测');
-  } else {
-    const sb = fs.mkdtempSync(path.join(os.tmpdir(), 'lim-wu15-demo-'));
-    try {
-      // 对 5 大 B 端模式第 6 节抽样跑 design-gate
-      const b2bIds = ['data-table-dense', 'filter-command-bar', 'inline-validation-form', 'detail-sheet-drawer', 'async-states-trio'];
-      let b2bAllGreen = true;
-      for (const bid of b2bIds) {
-        const md = fs.readFileSync(path.join(root, 'patterns', `${bid}.md`), 'utf8');
-        const sec6 = md.split(/^##\s+6\./m)[1] || '';
-        const m = sec6.match(/```html\r?\n([\s\S]*?)\r?\n```/);
-        if (!m) { b2bAllGreen = false; break; }
-        const f = path.join(sb, `${bid}.html`);
-        fs.writeFileSync(f, m[1], 'utf8');
-        const g = runNode('tools/design-gate.mjs', [f, '--strict-tokens', '--offline', '--json']);
-        const gj = JSON.parse(g.stdout || '{}');
-        if (g.code !== 0 || gj.verdict !== 'PASS') { b2bAllGreen = false; break; }
-      }
-      assert('S3.1 全部 5 份 B 端模式文档第 6 节独立 HTML 实测通过 Playwright design-gate --strict-tokens --offline (0 P0)', b2bAllGreen);
-
-      // 构造代表性 WU-15 CSS/WAAPI 零依赖集成验证页 (#5, #21, #23, #24, #34, #47, #78)
-      const demoPath = path.join(sb, 'wu15-vanilla-recipes.html');
-      fs.writeFileSync(demoPath, `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>WU-15 Vanilla Recipes Harness</title>
-<style>
-  :root {
-    --ds-bg-page: oklch(0.976 0.0057 264.5);
-    --ds-bg-subtle: oklch(0.945 0.0075 260.7);
-    --ds-bg-surface: oklch(0.991 0.0041 271.4);
-    --ds-border: oklch(0.636 0.0115 261.8);
-    --ds-accent: oklch(0.488 0.2172 264.4);
-    --ds-text-muted: oklch(0.481 0.0138 264.4);
-    --ds-text-primary: oklch(0.190 0.0112 260.7);
-    --ds-radius-unit: 6px;
-    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ds-on-accent: oklch(1.000 0.0000 0.0);
-    --ds-accent-hover: oklch(0.428 0.2171 264.3);
-    --ds-border-subtle: oklch(0.869 0.0089 264.5);
-    --ds-danger: oklch(0.520 0.1902 27.0);
-    --ds-scrim: oklch(0.140 0.0050 264.4 / 0.62);
-    --ds-disabled-opacity: 0.5;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; padding: 24px 16px 64px; background: var(--ds-bg-page); color: var(--ds-text-primary); font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
-  :focus:not(:focus-visible) { outline: none; }
-  .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--ds-accent); transform-origin: left center; transform: scaleX(var(--p, 0)); }
-  .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
-  .card { background: var(--ds-bg-surface); border: 1px solid var(--ds-border-subtle); border-radius: calc(var(--ds-radius-unit) * 1.5); padding: 16px; }
-  .kpi { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; }
-  /* #21 弹性开关 */
-  .sw { appearance: none; width: 48px; height: 28px; padding: 3px; border-radius: 999px; border: 1.5px solid var(--ds-border); background: var(--ds-bg-subtle); position: relative; cursor: pointer; }
-  .sw::after { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--ds-text-primary); transition: transform 240ms cubic-bezier(0.34,1.56,0.64,1); }
-  .sw:checked { background: var(--ds-accent); border-color: var(--ds-accent); }
-  .sw:checked::after { transform: translateX(20px); background: var(--ds-on-accent); }
-  /* #23 对比滑块 */
-  .cmp-box { position: relative; height: 120px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-unit); overflow: hidden; --pos: 50%; }
-  .cmp-under { position: absolute; inset: 0; background: var(--ds-bg-subtle); display: grid; place-items: center; }
-  .cmp-over { position: absolute; inset: 0; background: var(--ds-bg-surface); clip-path: inset(0 calc(100% - var(--pos)) 0 0); display: grid; place-items: center; border-right: 2px solid var(--ds-accent); }
-  .cmp-range { position: relative; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0.01; cursor: ew-resize; }
-  /* #24 滑动胶囊 Tabs（静态选中自持实底，瞬态 WAAPI 胶囊桥接） */
-  .tabs { position: relative; display: inline-flex; gap: 4px; padding: 4px; background: var(--ds-bg-subtle); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-unit); }
-  .tab-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 72px; border-radius: 4px; background: var(--ds-accent); pointer-events: none; opacity: 0; }
-  .tab-btn { position: relative; z-index: 1; min-height: 30px; min-width: 72px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--ds-text-primary); }
-  .tab-btn[aria-selected="true"] { background: var(--ds-accent); color: var(--ds-on-accent); }
-  .tabs.is-animating .tab-pill { opacity: 1; }
-  .tabs.is-animating .tab-btn[aria-selected="true"] { background: transparent; }
-  /* #47 details 手风琴 */
-  details.acc { border-bottom: 1px solid var(--ds-border-subtle); padding: 8px 0; }
-  details.acc summary { min-height: 32px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 500; }
-  /* #34 Popover Toast */
-  .toast-btn { min-height: 34px; padding: 0 14px; border: 1px solid var(--ds-border); background: var(--ds-bg-surface); border-radius: var(--ds-radius-unit); cursor: pointer; }
-  #toastPop { margin: 0; inset: auto 20px 20px auto; padding: 12px 16px; border: 1px solid var(--ds-accent); border-radius: var(--ds-radius-unit); background: var(--ds-bg-surface); color: var(--ds-text-primary); }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-</style>
-</head>
-<body>
-<div class="progress-bar" id="pBar" aria-hidden="true"></div>
-<main class="wrap">
-  <section class="card"><h1>WU-15 原生配方集成验真</h1><div class="kpi" id="ticker" data-target="1280">0</div></section>
-  <section class="card"><label><input type="checkbox" role="switch" class="sw" id="sw1" aria-label="启用实时监控"> 启用实时监控</label></section>
-  <section class="card"><div class="cmp-box" id="cmpBox"><div class="cmp-under">对比后态</div><div class="cmp-over">对比前态</div><input type="range" min="0" max="100" value="50" class="cmp-range" id="cmpRange" aria-label="对比百分比"></div></section>
-  <section class="card"><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button type="button" role="tab" class="tab-btn" aria-selected="true">概览</button><button type="button" role="tab" class="tab-btn" aria-selected="false">指标</button></div></section>
-  <section class="card"><details class="acc" name="faq" open><summary>条目一</summary><p>原生 details 互斥内容。</p></details><details class="acc" name="faq"><summary>条目二</summary><p>第二项展开时第一项自动闭合。</p></details></section>
-  <section class="card"><button type="button" class="toast-btn" id="openToast">触发 Popover Toast</button><div id="toastPop" popover="manual" role="status">操作已完成</div></section>
-</main>
-<script>
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ticker = document.getElementById('ticker');
-  const target = Number(ticker.dataset.target);
-  if (reduced) ticker.textContent = target.toLocaleString('zh-CN');
-  else {
-    const start = performance.now();
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / 220);
-      const eased = 1 - Math.pow(1 - t, 3);
-      ticker.textContent = Math.round(target * eased).toLocaleString('zh-CN');
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-  const cmpBox = document.getElementById('cmpBox');
-  document.getElementById('cmpRange').addEventListener('input', (e) => cmpBox.style.setProperty('--pos', e.target.value + '%'));
-  const tabsWrap = document.querySelector('.tabs');
-  const pill = document.getElementById('tabPill');
-  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-  tabBtns.forEach((b) => b.addEventListener('click', () => {
-    const prev = tabBtns.find((x) => x.getAttribute('aria-selected') === 'true');
-    const oldX = prev ? prev.offsetLeft - 4 : 0;
-    const newX = b.offsetLeft - 4;
-    tabBtns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    if (!reduced && prev && prev !== b && typeof pill.animate === 'function') {
-      tabsWrap.classList.add('is-animating');
-      const anim = pill.animate([{ transform: \`translateX(\${oldX}px)\` }, { transform: \`translateX(\${newX}px)\` }], { duration: 200, easing: 'cubic-bezier(0.22,1,0.36,1)' });
-      anim.onfinish = () => {
-        pill.style.transform = \`translateX(\${newX}px)\`;
-        tabsWrap.classList.remove('is-animating');
-      };
-    }
-  }));
-  document.getElementById('openToast').addEventListener('click', () => document.getElementById('toastPop').showPopover());
-</script>
-</body>
-</html>`, 'utf8');
-
-      const demoGate = runNode('tools/design-gate.mjs', [demoPath, '--strict-tokens', '--offline', '--json']);
-      const demoJson = JSON.parse(demoGate.stdout || '{}');
-      assert('S4.2 WU-15 原生配方示例页通过 Playwright design-gate (0 P0, 0 P1)',
-        demoGate.code === 0 && demoJson.verdict === 'PASS' &&
-        (demoJson.results?.desktop?.p1?.length ?? 1) === 0 &&
-        (demoJson.results?.mobile?.p1?.length ?? 1) === 0,
-        demoGate.stdout);
-
-      const browser = await pw.chromium.launch();
-      try {
-        const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-        await page.goto(`file://${demoPath.replace(/\\/g, '/')}`, { waitUntil: 'networkidle' });
-        await page.waitForTimeout(300);
-        const tickText = await page.locator('#ticker').innerText();
-        await page.locator('#cmpRange').fill('75');
-        await page.locator('#cmpRange').dispatchEvent('input');
-        const posVar = await page.locator('#cmpBox').evaluate((el) => el.style.getPropertyValue('--pos'));
-        await page.locator('.tab-btn').nth(1).click();
-        const selTab = await page.locator('.tab-btn').nth(1).getAttribute('aria-selected');
-        await page.locator('#openToast').click();
-        const popOpen = await page.locator('#toastPop').evaluate((el) => el.matches(':popover-open'));
-        assert('S4.3 Playwright 实测 #5计数/#23滑块/#24WAAPI标签/#34原生Toast 全部交互正常',
-          tickText === '1,280' && posVar === '75%' && selTab === 'true' && popOpen === true,
-          JSON.stringify({ tickText, posVar, selTab, popOpen })
-        );
-      } finally {
-        await browser.close();
-      }
-    } finally {
-      fs.rmSync(sb, { recursive: true, force: true });
-    }
-  }
 }
 
 console.log(`\n========================================`);

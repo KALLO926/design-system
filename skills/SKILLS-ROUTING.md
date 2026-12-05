@@ -1,22 +1,8 @@
 # LIM DESIGN 技能路由与冲突覆写总表（SKILLS-ROUTING · v3.2）
 
-> **阅读原则**：常驻流水线按 **Gate 1–5** 顺序直接读取 `skills/runtime/` 编译卡与 `tools/` 脚本门禁；调用流水线外第三方技能前，必先读本表及同目录 `LOCAL-NOTE.md`。与 `contract/design-contract.md` 冲突时一律以契约为准。
+日常任务从 [LIM DESIGN 主技能](lim-design/SKILL.md) 进入。完整门禁见 [体系总纲](../master/design-system-master.md)。选择专项技能时先读此表和对应的 `LOCAL-NOTE.md`，冲突以设计契约为准。
 
----
-
-## 一、统一五步门禁流水线（Gate 1–5 · LIM DESIGN 默认启用）
-
-| 门禁步 | 入口文件 / 编译卡 / 工具 | 角色 | 职责与前置硬条件 |
-|---|---|---|---|
-| **Gate 1** | `master/templates/PRODUCT.template.md` ＋ `tools/prd-gate.mjs` | **轻量 PRD 与机检门** | L1a 填 1–3 节、L1b/L2 填全 8 节（Showcase/Tool 双轨）；**零 P0 `PASS`** 方可进入 Gate 2 |
-| **Gate 2** | `skills/runtime/step1-direction.md` ＋ `query-aesthetics --mode craft` / `seed-direction` / `color-tool` / `asset-tool` / `ego-flow` | **空手立意、发散与视觉定调** | 先空手立意（枪毙默认壳与后台 UI 味）→ `--mode craft` 跨三库调手艺 → 正交发散 → 同源选片 → 落盘 `DESIGN.md`（无字剪影＋9+6 色板）→ **✋ 先做透首屏并带图/动图确认** |
-| **Gate 3** | `master/templates/starter-compliance.css` ＋ `tools/design-gate.mjs`（辅以 `impeccable` / `unslop`） | **精工实现与确定性机检门** | 内联合规底板与 9+6 OKLCH Token（`--ds-border` 仅限交互控件）；运行 `design-gate` 三层分流 `G00`–`G19`（Playwright 双视口＋隐藏弹窗＋暗色态 / `--static`），**零 P0 放行** |
-| **Gate 4** | `skills/runtime/step4-semantic-review.md` | **轻量语义审查编译卡** | 精简自 `better-interface`（吸收 `web-design-guidelines` 工程项、移除悬空转交），人工/Agent 只查机器查不出的 **6 项**语义问题（含去壳与去后台 UI 味「设计师四问」）；L2 疑难按需下钻 `better-interface/references/` |
-| **Gate 5** | 无过程上下文盲审子 Agent ＋ `blind-review-pack` ＋ `weekly-report` ＋ `contract/anchors/` | **受控校准盲审与回流** | L1b/L2 方向切片走 `(A,B)/(B,A)` 成对比较；交付走盲读反推＋硬红线二值＋首屏延续核对（≤3 轮）；战后跑 `weekly-report.mjs --record` 入账并回填 `validated_in` / `used_in` |
-
----
-
-## 二、流水线外 · 按需触发或专项技能（须配备 `LOCAL-NOTE.md`）
+## 一、 按需触发或专项技能（须配备 `LOCAL-NOTE.md`）
 
 | 技能 | 定位 | 关键覆写（详见各自 `LOCAL-NOTE.md`） |
 |---|---|---|
@@ -38,7 +24,7 @@
 
 ---
 
-## 三、已移出默认流水线 / 降级 / 归档清理
+## 二、已移出默认流水线 / 降级 / 归档清理
 
 | 技能 | 现行状态 | 原因与处理 |
 |---|---|---|

@@ -29,7 +29,7 @@
 | :--- | :--- | :--- |
 | **色彩与层级** | 容器底 `#FBFCFF` / 控件描边 `#878B92`（`3.19:1`）/ 错误警示 `--ds-danger` `#BE2323`（`5.67:1`） | 绝不使用低对比红铺底 `background: #fee` |
 | **排版比例** | 表单标题 `20px/w600` · 字段 Label `14px/w500` · 输入框 `16px` · 辅助与报错 `13px` | 全部输入控件锁死 `>= 16px`（过 `G04`） |
-| **交互状态差值** | 失焦触发单字段检验；字段从错变对即时清零报错态；提交阻塞时禁用按钮 `opacity: 0.5` | 所有按钮 `min-height >= 36px`（过 `G19`） |
+| **交互状态差值** | 失焦触发单字段检验；字段从错变对即时清零报错态；提交阻塞时禁用按钮使用弱化文字与底色 | 所有按钮 `min-height >= 36px`（过 `G19`） |
 | **响应布局** | 桌面 `grid-template-columns: repeat(2, minmax(0, 1fr))`；`<=640px` 自动退为单列 | 移动端 `390px` 零横向溢出 |
 
 ---
@@ -77,7 +77,7 @@
       --ds-border-subtle: oklch(0.869 0.0089 264.5);
       --ds-danger: oklch(0.520 0.1902 27.0);
       --ds-scrim: oklch(0.140 0.0050 264.4 / 0.62);
-      --ds-disabled-opacity: 0.5;
+      --ds-disabled-text: var(--ds-text-muted);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -104,7 +104,12 @@
       border-color: var(--ds-border);
     }
     ::placeholder { color: var(--ds-text-muted); opacity: 1; }
-    :disabled, [aria-disabled="true"] { opacity: var(--ds-disabled-opacity); cursor: not-allowed; }
+    :disabled, [aria-disabled="true"] { color: var(--ds-disabled-text); cursor: not-allowed; }
+    button:is(:disabled, [aria-disabled="true"]) {
+      color: var(--ds-disabled-text);
+      background: var(--ds-bg-subtle);
+      border-color: var(--ds-border);
+    }
     [data-ds-metric] { font-variant-numeric: tabular-nums; }
 
     .card {

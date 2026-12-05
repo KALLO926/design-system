@@ -7,6 +7,7 @@
  *   R02 纯体系仓库边界（deliverables/、lianxi/、replicas/、forensics/ 必须入 .gitignore 且零受控文件）
  *   R03 package.json scripts 完整性（所有 node tools/*.mjs 均须存在且无盘符硬编码）
  *   R04 自有核心文档零死链（README / AGENTS / CHANGELOG / contract / master / overview / patterns / research / skills/runtime / tools/README）
+ *   R06 模式文件与机读索引一致性
  *   R05 命名与体积护栏（master/ 禁留历史版本号文件；aesthetics/primitives/*.html 单文件 >400KB 告警、>800KB 阻断）
  */
 
@@ -14,6 +15,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validatePatterns } from './pattern-library.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -40,7 +42,7 @@ try {
 
 // 额外并入未暂存但属于设计体系目录的新文件，提前拦截
 const candidateFiles = new Set(trackedFiles);
-for (const dir of ['aesthetics/notes', 'tools', 'contract', 'master', 'overview', 'patterns', 'research']) {
+for (const dir of ['aesthetics/notes', 'tools', 'contract', 'master', 'overview', 'patterns', 'research', 'skills/lim-design']) {
   const fullDir = path.join(root, dir);
   if (!fs.existsSync(fullDir)) continue;
   for (const ent of fs.readdirSync(fullDir, { withFileTypes: true })) {
@@ -97,7 +99,7 @@ if (fs.existsSync(pkgPath)) {
 const ownedDocs = Array.from(candidateFiles).filter((f) => {
   if (!f.endsWith('.md')) return false;
   if (f.startsWith('archive/')) return false;
-  if (f.startsWith('skills/')) return f === 'skills/SKILLS-ROUTING.md' || f.startsWith('skills/runtime/');
+  if (f.startsWith('skills/')) return f === 'skills/SKILLS-ROUTING.md' || f.startsWith('skills/runtime/') || f.startsWith('skills/lim-design/');
   return true;
 });
 
@@ -150,6 +152,13 @@ if (fs.existsSync(primDir)) {
       addWarn('R05', `aesthetics/primitives/${ent}`, `单文件原语体积 ${szKB.toFixed(1)} KB > 400 KB，建议用 asset-tool.mjs 压缩图片`);
     }
   }
+}
+
+// R06: Keep reports, the registry and runnable examples in sync.
+try {
+  for (const detail of validatePatterns(root)) addErr('R06', 'patterns/index.json', detail);
+} catch (error) {
+  addErr('R06', 'patterns/index.json', error.message);
 }
 
 const verdict = errors.length === 0 ? 'PASS' : 'FAIL';

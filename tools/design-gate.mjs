@@ -3,7 +3,7 @@
  * design-gate.mjs — LIM DESIGN v3.1 Deterministic Gate (Gate 3)
  *
  * Modes:
- *   node tools/design-gate.mjs <file.html|url> [--static] [--offline] [--strict-tokens] [--inject] [--json]
+ *   node tools/design-gate.mjs <file.html|url> [--static|--require-browser] [--offline] [--strict-tokens] [--inject] [--json]
  *   node tools/design-gate.mjs --inject [--offline] [--strict-tokens]
  *
  * v3.1 Upgrades (WU-08 / WU-09 / WU-10):
@@ -21,6 +21,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { CORE_TOKEN_SLOTS, TOKEN_SLOTS } from './token-slots.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -30,11 +32,6 @@ try {
 } catch {
   culoriMod = null;
 }
-
-const CORE_TOKEN_SLOTS = [
-  '--ds-bg-page', '--ds-bg-subtle', '--ds-bg-surface', '--ds-border',
-  '--ds-accent', '--ds-text-muted', '--ds-text-primary', '--ds-radius-unit', '--ds-ease'
-];
 
 // ---------------------------------------------------------------------------
 // 1. Browser-injectable audit function (runs inside real DOM via Playwright/MCP)
@@ -191,18 +188,14 @@ export function runDesignGateInPage(opts = {}) {
   }
 
   // G00: Extract & validate :root 9 core + 6 state --ds-* tokens (only on full-page scan)
-  const coreNames = [
-    '--ds-bg-page', '--ds-bg-subtle', '--ds-bg-surface', '--ds-border',
-    '--ds-accent', '--ds-text-muted', '--ds-text-primary', '--ds-radius-unit', '--ds-ease'
-  ];
-  const stateNames = [
-    '--ds-on-accent', '--ds-accent-hover', '--ds-border-subtle', '--ds-danger', '--ds-scrim', '--ds-disabled-opacity'
-  ];
+  const tokenSlots = opts.tokenSlots ?? TOKEN_SLOTS;
+  const tokenEntries = Object.entries(tokenSlots);
+  const coreCount = tokenEntries.filter(([, token]) => token.layer === 'core').length;
   const rootStyle = getComputedStyle(document.documentElement);
   const missingCore = [];
-  for (const name of [...coreNames, ...stateNames]) {
+  for (const [name, token] of tokenEntries) {
     const val = rootStyle.getPropertyValue(name).trim();
-    const isCore = coreNames.includes(name);
+    const isCore = token.layer === 'core';
     const isPlaceholder = !val || /^\/\*|^<|^(?:todo|unset|initial)$/i.test(val);
     if (!isPlaceholder) {
       metrics.declaredTokens[name] = val;
@@ -216,13 +209,14 @@ export function runDesignGateInPage(opts = {}) {
       'G00',
       strictTokens ? 'Missing required :root core --ds-* tokens (--strict-tokens)' : 'Missing :root core --ds-* tokens (upgrade with color-tool)',
       ':root',
-      `missing(${missingCore.length}/9): ${missingCore.join(', ')}`
+      `missing(${missingCore.length}/${coreCount}): ${missingCore.join(', ')}`
     );
   }
   if (!isScoped && metrics.declaredTokens['--ds-bg-page']) {
     const bgTok = parseRgba(metrics.declaredTokens['--ds-bg-page']);
     if (bgTok && bgTok[3] > 0.5) {
-      for (const [tName, minR] of [['--ds-border', 3.0], ['--ds-text-muted', 4.5], ['--ds-text-primary', 4.5]]) {
+      for (const [tName, { minPageContrast: minR }] of tokenEntries) {
+        if (minR === undefined) continue;
         const tv = metrics.declaredTokens[tName];
         if (!tv) continue;
         const tCol = parseRgba(tv);
@@ -800,7 +794,7 @@ function runStaticAudit(html, opts = {}) {
       id: 'G00',
       rule: strictTokens ? 'Missing required :root core --ds-* tokens (--strict-tokens)' : 'Missing :root core --ds-* tokens',
       element: ':root',
-      detail: `missing(${missingCore.length}/9): ${missingCore.join(', ')}`
+      detail: `missing(${missingCore.length}/${CORE_TOKEN_SLOTS.length}): ${missingCore.join(', ')}`
     });
   }
 
@@ -1227,18 +1221,19 @@ async function scanDarkModeContrast(page, vpRes, opts) {
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes('--help')) {
-    console.log('Usage: node tools/design-gate.mjs <file.html|url> [--static] [--offline] [--strict-tokens] [--inject] [--json]');
+    console.log('Usage: node tools/design-gate.mjs <file.html|url> [--static|--require-browser] [--offline] [--strict-tokens] [--inject] [--json]');
     process.exit(0);
   }
   const offline = args.includes('--offline');
   const strictTokens = args.includes('--strict-tokens');
   if (args.includes('--inject')) {
-    console.log(`(${runDesignGateInPage.toString()})(${JSON.stringify({ offline, strictTokens })})`);
+    console.log(`(${runDesignGateInPage.toString()})(${JSON.stringify({ offline, strictTokens, tokenSlots: TOKEN_SLOTS })})`);
     process.exit(0);
   }
 
   const target = args.find((a) => !a.startsWith('--'));
   const forceStatic = args.includes('--static');
+  const requireBrowser = args.includes('--require-browser');
 
   let pw = null;
   if (!forceStatic) {
@@ -1257,15 +1252,29 @@ async function main() {
     }
   }
 
+  let browser;
   if (pw && target) {
-    const url = /^https?:\/\//i.test(target) ? target : `file://${path.resolve(target).replace(/\\/g, '/')}`;
-    const browser = await pw.chromium.launch();
+    try {
+      browser = await pw.chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
+    } catch (error) {
+      if (requireBrowser || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+          !fs.existsSync(target) || !error.message.includes("Executable doesn't exist")) throw error;
+      console.error('Chromium 未安装，使用静态校验。完整浏览器验收请运行 npx playwright install chromium。');
+    }
+  }
+  if (requireBrowser && !browser) {
+    console.error('浏览器验收要求 Playwright 和 Chromium。');
+    process.exitCode = 2;
+    return;
+  }
+  if (browser) {
+    const url = /^https?:\/\//i.test(target) ? target : pathToFileURL(path.resolve(target)).href;
     try {
       const results = {};
       for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
         const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
         await page.goto(url, { waitUntil: 'networkidle' });
-        const evalOpts = { offline, strictTokens };
+        const evalOpts = { offline, strictTokens, tokenSlots: TOKEN_SLOTS };
         const res = await page.evaluate(runDesignGateInPage, evalOpts);
         await probeKeyboardTabFocus(page, res);
         await scanHiddenOverlays(page, res, evalOpts);
@@ -1278,7 +1287,7 @@ async function main() {
       }
       const overallPass = results.desktop.verdict === 'PASS' && results.mobile.verdict === 'PASS';
       console.log(JSON.stringify({ mode: 'playwright', verdict: overallPass ? 'PASS' : 'FAIL', results }, null, 2));
-      process.exit(overallPass ? 0 : 1);
+      process.exitCode = overallPass ? 0 : 1;
     } finally {
       await browser.close();
     }

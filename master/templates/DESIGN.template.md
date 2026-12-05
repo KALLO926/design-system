@@ -22,7 +22,7 @@
 ## 4. 色彩系统与 9+6 双层 `:root` Token 接口（可用 `node tools/color-tool.mjs --derive "<主色>" --mode both` 派生）
 - **页面基底与表面色**：<色值与氛围，可按品牌题材突破冷灰中性底；无品牌依据时底面 `C ≤ 0.02`>
 - **主色 / 强调色（含采样出处）**：<颜色及使用边界，注明从哪个实体/主图部位采样>
-- **状态色与对比度底线**：正文 `≥ 4.5:1`，大字/边框/焦点环/选中态 `≥ 3:1`；必填核心 9 槽（`--ds-bg-page / --ds-bg-subtle / --ds-bg-surface / --ds-border / --ds-accent / --ds-text-muted / --ds-text-primary / --ds-radius-unit / --ds-ease`）＋ 6 语义状态槽（`--ds-on-accent / --ds-accent-hover / --ds-border-subtle / --ds-danger / --ds-scrim / --ds-disabled-opacity`），`design-gate.mjs` `G00` 自动核验。
+- **状态色与对比度底线**：正文 `≥ 4.5:1`，大字/边框/焦点环/选中态 `≥ 3:1`；必填核心 9 槽（`--ds-bg-page / --ds-bg-subtle / --ds-bg-surface / --ds-border / --ds-accent / --ds-text-muted / --ds-text-primary / --ds-radius-unit / --ds-ease`）＋ 6 语义状态槽（`--ds-on-accent / --ds-accent-hover / --ds-border-subtle / --ds-danger / --ds-scrim / --ds-disabled-text`）。禁用文字默认沿用次要文字色。`design-gate.mjs` 的 `G00` 校验核心槽位。
 
 ## 5. 排版与字体性格
 - **字体搭配（≤ 2 族）**：<标题字体 + 正文字体；联网原型可用外部字体，离线单文件加 `--offline` 走系统栈>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    LIM DESIGN v3.2 Compliance Starter CSS (Zero-Style Defensive Baseline)
-   目的：把「焦点环、16px 输入防缩放、禁用透明度、弹窗防滚动穿透、tabular-nums、
+   目的：把「焦点环、16px 输入防缩放、禁用态文字、弹窗防滚动穿透、tabular-nums、
         图片保真、prefers-reduced-motion」等隐形工程底线基础设施化，
         绝不预设字体风格、字阶张力、布局骨架或品牌色彩。
    边框分工：`--ds-border`（>=3:1）仅用于真实交互控件与弹窗轮廓；
@@ -68,13 +68,17 @@ select[aria-invalid="true"] {
   color: var(--ds-danger);
 }
 
-/* 全站统一禁用态 */
+/* 禁用控件以文字、表面与交互状态区分 */
 :disabled,
 [aria-disabled="true"],
-[data-disabled="true"],
-[data-disabled] {
-  opacity: var(--ds-disabled-opacity, 0.5);
+[data-disabled]:not([data-disabled="false"]) {
+  color: var(--ds-disabled-text, var(--ds-text-muted, GrayText));
   cursor: not-allowed;
+}
+
+button:is(:disabled, [aria-disabled="true"], [data-disabled]:not([data-disabled="false"])) {
+  background: var(--ds-bg-subtle, ButtonFace);
+  border-color: var(--ds-border, ButtonBorder);
 }
 
 /* 数据表与 KPI 数字防跳动 */

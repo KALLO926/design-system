@@ -11,6 +11,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { appendLedger, heuristicEvidence, patternEvidence, readLedger } from './asset-evidence.mjs';
+import { readPatterns, STAGES } from './pattern-library.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(__dirname, '..');
@@ -25,6 +27,7 @@ const opts = {
   kind: '',
   surface: '',
   mode: 'all',
+  details: false,
   query: '',
   top: 5,
   all: false,
@@ -53,7 +56,14 @@ function requireVal(flag, i) {
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--root') { opts.root = path.resolve(requireVal(a, i)); i++; }
-  else if (a === '--stage') { opts.stage = requireVal(a, i).trim().toLowerCase(); i++; }
+  else if (a === '--stage') {
+    opts.stage = requireVal(a, i).trim().toLowerCase();
+    if (!STAGES.includes(opts.stage)) {
+      console.error(`Error: 非法 --stage "${opts.stage}"`);
+      process.exit(1);
+    }
+    i++;
+  }
   else if (a === '--kind') { opts.kind = requireVal(a, i).trim().toLowerCase(); i++; }
   else if (a === '--surface') {
     const val = requireVal(a, i).trim().toLowerCase();
@@ -82,6 +92,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--with-recipes') opts.withRecipes = true;
   else if (a === '--vanilla-only') { opts.vanillaOnly = true; opts.withRecipes = true; }
   else if (a === '--allow-risk') opts.allowRisk = true;
+  else if (a === '--details') opts.details = true;
   else if (a === '--json') opts.json = true;
   else if (a === '--validate') { opts.validateId = requireVal(a, i).trim(); i++; }
   else if (a === '--project') { opts.project = requireVal(a, i).trim(); i++; }
@@ -90,7 +101,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--deprecate') { opts.deprecateId = requireVal(a, i).trim(); i++; }
   else if (a === '--reason') { opts.reason = requireVal(a, i).trim(); i++; }
   else if (a === '--help' || a === '-h') {
-    console.log('Usage: node tools/query-aesthetics.mjs [--stage step1-direction|step2-design|step3-code] [--kind ...] [--surface showcase|tool|both] [--mode all|craft] [--query "..."] [--with-patterns] [--with-recipes] [--vanilla-only] [--allow-risk] [--top N] [--json]');
+    console.log('Usage: node tools/query-aesthetics.mjs [--stage step1-direction|step2-design|step3-code] [--kind ...] [--surface showcase|tool|both] [--mode all|craft] [--query "..."] [--with-patterns] [--with-recipes] [--vanilla-only] [--allow-risk] [--details] [--top N] [--json]');
     process.exit(0);
   } else {
     console.error(`Error: 未知参数 "${a}"`);
@@ -114,11 +125,13 @@ if (!fs.existsSync(heuristicsPath)) {
 }
 
 let data;
+let evidenceRows;
 try {
   data = JSON.parse(fs.readFileSync(heuristicsPath, 'utf8'));
   if (!Array.isArray(data.heuristics)) throw new Error('缺少 heuristics 数组');
+  evidenceRows = readLedger(opts.root);
 } catch (e) {
-  console.error(`Error: 解析 heuristics.json 失败: ${e.message}`);
+  console.error(`Error: 读取经验库或验证账本失败: ${e.message}`);
   process.exit(1);
 }
 
@@ -149,27 +162,31 @@ if (writeActions.length === 1) {
   if (opts.validateId) {
     if (!opts.project) { console.error('Error: --validate 必须提供 --project <项目名>'); process.exit(1); }
     if (item.status === 'deprecated') { console.error(`Error: 禁止验证已淘汰条目 id="${item.id}"`); process.exit(1); }
-    item.validated_in = Array.isArray(item.validated_in) ? item.validated_in : [];
-    const existed = item.validated_in.includes(opts.project);
-    let promotedHint = false;
-    if (!existed) item.validated_in.push(opts.project);
-    const uniqueCount = new Set(item.validated_in).size;
-    if (uniqueCount >= 2 && item.confidence === 'draft') {
-      item.confidence = 'verified';
-      promotedHint = true;
+    const current = heuristicEvidence(item, evidenceRows);
+    const recordId = `manual:${item.id}@${opts.project}`;
+    const existed = current.validated_in.includes(opts.project);
+    if (!existed) {
+      const evidence = {
+        id: recordId,
+        source: 'manual',
+        date: todayISO(),
+        project: opts.project,
+        validated_heuristics: [item.id],
+        validation_evidence: opts.note || '通过 query --validate 显式确认项目验证'
+      };
+      appendLedger(opts.root, evidence);
+      evidenceRows.push(evidence);
     }
-    if (!existed || promotedHint) {
-      item.updated = todayISO();
-      saveHeuristicsAtomic();
-    }
+    const next = heuristicEvidence(item, evidenceRows);
     actionResult = {
       action: 'validate',
       id: item.id,
       project: opts.project,
-      idempotentSkip: existed && !promotedHint,
-      validatedCount: uniqueCount,
-      confidence: item.confidence,
-      readyForLessonsPromotion: promotedHint
+      recordId,
+      idempotentSkip: existed,
+      validatedCount: next.validated_in.length,
+      confidence: next.confidence,
+      readyForLessonsPromotion: current.confidence === 'draft' && next.confidence === 'verified'
     };
   } else if (opts.addBreakId) {
     if (!opts.note) { console.error('Error: --add-break 必须提供 --note "<边界说明>"'); process.exit(1); }
@@ -375,6 +392,7 @@ function scoreHeuristic(item, tokens, rawQuery) {
 const tokens = extractTokens(opts.query);
 
 const matchedHeuristicsRaw = data.heuristics
+  .map((item) => heuristicEvidence(item, evidenceRows))
   .filter((item) => {
     if (!opts.all && item.status !== 'active') return false;
     if (opts.stage && (item.stage || '').toLowerCase() !== opts.stage) return false;
@@ -425,9 +443,11 @@ for (const { item } of matchedHeuristics) {
 let matchedPatterns = [];
 if (opts.withPatterns && fs.existsSync(patternsPath)) {
   try {
-    const patterns = JSON.parse(fs.readFileSync(patternsPath, 'utf8'));
+    const patterns = readPatterns(opts.root).map((item) => patternEvidence(item, evidenceRows));
     matchedPatterns = patterns
-      .filter((p) => !opts.surface || matchesSurface(p.surface || 'both', opts.surface))
+      .filter((p) => matchesSurface(p.surface, opts.surface))
+      .filter((p) => !opts.stage || p.stage === opts.stage)
+      .filter((p) => p.status !== 'reference' || opts.all || (opts.mode !== 'craft' && opts.query))
       .map((p) => {
         const fakeItem = {
           id: p.id,
@@ -437,8 +457,8 @@ if (opts.withPatterns && fs.existsSync(patternsPath)) {
           do: p.key_tokens || '',
           instead_of: '',
           break_when: p.avoid_when || '',
-          validated_in: Array.isArray(p.used_in) ? p.used_in : [],
-          confidence: Array.isArray(p.used_in) && p.used_in.length >= 2 ? 'verified' : 'draft'
+          validated_in: p.validated_in,
+          confidence: p.validated_in.length >= 2 ? 'verified' : 'draft'
         };
         let score = scoreHeuristic(fakeItem, tokens, opts.query).score;
         if (score > 0 && opts.surface && p.surface === opts.surface) {
@@ -455,7 +475,7 @@ if (opts.withPatterns && fs.existsSync(patternsPath)) {
 }
 
 let matchedRecipes = [];
-if (opts.withRecipes && fs.existsSync(recipesPath)) {
+if (opts.withRecipes && fs.existsSync(recipesPath) && (!opts.stage || opts.stage === 'step3-code')) {
   try {
     const recipes = JSON.parse(fs.readFileSync(recipesPath, 'utf8'));
     matchedRecipes = recipes
@@ -491,14 +511,36 @@ if (opts.withRecipes && fs.existsSync(recipesPath)) {
   }
 }
 
-function serializeHeuristicForOutput(r) {
-  const item = { ...r.item };
-  if (opts.mode === 'craft') {
-    delete item.archetype_skeleton;
-    delete item.pantone_formula;
-    delete item.visual_slices;
+const showDetails = opts.mode !== 'craft' || opts.details;
+
+function serializeHeuristicForOutput(result) {
+  const { score, surface, item } = result;
+  if (opts.mode !== 'craft') return { score, inferred_surface: surface, ...item };
+  const { archetype_skeleton, pantone_formula, visual_slices, do: implementation, ...craft } = item;
+  return { score, inferred_surface: surface, ...craft, ...(showDetails && { do: implementation }) };
+}
+
+function serializePatternForOutput({ pattern, score }) {
+  const { key_tokens, browser_checks, ...entry } = pattern;
+  const result = { score, ...entry };
+  if (showDetails && key_tokens) result.key_tokens = key_tokens;
+  if (browser_checks?.length) {
+    result.example = {
+      source: pattern.file,
+      section: 6,
+      command: `npm run --silent pattern:example -- ${pattern.id}`,
+      browser_verification: { command: 'npm run check:browser', checks: browser_checks }
+    };
   }
-  return { score: r.score, inferred_surface: r.surface, ...item };
+  return result;
+}
+
+function serializeRecipeForOutput({ recipe, score, surface, isVanilla }) {
+  const { vanilla_strategy, ...entry } = recipe;
+  return {
+    score, inferred_surface: surface, vanilla_available: isVanilla, stage: 'step3-code', ...entry,
+    ...(showDetails && vanilla_strategy && { vanilla_strategy })
+  };
 }
 
 if (opts.json) {
@@ -511,15 +553,10 @@ if (opts.json) {
     tokens,
     conflicts,
     heuristics: matchedHeuristics.map(serializeHeuristicForOutput),
-    patterns: matchedPatterns.map((r) => ({ score: r.score, ...r.pattern }))
+    patterns: matchedPatterns.map(serializePatternForOutput)
   };
   if (opts.withRecipes) {
-    payload.recipes = matchedRecipes.map((r) => ({
-      score: r.score,
-      inferred_surface: r.surface,
-      vanilla_available: r.isVanilla,
-      ...r.recipe
-    }));
+    payload.recipes = matchedRecipes.map(serializeRecipeForOutput);
   }
   console.log(JSON.stringify(payload, null, 2));
   process.exit(0);
@@ -547,7 +584,7 @@ for (const { item, surface, score } of matchedHeuristics) {
     console.log(`  跨题材变体(Variations): ${item.variations.join(' | ')}`);
   }
   console.log(`  反默认(Instead): ${item.instead_of}`);
-  console.log(`  做法(Do): ${item.do}`);
+  if (showDetails) console.log(`  做法(Do): ${item.do}`);
   if (opts.mode !== 'craft') {
     if (item.archetype_skeleton) console.log(`  多屏叙事骨架(Skeleton): ${item.archetype_skeleton}`);
     if (item.pantone_formula) console.log(`  潘通配比公式(Pantone): ${item.pantone_formula}`);
@@ -561,11 +598,15 @@ for (const { item, surface, score } of matchedHeuristics) {
 }
 
 if (matchedPatterns.length > 0) {
-  console.log(`--- 联合命中 ${matchedPatterns.length} 条 patterns/ 已验证模式 ---\n`);
+  console.log(`--- 联合命中 ${matchedPatterns.length} 条 patterns/ 模式与参考 ---\n`);
   for (const { pattern, score } of matchedPatterns) {
     console.log(`[pattern | surface=${pattern.surface || 'both'} | score=${score}] ${pattern.id} (${pattern.category})`);
     console.log(`  适用: ${pattern.when_to_use}`);
-    console.log(`  关键 Tokens: ${pattern.key_tokens}`);
+    console.log(`  失效边界: ${pattern.avoid_when}`);
+    if (showDetails && pattern.key_tokens) console.log(`  关键 Tokens: ${pattern.key_tokens}`);
+    const { example } = serializePatternForOutput({ pattern, score });
+    if (example) console.log(`  示例: ${example.command} | 浏览器检查: ${example.browser_verification.checks.join('；')}`);
+    console.log(`  项目验证: ${pattern.validated_in.length} 个`);
     console.log(`  文件: ${pattern.file}\n`);
   }
 }
@@ -579,7 +620,7 @@ if (matchedRecipes.length > 0) {
         ? '[CSS/WAAPI双轨就绪]'
         : '[React/Motion需转译]';
     console.log(`[recipe #${recipe.id} | ${vanillaTag} | surface=${surface} | score=${score}] ${recipe.name} (${recipe.category})`);
-    if (recipe.vanilla_strategy) console.log(`  原生路线: ${recipe.vanilla_strategy}`);
+    if (showDetails && recipe.vanilla_strategy) console.log(`  原生路线: ${recipe.vanilla_strategy}`);
     console.log(`  位置: ${recipe.file}:${recipe.line_range[0]}-${recipe.line_range[1]}\n`);
   }
 }

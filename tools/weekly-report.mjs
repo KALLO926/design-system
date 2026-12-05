@@ -3,7 +3,7 @@
  * LIM DESIGN 周五量化复盘与观测账本 CLI v3.1（weekly-report.mjs，零外部依赖）
  *
  * 用法：
- *   1. 记录项目验收数据并自动回填 heuristics.json / patterns/index.json：
+ *   1. 记录项目引用、验证证据和签收：
  *      node tools/weekly-report.mjs --record --project lianxi/knoba-01 --version v3.1 \
  *        --level L2 --surface showcase --prd-gate pass --design-gate-p0 0 --design-gate-p1 0 \
  *        --blind-rounds 2 --kk-first-pass pending --used-heuristics single-font-extreme-scale-and-negative-tracking
@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { appendLedger, heuristicEvidence, patternEvidence, readLedger } from './asset-evidence.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(__dirname, '..');
@@ -27,6 +28,7 @@ function parseArgs(argv) {
   const opts = {
     root: defaultRoot,
     record: false,
+    retract: '',
     summary: false,
     json: false,
     days: 'all',
@@ -40,6 +42,10 @@ function parseArgs(argv) {
     designGateP1: null,
     blindRounds: null,
     kkFirstPass: 'pending',
+    signoff: 'pending',
+    validatedHeuristics: [],
+    validatedPatterns: [],
+    evidence: '',
     usedHeuristics: [],
     usedPatterns: [],
     usedRecipes: [],
@@ -55,13 +61,15 @@ function parseArgs(argv) {
     return val;
   }
 
+  const csv = (value) => value.split(',').map((item) => item.trim()).filter(Boolean);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--help' || a === '-h') {
-      console.log('Usage:\n  node tools/weekly-report.mjs --record --project <name> [options] [--json]\n  node tools/weekly-report.mjs --summary [--days all|7|30] [--root <dir>] [--json]');
+      console.log('Usage:\n  node tools/weekly-report.mjs --record --project <name> [options] [--json]\n  node tools/weekly-report.mjs --retract <记录 ID> [--json]\n  node tools/weekly-report.mjs --summary [--days all|7|30] [--root <dir>] [--json]');
       process.exit(0);
     } else if (a === '--root') { opts.root = path.resolve(needVal(a, i)); i++; }
     else if (a === '--record') opts.record = true;
+    else if (a === '--retract') { opts.retract = needVal(a, i).trim(); i++; }
     else if (a === '--summary') opts.summary = true;
     else if (a === '--json') opts.json = true;
     else if (a === '--days') { opts.days = needVal(a, i).trim().toLowerCase(); i++; }
@@ -75,6 +83,10 @@ function parseArgs(argv) {
     else if (a === '--design-gate-p1') { opts.designGateP1 = Number(needVal(a, i)); i++; }
     else if (a === '--blind-rounds') { opts.blindRounds = Number(needVal(a, i)); i++; }
     else if (a === '--kk-first-pass') { opts.kkFirstPass = needVal(a, i).trim().toLowerCase(); i++; }
+    else if (a === '--signoff') { opts.signoff = needVal(a, i).trim(); i++; }
+    else if (a === '--validated-heuristics') { opts.validatedHeuristics = csv(needVal(a, i)); i++; }
+    else if (a === '--validated-patterns') { opts.validatedPatterns = csv(needVal(a, i)); i++; }
+    else if (a === '--evidence') { opts.evidence = needVal(a, i).trim(); i++; }
     else if (a === '--used-heuristics') {
       opts.usedHeuristics = needVal(a, i).split(',').map((s) => s.trim()).filter(Boolean);
       i++;
@@ -100,98 +112,6 @@ function parseArgs(argv) {
 function todayISO() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function writeAtomic(filePath, content) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.${process.pid}.tmp`;
-  fs.writeFileSync(tmpPath, content, 'utf8');
-  fs.renameSync(tmpPath, filePath);
-}
-
-function readLedger(ledgerPath) {
-  if (!fs.existsSync(ledgerPath)) return [];
-  const raw = fs.readFileSync(ledgerPath, 'utf8');
-  const rows = [];
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    rows.push(JSON.parse(trimmed));
-  }
-  return rows;
-}
-
-function writeLedger(ledgerPath, rows) {
-  const content = rows.map((r) => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : '');
-  writeAtomic(ledgerPath, content);
-}
-
-function backfillKnowledge(root, project, heuristicIds, patternIds) {
-  const backfill = { heuristicsUpdated: [], heuristicsPromoted: [], heuristicsWarnings: [], patternsUpdated: [], patternsWarnings: [] };
-  const today = todayISO();
-
-  if (heuristicIds.length > 0) {
-    const hp = path.join(root, 'aesthetics', 'heuristics.json');
-    if (fs.existsSync(hp)) {
-      const hData = JSON.parse(fs.readFileSync(hp, 'utf8'));
-      let changed = false;
-      for (const hid of heuristicIds) {
-        const item = (hData.heuristics || []).find((h) => h.id === hid);
-        if (!item) {
-          backfill.heuristicsWarnings.push(`未找到 heuristic id="${hid}"`);
-          continue;
-        }
-        if (item.status === 'deprecated') {
-          backfill.heuristicsWarnings.push(`跳过已淘汰 heuristic id="${hid}"`);
-          continue;
-        }
-        item.validated_in = Array.isArray(item.validated_in) ? item.validated_in : [];
-        if (!item.validated_in.includes(project)) {
-          item.validated_in.push(project);
-          item.updated = today;
-          changed = true;
-          backfill.heuristicsUpdated.push(hid);
-        }
-        const uniqueCount = new Set(item.validated_in).size;
-        if (uniqueCount >= 2 && item.confidence === 'draft') {
-          item.confidence = 'verified';
-          item.updated = today;
-          changed = true;
-          backfill.heuristicsPromoted.push(hid);
-        }
-      }
-      if (changed) {
-        hData.updated = today;
-        writeAtomic(hp, JSON.stringify(hData, null, 2) + '\n');
-      }
-    }
-  }
-
-  if (patternIds.length > 0) {
-    const pp = path.join(root, 'patterns', 'index.json');
-    if (fs.existsSync(pp)) {
-      const pList = JSON.parse(fs.readFileSync(pp, 'utf8'));
-      let changed = false;
-      for (const pid of patternIds) {
-        const item = pList.find((p) => p.id === pid);
-        if (!item) {
-          backfill.patternsWarnings.push(`未找到 pattern id="${pid}"`);
-          continue;
-        }
-        item.used_in = Array.isArray(item.used_in) ? item.used_in : [];
-        if (!item.used_in.includes(project)) {
-          item.used_in.push(project);
-          changed = true;
-          backfill.patternsUpdated.push(pid);
-        }
-      }
-      if (changed) {
-        writeAtomic(pp, JSON.stringify(pList, null, 2) + '\n');
-      }
-    }
-  }
-
-  return backfill;
 }
 
 function handleRecord(opts) {
@@ -234,6 +154,29 @@ function handleRecord(opts) {
     process.exit(1);
   }
 
+  if (!['pending', 'accepted', 'changes-requested'].includes(opts.signoff)) {
+    throw new Error('--signoff 允许 pending、accepted 或 changes-requested');
+  }
+  const validations = [opts.validatedHeuristics, opts.validatedPatterns];
+  if (validations.some((ids) => ids.length) && !opts.evidence) {
+    throw new Error('记录项目验证需要 --evidence 提供可复核依据');
+  }
+  const checks = [
+    [opts.validatedHeuristics, opts.usedHeuristics, 'aesthetics/heuristics.json'],
+    [opts.validatedPatterns, opts.usedPatterns, 'patterns/index.json']
+  ];
+  for (const [validated, used, file] of checks) {
+    if (!validated.length) continue;
+    const data = JSON.parse(fs.readFileSync(path.join(opts.root, file), 'utf8'));
+    const entries = Array.isArray(data) ? data : data.heuristics;
+    for (const id of validated) {
+      if (!used.includes(id) || !entries.some((item) => item.id === id &&
+        item.status !== 'deprecated' && item.status !== 'reference')) {
+        throw new Error(`${id}: 项目验证须对应本次引用的有效资产`);
+      }
+    }
+  }
+
   const recordDate = opts.date || todayISO();
   const key = `${opts.project}@${opts.version || recordDate}`;
   const entry = {
@@ -248,32 +191,31 @@ function handleRecord(opts) {
     design_gate_p1: opts.designGateP1,
     blind_rounds: opts.blindRounds,
     kk_first_pass: kkVal,
+    signoff: opts.signoff,
+    validated_heuristics: [...new Set(opts.validatedHeuristics)],
+    validated_patterns: [...new Set(opts.validatedPatterns)],
+    validation_evidence: opts.evidence || null,
     used_heuristics: [...new Set(opts.usedHeuristics)],
     used_patterns: [...new Set(opts.usedPatterns)],
     used_recipes: [...new Set(opts.usedRecipes)],
     notes: opts.notes || ''
   };
 
-  const ledgerPath = path.join(opts.root, 'contract', 'metrics-ledger.jsonl');
-  const rows = readLedger(ledgerPath);
-  const existingIdx = rows.findIndex((r) => r.id === key);
-  const action = existingIdx >= 0 ? 'updated' : 'inserted';
-  if (existingIdx >= 0) rows[existingIdx] = entry;
-  else rows.push(entry);
+  const rows = readLedger(opts.root);
+  const previous = rows.find((row) => row.id === key);
+  const action = previous ? 'updated' : 'inserted';
+  if (JSON.stringify(previous) !== JSON.stringify(entry)) appendLedger(opts.root, entry);
+  const output = { action, ledgerTotal: rows.filter((row) => row.source !== 'manual').length + (previous ? 0 : 1), entry };
+  if (opts.json) console.log(JSON.stringify(output, null, 2));
+  else console.log(`[${action.toUpperCase()}] ${entry.id} (ledger=${output.ledgerTotal})`);
+}
 
-  writeLedger(ledgerPath, rows);
-  const backfill = backfillKnowledge(opts.root, opts.project, entry.used_heuristics, entry.used_patterns);
-
-  const output = { action, ledgerTotal: rows.length, entry, backfill };
-  if (opts.json) {
-    console.log(JSON.stringify(output, null, 2));
-  } else {
-    console.log(`[${action.toUpperCase()}] ${entry.id} (ledger=${rows.length})`);
-    if (backfill.heuristicsUpdated.length) console.log(`  heuristics.validated_in 回填: ${backfill.heuristicsUpdated.join(', ')}`);
-    if (backfill.heuristicsPromoted.length) console.log(`  heuristics 自动晋升 verified: ${backfill.heuristicsPromoted.join(', ')}`);
-    if (backfill.patternsUpdated.length) console.log(`  patterns.used_in 回填: ${backfill.patternsUpdated.join(', ')}`);
-    for (const w of [...backfill.heuristicsWarnings, ...backfill.patternsWarnings]) console.log(`  ⚠️ ${w}`);
-  }
+function handleRetract(opts) {
+  const existed = readLedger(opts.root).some((row) => row.id === opts.retract);
+  if (existed) appendLedger(opts.root, { id: opts.retract, operation: 'retract', date: todayISO() });
+  const result = { id: opts.retract, retracted: existed };
+  if (opts.json) console.log(JSON.stringify(result));
+  else console.log(existed ? `已撤回 ${opts.retract}` : `无有效记录 ${opts.retract}`);
 }
 
 /**
@@ -361,17 +303,18 @@ function analyzeRuleCodification(root) {
   };
 }
 
-function collectKnowledgeStats(root) {
+function collectKnowledgeStats(root, evidenceRows) {
   const hp = path.join(root, 'aesthetics', 'heuristics.json');
   const pp = path.join(root, 'patterns', 'index.json');
   const rp = path.join(root, 'research', 'recipes-index.json');
 
   const heuristics = hp && fs.existsSync(hp) ? (JSON.parse(fs.readFileSync(hp, 'utf8')).heuristics || []) : [];
-  const activeH = heuristics.filter((h) => h.status === 'active');
+  const activeH = heuristics.filter((h) => h.status === 'active').map((h) => heuristicEvidence(h, evidenceRows));
   const validatedH = activeH.filter((h) => Array.isArray(h.validated_in) && h.validated_in.length > 0);
   const verifiedH = activeH.filter((h) => h.confidence === 'verified' || h.confidence === 'promoted');
 
-  const patterns = pp && fs.existsSync(pp) ? JSON.parse(fs.readFileSync(pp, 'utf8')) : [];
+  const entries = fs.existsSync(pp) ? JSON.parse(fs.readFileSync(pp, 'utf8')) : [];
+  const patterns = entries.filter((p) => p.status !== 'reference').map((p) => patternEvidence(p, evidenceRows));
   const usedP = patterns.filter((p) => Array.isArray(p.used_in) && p.used_in.length > 0);
   const bySurface = { showcase: 0, tool: 0, both: 0, unspecified: 0 };
   for (const p of patterns) {
@@ -386,7 +329,7 @@ function collectKnowledgeStats(root) {
 
   return {
     heuristics: { total: activeH.length, validated: validatedH.length, verified: verifiedH.length },
-    patterns: { total: patterns.length, used: usedP.length, bySurface },
+    patterns: { total: patterns.length, references: entries.length - patterns.length, used: usedP.length, validated: patterns.filter((p) => p.validated_in.length).length, bySurface },
     recipes: {
       total: recipes.length,
       defaultVisible: visibleR.length,
@@ -399,8 +342,8 @@ function collectKnowledgeStats(root) {
 }
 
 function handleSummary(opts) {
-  const ledgerPath = path.join(opts.root, 'contract', 'metrics-ledger.jsonl');
-  const allRows = readLedger(ledgerPath);
+  const evidenceRows = readLedger(opts.root);
+  const allRows = evidenceRows.filter((row) => row.source !== 'manual');
 
   let rows = allRows;
   if (opts.days !== 'all') {
@@ -426,15 +369,16 @@ function handleSummary(opts) {
     ? Number((withRounds.reduce((acc, r) => acc + r.blind_rounds, 0) / withRounds.length).toFixed(2))
     : null;
 
-  const consumed = rows.filter((r) =>
+  const projectCount = new Set(rows.map((row) => row.project)).size;
+  const consumed = new Set(rows.filter((r) =>
     (Array.isArray(r.used_heuristics) && r.used_heuristics.length > 0) ||
     (Array.isArray(r.used_patterns) && r.used_patterns.length > 0) ||
     (Array.isArray(r.used_recipes) && r.used_recipes.length > 0)
-  ).length;
-  const consumptionRate = rows.length > 0 ? Number(((consumed / rows.length) * 100).toFixed(1)) : null;
+  ).map((row) => row.project)).size;
+  const consumptionRate = projectCount ? Number(((consumed / projectCount) * 100).toFixed(1)) : null;
 
   const codification = analyzeRuleCodification(opts.root);
-  const knowledge = collectKnowledgeStats(opts.root);
+  const knowledge = collectKnowledgeStats(opts.root, evidenceRows);
 
   const alerts = [];
   if (kkFirstPassRate !== null && kkFirstPassRate < 70) {
@@ -464,6 +408,7 @@ function handleSummary(opts) {
       avgBlindReviewRounds: avgBlindRounds,
       blindReviewSampleCount: withRounds.length,
       ruleCodificationRatePct: codification.codificationRate,
+      ruleCodificationMethod: 'keyword-estimate',
       codifiedClauses: codification.codifiedClauses,
       totalClauses: codification.totalClauses,
       contractLines: codification.contractLines,
@@ -474,6 +419,8 @@ function handleSummary(opts) {
     },
     gateRules: codification.gateRules,
     knowledge,
+    signoff: { accepted: rows.filter((row) => row.signoff === 'accepted' || (!row.signoff && row.kk_first_pass === true)).length,
+      changesRequested: rows.filter((row) => row.signoff === 'changes-requested').length },
     alerts,
     recentProjects: rows.slice(-5)
   };
@@ -484,14 +431,14 @@ function handleSummary(opts) {
   }
 
   console.log(`=== LIM DESIGN 观测统计报告（窗口: ${opts.days} | 记录: ${rows.length}/${allRows.length}）===\n`);
-  console.log(`1. kk 一次通过率：${kkFirstPassRate === null ? `暂无已签收记录（待签收 ${pendingKk.length} 条）` : `${kkFirstPassRate}% (${kkPassed}/${decidedKk.length}，待签收 ${pendingKk.length} 条)`}`);
+  console.log(`1. kk 一次通过率：${kkFirstPassRate === null ? `暂无首次评审记录（首次结果未记录 ${pendingKk.length} 条）` : `${kkFirstPassRate}% (${kkPassed}/${decidedKk.length}，首次结果未记录 ${pendingKk.length} 条)`}`);
   console.log(`2. 盲审平均返工轮次：${avgBlindRounds === null ? '暂无记录' : `${avgBlindRounds} 轮 (样本 ${withRounds.length})`}`);
-  console.log(`3. 规则代码化率：${codification.codificationRate ?? 'N/A'}% (${codification.codifiedClauses}/${codification.totalClauses} 条硬条款已机检覆盖；门禁 ${codification.gateRules.designGate.length} G-rules + ${codification.gateRules.aestheticsLint.length} L-rules；契约 ${codification.contractLines}/95 行，余量 ${codification.marginLines} 行)`);
-  console.log(`4. 内库消费率：${consumptionRate === null ? '暂无记录' : `${consumptionRate}% (${consumed}/${rows.length} 个交付项目实际引用内库)`}`);
+  console.log(`3. 规则代码化率（关键词估算）：${codification.codificationRate ?? 'N/A'}% (${codification.codifiedClauses}/${codification.totalClauses} 条条款匹配到候选门禁，估算；门禁 ${codification.gateRules.designGate.length} G-rules + ${codification.gateRules.aestheticsLint.length} L-rules；契约 ${codification.contractLines}/95 行，余量 ${codification.marginLines} 行)`);
+  console.log(`4. 内库消费率：${consumptionRate === null ? '暂无记录' : `${consumptionRate}% (${consumed}/${projectCount} 个交付项目实际引用内库)`}`);
 
   console.log('\n--- 资产库实时盘点 ---');
   console.log(`- 启发式经验 (heuristics)：${knowledge.heuristics.total} 条（已验证项目回填 ${knowledge.heuristics.validated} 条，verified+ ${knowledge.heuristics.verified} 条）`);
-  console.log(`- 模式库 (patterns)：${knowledge.patterns.total} 条（tool=${knowledge.patterns.bySurface.tool}, showcase=${knowledge.patterns.bySurface.showcase}, both=${knowledge.patterns.bySurface.both}, 已落地项目=${knowledge.patterns.used}）`);
+  console.log(`- 模式库 (patterns)：${knowledge.patterns.total} 条（tool=${knowledge.patterns.bySurface.tool}, showcase=${knowledge.patterns.bySurface.showcase}, both=${knowledge.patterns.bySurface.both}, 被引用模式=${knowledge.patterns.used}, 项目已验证模式=${knowledge.patterns.validated}, 研究参考=${knowledge.patterns.references}）`);
   console.log(`- 做法卡 (recipes)：${knowledge.recipes.total} 张（默认可见 ${knowledge.recipes.defaultVisible} 张；原生/CSS·WAAPI 就绪 ${knowledge.recipes.vanillaReadyTotal}/${knowledge.recipes.total}=${knowledge.recipes.vanillaReadyTotalPct}%，默认可见就绪 ${knowledge.recipes.vanillaReadyVisible}/${knowledge.recipes.defaultVisible}=${knowledge.recipes.vanillaReadyVisiblePct}%）`);
 
   if (alerts.length > 0) {
@@ -503,11 +450,17 @@ function handleSummary(opts) {
 }
 
 const opts = parseArgs(process.argv.slice(2));
-if (!opts.record && !opts.summary) opts.summary = true;
-if (opts.record && opts.summary) {
-  console.error('Error: --record 与 --summary 不能同时使用');
+if (!opts.record && !opts.summary && !opts.retract) opts.summary = true;
+if ([opts.record, opts.summary, Boolean(opts.retract)].filter(Boolean).length > 1) {
+  console.error('Error: --record、--summary 与 --retract 只能选一个');
   process.exit(1);
 }
 
-if (opts.record) handleRecord(opts);
-else handleSummary(opts);
+try {
+  if (opts.record) handleRecord(opts);
+  else if (opts.retract) handleRetract(opts);
+  else handleSummary(opts);
+} catch (error) {
+  console.error(`Error: ${error.message}`);
+  process.exitCode = 1;
+}

@@ -8,6 +8,7 @@
  *   node tools/color-tool.mjs --derive "#C8321C" [--mode light|dark|both] [--radius 6px] [--ease "cubic-bezier(0.22, 1, 0.36, 1)"] [--json]
  */
 import { converter, differenceCiede2000, formatHex, parse, wcagContrast } from 'culori';
+import { TOKEN_SLOTS } from './token-slots.mjs';
 
 const toOklch = converter('oklch');
 const diff2000 = differenceCiede2000();
@@ -125,49 +126,52 @@ function deriveModeTokens(seedHex, mode, radiusVal, easeVal, includeScalarCore =
   const scrimAlpha = isDark ? '0.72' : '0.62';
   const scrimOklch = fmtOklch({ l: 0.14, c: 0.005, h }, scrimAlpha);
 
-  const colorEntries = [
-    { layer: 'core', slot: '--ds-bg-page', role: '页面主底 (C<=0.02)', hex: bgPage },
-    { layer: 'core', slot: '--ds-bg-subtle', role: '次级微底 (C<=0.02)', hex: bgSubtle },
-    { layer: 'core', slot: '--ds-bg-surface', role: '卡片/浮层底 (C<=0.02)', hex: bgSurface },
-    { layer: 'core', slot: '--ds-border', role: '控件描边/焦点环 (>=3:1)', hex: border },
-    { layer: 'core', slot: '--ds-accent', role: '唯一主强调色', hex: accent },
-    { layer: 'core', slot: '--ds-text-muted', role: '次要文字 (>=4.5:1)', hex: textMuted },
-    { layer: 'core', slot: '--ds-text-primary', role: '核心正文/标题 (>=7:1)', hex: textPrimary },
-    { layer: 'state', slot: '--ds-on-accent', role: '强调色上文字', hex: onAccent, vsHex: accent },
-    { layer: 'state', slot: '--ds-accent-hover', role: '强调色悬停态', hex: accentHover },
-    { layer: 'state', slot: '--ds-border-subtle', role: '弱分隔发丝线', hex: borderSubtle },
-    { layer: 'state', slot: '--ds-danger', role: '唯一错误警示色 (>=4.5:1)', hex: danger }
-  ].map((t) => {
-    const cleanHex = t.hex.toUpperCase();
-    const ok = toOklch(cleanHex);
-    const refBg = t.vsHex || bgPage;
-    return {
-      layer: t.layer,
-      slot: t.slot,
-      role: t.role,
-      value: fmtOklch(ok),
-      hex: cleanHex,
-      oklch: fmtOklch(ok),
-      contrast: Number(wcagContrast(cleanHex, refBg).toFixed(2)),
-      contrastRef: t.vsHex ? 'vs --ds-accent' : 'vs --ds-bg-page',
-      nearestPantone: nearestPantone(cleanHex, 1)[0]
-    };
+  const colors = {
+    '--ds-bg-page': bgPage,
+    '--ds-bg-subtle': bgSubtle,
+    '--ds-bg-surface': bgSurface,
+    '--ds-border': border,
+    '--ds-accent': accent,
+    '--ds-text-muted': textMuted,
+    '--ds-text-primary': textPrimary,
+    '--ds-on-accent': onAccent,
+    '--ds-accent-hover': accentHover,
+    '--ds-border-subtle': borderSubtle,
+    '--ds-danger': danger
+  };
+  const values = {
+    '--ds-radius-unit': radiusVal,
+    '--ds-ease': easeVal,
+    '--ds-scrim': scrimOklch,
+    '--ds-disabled-text': 'var(--ds-text-muted)'
+  };
+  const allTokens = Object.entries(TOKEN_SLOTS)
+    .filter(([slot, token]) => includeScalarCore || !token.sharedAcrossThemes)
+    .map(([slot, { layer, role }]) => {
+      if (Object.hasOwn(values, slot)) return { layer, slot, role, value: values[slot] };
+      const hex = colors[slot];
+      const vsHex = slot === '--ds-on-accent' ? accent : null;
+      const cleanHex = hex.toUpperCase();
+      const oklch = fmtOklch(toOklch(cleanHex));
+      return {
+        layer,
+        slot,
+        role,
+        value: oklch,
+        hex: cleanHex,
+        oklch,
+        contrast: Number(wcagContrast(cleanHex, vsHex || bgPage).toFixed(2)),
+        contrastRef: vsHex ? 'vs --ds-accent' : 'vs --ds-bg-page',
+        nearestPantone: nearestPantone(cleanHex, 1)[0]
+      };
+    });
+
+  const lines = allTokens.map((token) => {
+    const detail = token.hex
+      ? `${token.hex} | ~${token.nearestPantone.code} (ΔE=${token.nearestPantone.deltaE}) | ${token.contrastRef} ${token.contrast}:1`
+      : token.role;
+    return `  ${token.slot}: ${token.value}; /* ${detail} */`;
   });
-
-  const nonHexEntries = [
-    ...(includeScalarCore ? [
-      { layer: 'core', slot: '--ds-radius-unit', role: '圆角派生基数', value: radiusVal },
-      { layer: 'core', slot: '--ds-ease', role: '全站唯一缓动性格', value: easeVal }
-    ] : []),
-    { layer: 'state', slot: '--ds-scrim', role: '弹窗/压图遮罩', value: scrimOklch },
-    { layer: 'state', slot: '--ds-disabled-opacity', role: '统一禁用态透明度', value: '0.5' }
-  ];
-
-  const allTokens = [...colorEntries, ...nonHexEntries];
-  const lines = [
-    ...colorEntries.map((t) => `  ${t.slot}: ${t.value}; /* ${t.hex} | ~${t.nearestPantone.code} (ΔE=${t.nearestPantone.deltaE}) | ${t.contrastRef} ${t.contrast}:1 */`),
-    ...nonHexEntries.map((t) => `  ${t.slot}: ${t.value}; /* ${t.role} */`)
-  ];
 
   return { tokens: allTokens, cssLines: lines };
 }

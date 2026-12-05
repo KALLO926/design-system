@@ -35,7 +35,7 @@
 | **Gate 2** | **空手立意、定调与资产构图**：`skills/runtime/step1-direction.md` + `query-aesthetics.mjs --mode craft` + `seed-direction.mjs` + `color-tool.mjs` + `asset-tool.mjs` / EGO Lite + `DESIGN.template.md` | 包含工作室前置四子步：① 先空手立意（枪毙默认壳与后台 UI 味、从产品真相生长），再用 `--mode craft` 查去皮肤底层原理与模式；② 真实参考量测或 `seed-direction.mjs --count <2\|3> --type <showcase\|tool\|editorial\|commerce>` 正交发散 → **✋ 确认点 1（拍板后再拍图）**；③ `asset-tool.mjs` / `ego-flow-workflow.md`（`npm run flow:check`）同源资产选片；④ 落盘 `DESIGN.md`（无字剪影草图、Asset Manifest、9+6 色表）→ **✋ 确认点 2（先做透首屏并附可视化图/动图，拍板后再铺展整页）** |
 | **Gate 3** | **精工实现与前置确定性机检**：`master/templates/starter-compliance.css` + `:root` 15 槽 + `node tools/design-gate.mjs <html\|url> [--strict-tokens] [--offline]` | 执行三层规则 `G00`–`G19`：核验 `:root` Token（`--ds-border` 仅用于交互控件，布局分隔改用 `--ds-border-subtle` 或留白）、模拟 Tab 真聚焦环、多层遮罩/底图对比度、隐藏 `<dialog>`/`[popover]` 展开扫描、WCAG 2.2 `24×24px` 触控靶标、横向溢出、图片比例与暗色自动复测（**零 P0 方可放行**） |
 | **Gate 4** | **轻量语义审查**：`skills/runtime/step4-semantic-review.md` | 仅查机器查不出的 **6 项语义与认知问题**（视线顺序、文案主动动词、边缘态完整度、删除优先重构、真实认知摩擦、原创度/去壳与去后台 UI 味「设计师四问」） |
-| **Gate 5** | **受控校准盲审与战后回流**：`tools/blind-review-pack.mjs` ＋ 隔离对话子 Agent ＋ `tools/weekly-report.mjs` ＋ `contract/anchors/` | L1b/L2 方向走 `(A,B)/(B,A)` 两次交换消偏盲评；交付走三阶段盲读标尺包；结束后跑 `weekly-report.mjs --record` 入账 `metrics-ledger.jsonl` 并自动回填 `validated_in` / `used_in` |
+| **Gate 5** | **受控校准盲审与战后回流**：`tools/blind-review-pack.mjs` ＋ 隔离对话子 Agent ＋ `tools/weekly-report.mjs` ＋ `contract/anchors/` | L1b/L2 方向走 `(A,B)/(B,A)` 两次交换消偏盲评；交付走三阶段盲读标尺包；结束后跑 `weekly-report.mjs --record` 入账 `metrics-ledger.jsonl` ，使用与验证证据由检索器从账本派生 |
 
 **仲裁序位**：整体审美成立与真实感 ＞ `design-gate` 硬红线（P0 阻断） ＞ `step4-semantic-review` 语义与无障碍触发器（P1 必改或留痕豁免） ＞ 细微调整建议（CANDIDATE）。
 
@@ -61,7 +61,7 @@
   --ds-border-subtle: /* 纯视觉弱分隔发丝线（允许 <3:1） */;
   --ds-danger: /* 唯一错误警示色 (>=4.5:1)，仅用于边框与文字 */;
   --ds-scrim: /* 弹窗背板 / 压图渐变遮罩，如 oklch(0.14 0.005 H / 0.62) */;
-  --ds-disabled-opacity: 0.5; /* 全站统一禁用透明度 */
+  --ds-disabled-text: var(--ds-text-muted); /* 禁用控件文字色 */
 }
 ```
 
@@ -89,7 +89,7 @@
 ### 2.5 交付与回流
 - **状态实测**：交付前制作方实测 hover/focus/selected/disabled 四态＋Tab 焦点路径；数据界面附空态/加载态/错误态截图。
 - **双通道与防缓存**：单文件 `.html`（改版换 `_v2/_v3` 文件名；`--offline` 时中文降级系统栈并用 `asset-tool.mjs` 内联 WebP/SVG/WOFF2 子集）＋ 工程版；汇报先人话变化、后验证证据。
-- **回流与记账**：kk 判定当轮入契约与 `anchors/`（否决入反例库）；项目教训入 `contract/design-lessons.md`（每项目 ≤2 条）；交付收尾运行 `node tools/weekly-report.mjs --record` 写入 `contract/metrics-ledger.jsonl` 并自动回填 `heuristics.json` (`validated_in`) 与 `patterns/index.json` (`used_in`)。
+- **回流与记账**：kk 判定当轮入契约与 `anchors/`（否决入反例库）；项目教训入 `contract/design-lessons.md`（每项目 ≤2 条）；交付收尾运行 `node tools/weekly-report.mjs --record` 写入 `contract/metrics-ledger.jsonl` ，检索和报告从账本派生项目引用与验证状态。
 
 ---
 

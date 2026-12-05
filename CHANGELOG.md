@@ -2,6 +2,13 @@
 
 All notable changes to the **LIM DESIGN** system are documented in this file.
 
+## [Unreleased]
+
+- 统一 LIM 主技能入口，按新设计、局部修改、界面审查和按需学习加载流程。
+- 三库检索提供模式示例与验收入口，统一阶段过滤。模式索引声明可复用条目与研究案例。
+- 账本分开记录引用、显式项目验证和签收，查询从有效记录重算资产状态，支持更正和撤回。
+- 快速检查与 Chromium 回归分开运行。配色生成、门禁和禁用态底板采用一致的 Token 接口。
+
 ## [3.2.0] - 2026-12-02
 
 ### Added

@@ -1,11 +1,13 @@
 [
   {
     "id": "shadcn-command",
+    "stage": "step3-code",
+    "status": "reusable",
     "surface": "tool",
     "category": "高密度 Web App / 命令面板",
     "tags": ["命令面板", "微弱层级", "键盘优先", "零阴影"],
     "stack": "html-native",
-    "key_tokens": "border 1px #E5E5E5, selected #F5F5F5 (3.5% delta), radius 14/10/6, 0s transition, disabled opacity 0.5",
+    "key_tokens": "border 1px #E5E5E5, selected #F5F5F5 (3.5% delta), radius 14/10/6, 0s transition",
     "when_to_use": "键盘优先的生产力工具、命令面板、搜索框、高密度浅色列表",
     "avoid_when": "强焦点可达性要求（原版缺失 focus-visible 与 >=3:1 选中对比，落地须补齐）",
     "used_in": [],
@@ -13,6 +15,8 @@
   },
   {
     "id": "radix-accordion",
+    "stage": "step3-code",
+    "status": "reusable",
     "surface": "both",
     "category": "原子组件 / 无头组件库",
     "tags": ["无头组件", "折叠", "微弱层级", "键盘优先"],
@@ -25,6 +29,8 @@
   },
   {
     "id": "stripe-press-article",
+    "stage": "step2-design",
+    "status": "reusable",
     "surface": "showcase",
     "category": "编辑部排版 / 长文排版系统",
     "tags": ["编辑部", "深色长文", "流体字阶", "单墨色"],
@@ -37,6 +43,8 @@
   },
   {
     "id": "base-ui-switch",
+    "stage": "step3-code",
+    "status": "reusable",
     "surface": "tool",
     "category": "原子组件 / 无头组件库",
     "tags": ["极简", "黑白反转", "方形开关", "无头组件"],
@@ -49,6 +57,8 @@
   },
   {
     "id": "checklist-design-home",
+    "stage": "step3-code",
+    "status": "reusable",
     "surface": "both",
     "category": "编辑部与内容网站 / 目录索引首页",
     "tags": ["暖白底", "明度阶梯", "等明度分类色", "无边框无阴影", "目录索引"],
@@ -61,6 +71,8 @@
   },
   {
     "id": "ramp-pricing",
+    "stage": "step2-design",
+    "status": "reusable",
     "surface": "showcase",
     "category": "金融与数据面板 / 定价区区块",
     "tags": ["定价表", "克制定价", "单强调色", "白底灰字", "等高三卡"],
@@ -73,6 +85,9 @@
   },
   {
     "id": "data-table-dense",
+    "stage": "step3-code",
+    "status": "reusable",
+    "browser_checks": ["双视口设计门禁", "排序、选中、清空与页面宽度"],
     "surface": "tool",
     "category": "高密度生产力工具 / 数据表与批量栏",
     "tags": ["数据表", "排序", "粘性表头", "批量选择", "tabular-nums", "高密度"],
@@ -85,6 +100,9 @@
   },
   {
     "id": "filter-command-bar",
+    "stage": "step3-code",
+    "status": "reusable",
+    "browser_checks": ["双视口设计门禁"],
     "surface": "tool",
     "category": "高密度生产力工具 / 筛选命令条",
     "tags": ["筛选", "命令条", "搜索框", "条件芯片", "分段切换", "高密度"],
@@ -97,6 +115,9 @@
   },
   {
     "id": "inline-validation-form",
+    "stage": "step3-code",
+    "status": "reusable",
+    "browser_checks": ["双视口设计门禁"],
     "surface": "tool",
     "category": "高密度生产力工具 / 行内校验表单",
     "tags": ["表单", "行内校验", "错误聚焦", "16px输入", "防重提交"],
@@ -109,6 +130,9 @@
   },
   {
     "id": "detail-sheet-drawer",
+    "stage": "step3-code",
+    "status": "reusable",
+    "browser_checks": ["双视口设计门禁", "键盘打开、焦点范围、Esc 关闭与焦点归还"],
     "surface": "tool",
     "category": "高密度生产力工具 / 右侧详情抽屉",
     "tags": ["详情抽屉", "原生dialog", "TopLayer", "焦点归还", "防滚动穿透"],
@@ -121,6 +145,9 @@
   },
   {
     "id": "async-states-trio",
+    "stage": "step3-code",
+    "status": "reusable",
+    "browser_checks": ["双视口设计门禁"],
     "surface": "tool",
     "category": "高密度生产力工具 / 异步三态标准件",
     "tags": ["骨架屏", "空态", "错误恢复", "重试", "异步状态"],
@@ -130,5 +157,50 @@
     "avoid_when": "纯离线静态文案页面硬加虚假加载延时",
     "used_in": [],
     "file": "patterns/async-states-trio.md"
+  },
+  {
+    "id": "linear-home-hero",
+    "stage": "step1-direction",
+    "status": "reference",
+    "surface": "showcase",
+    "category": "产品首屏节奏",
+    "tags": [
+      "产品首屏节奏"
+    ],
+    "stack": "html-native",
+    "when_to_use": "产品官网首屏需要用真实界面说明核心体验时，参考画面与标题的主次关系",
+    "avoid_when": "缺少自有产品画面，或需要首页直接完成操作",
+    "used_in": [],
+    "file": "patterns/linear-home-hero.md"
+  },
+  {
+    "id": "oatly-home-hero",
+    "stage": "step1-direction",
+    "status": "reference",
+    "surface": "showcase",
+    "category": "品牌首屏编排",
+    "tags": [
+      "品牌首屏编排"
+    ],
+    "stack": "html-native",
+    "when_to_use": "实物包装和品牌字体具识别度时，参考大字与产品图的关系",
+    "avoid_when": "没有真实品牌资产，或需要高密度工具布局",
+    "used_in": [],
+    "file": "patterns/oatly-home-hero.md"
+  },
+  {
+    "id": "raycast-extension-showcase",
+    "stage": "step1-direction",
+    "status": "reference",
+    "surface": "showcase",
+    "category": "扩展与目录展示",
+    "tags": [
+      "扩展与目录展示"
+    ],
+    "stack": "html-native",
+    "when_to_use": "需要浏览多类扩展和等层级条目时，参考可滚动陈列与轻量状态反馈",
+    "avoid_when": "需要跨列对比大量字段或做批量操作",
+    "used_in": [],
+    "file": "patterns/raycast-extension-showcase.md"
   }
 ]
